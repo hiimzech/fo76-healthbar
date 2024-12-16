@@ -1,0 +1,31 @@
+package HUDMenu_fla
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="HUDMenu_fla.HUDObjectiveIcons_mc_625")]
+   public dynamic class HUDObjectiveIcons_mc_625 extends MovieClip
+   {
+       
+      
+      public function HUDObjectiveIcons_mc_625()
+      {
+         super();
+         addFrameScript(5,this.frame6,11,this.frame12,17,this.frame18);
+      }
+      
+      internal function frame6() : *
+      {
+         stop();
+      }
+      
+      internal function frame12() : *
+      {
+         stop();
+      }
+      
+      internal function frame18() : *
+      {
+         stop();
+      }
+   }
+}

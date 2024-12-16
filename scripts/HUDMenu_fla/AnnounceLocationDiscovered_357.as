@@ -1,0 +1,30 @@
+package HUDMenu_fla
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="HUDMenu_fla.AnnounceLocationDiscovered_357")]
+   public dynamic class AnnounceLocationDiscovered_357 extends MovieClip
+   {
+       
+      
+      public var Area_mc:MovieClip;
+      
+      public var Title_mc:MovieClip;
+      
+      public function AnnounceLocationDiscovered_357()
+      {
+         super();
+         addFrameScript(0,this.frame1,135,this.frame136);
+      }
+      
+      internal function frame1() : *
+      {
+         stop();
+      }
+      
+      internal function frame136() : *
+      {
+         stop();
+      }
+   }
+}
