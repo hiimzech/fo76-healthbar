@@ -165,39 +165,39 @@ package fl.motion
       
       public function setAdjustColorProperty(param1:int, param2:String, param3:*) : void
       {
-         var _loc6_:AdjustColor = null;
-         var _loc4_:ColorMatrixFilter = null;
-         var _loc5_:Array = null;
+         var _loc5_:ColorMatrixFilter = null;
+         var _loc6_:Array = null;
          if(param1 >= this.filters.length)
          {
             return;
          }
-         if((_loc6_ = this.adjustColorObjects[param1]) == null)
+         var _loc4_:AdjustColor;
+         if((_loc4_ = this.adjustColorObjects[param1]) == null)
          {
-            _loc6_ = new AdjustColor();
-            this.adjustColorObjects[param1] = _loc6_;
+            _loc4_ = new AdjustColor();
+            this.adjustColorObjects[param1] = _loc4_;
          }
          switch(param2)
          {
             case "adjustColorBrightness":
-               _loc6_.brightness = param3;
+               _loc4_.brightness = param3;
                break;
             case "adjustColorContrast":
-               _loc6_.contrast = param3;
+               _loc4_.contrast = param3;
                break;
             case "adjustColorSaturation":
-               _loc6_.saturation = param3;
+               _loc4_.saturation = param3;
                break;
             case "adjustColorHue":
-               _loc6_.hue = param3;
+               _loc4_.hue = param3;
          }
-         if(_loc6_.AllValuesAreSet())
+         if(_loc4_.AllValuesAreSet())
          {
-            if(_loc4_ = this.filters[param1] as ColorMatrixFilter)
+            if(_loc5_ = this.filters[param1] as ColorMatrixFilter)
             {
-               if(_loc5_ = _loc6_.CalculateFinalFlatArray())
+               if(_loc6_ = _loc4_.CalculateFinalFlatArray())
                {
-                  _loc4_.matrix = _loc5_;
+                  _loc5_.matrix = _loc6_;
                }
             }
          }

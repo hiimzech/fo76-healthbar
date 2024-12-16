@@ -51,6 +51,8 @@ package Overlay.PublicTeams
       
       public static const TEAM_TYPE_EXPEDITIONS:uint = 13;
       
+      public static const TEAM_TYPE_RAIDS:uint = 14;
+      
       public static const TEAM_STATUS_JOIN:uint = 0;
       
       public static const TEAM_STATUS_LEADER:uint = 1;
@@ -99,6 +101,8 @@ package Overlay.PublicTeams
                return "DailyOps";
             case TEAM_TYPE_EXPEDITIONS:
                return "Expeditions";
+            case TEAM_TYPE_RAIDS:
+               return "Raids";
             default:
                return "";
          }

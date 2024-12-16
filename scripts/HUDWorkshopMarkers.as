@@ -37,38 +37,38 @@ package
       
       override public function redrawUIComponent() : void
       {
-         var _loc1_:WorkshopMarker = null;
-         var _loc2_:Object = null;
+         var _loc3_:WorkshopMarker = null;
+         var _loc4_:Object = null;
          if(this.MarkersData == null)
          {
             return;
          }
-         var _loc3_:int = 0;
-         while(_loc3_ < this.MarkersData.length)
+         var _loc1_:int = 0;
+         while(_loc1_ < this.MarkersData.length)
          {
-            if(_loc3_ < this.MarkerMCs.length)
+            if(_loc1_ < this.MarkerMCs.length)
             {
-               _loc1_ = this.MarkerMCs[_loc3_];
+               _loc3_ = this.MarkerMCs[_loc1_];
             }
             else
             {
-               _loc1_ = new WorkshopMarker();
-               addChild(_loc1_);
-               this.MarkerMCs.push(_loc1_);
+               _loc3_ = new WorkshopMarker();
+               addChild(_loc3_);
+               this.MarkerMCs.push(_loc3_);
             }
-            _loc2_ = this.MarkersData[_loc3_];
-            _loc1_.x = _loc2_.fScreenX;
-            _loc1_.y = _loc2_.fScreenY;
-            _loc1_.Update(_loc2_.strDisplayName,_loc2_.strStateName,_loc2_.fCapturePct,_loc2_.bIsOffScreen,_loc2_.bPlayerInContestRadius);
-            _loc3_++;
+            _loc4_ = this.MarkersData[_loc1_];
+            _loc3_.x = _loc4_.fScreenX;
+            _loc3_.y = _loc4_.fScreenY;
+            _loc3_.Update(_loc4_.strDisplayName,_loc4_.strStateName,_loc4_.fCapturePct,_loc4_.bIsOffScreen,_loc4_.bPlayerInContestRadius);
+            _loc1_++;
          }
-         var _loc4_:int = _loc3_;
-         while(_loc4_ < this.MarkerMCs.length)
+         var _loc2_:int = _loc1_;
+         while(_loc2_ < this.MarkerMCs.length)
          {
-            removeChild(this.MarkerMCs[_loc4_]);
-            _loc4_++;
+            removeChild(this.MarkerMCs[_loc2_]);
+            _loc2_++;
          }
-         this.MarkerMCs.length = _loc3_;
+         this.MarkerMCs.length = _loc1_;
       }
    }
 }

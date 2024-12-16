@@ -30,41 +30,40 @@ package
       
       public function setTitleData(param1:String) : void
       {
-         var _loc2_:String = null;
-         var _loc3_:HUDObjectiveIcon = null;
-         var _loc4_:RegExp = /{#[^{#}]+}/g;
-         var _loc5_:* = GlobalFunc.LocalizeFormattedString(param1);
-         var _loc6_:int = 0;
-         var _loc7_:Object = _loc4_.exec(_loc5_);
-         while(Boolean(_loc7_) && _loc7_.index != -1)
+         var _loc6_:String = null;
+         var _loc7_:HUDObjectiveIcon = null;
+         var _loc2_:RegExp = /{#[^{#}]+}/g;
+         var _loc3_:* = GlobalFunc.LocalizeFormattedString(param1);
+         var _loc4_:int = 0;
+         var _loc5_:Object = _loc2_.exec(_loc3_);
+         while(Boolean(_loc5_) && _loc5_.index != -1)
          {
-            _loc2_ = String(_loc7_[0].replace("{#","").replace("}","").toUpperCase());
-            _loc6_++;
-            if(_loc6_ > this.m_ObjectiveIconsV.length)
+            _loc6_ = String(_loc5_[0].replace("{#","").replace("}","").toUpperCase());
+            _loc4_++;
+            if(_loc4_ > this.m_ObjectiveIconsV.length)
             {
-               _loc3_ = new HUDObjectiveIcon();
-               _loc3_.setData(_loc2_,_loc7_.index);
-               _loc3_.setColor(this.TitleText_tf.textColor);
-               this.m_ObjectiveIconsV.push(_loc3_);
-               addChild(_loc3_);
+               (_loc7_ = new HUDObjectiveIcon()).setData(_loc6_,_loc5_.index);
+               _loc7_.setColor(this.TitleText_tf.textColor);
+               this.m_ObjectiveIconsV.push(_loc7_);
+               addChild(_loc7_);
             }
             else
             {
-               this.m_ObjectiveIconsV[_loc6_ - 1].setData(_loc2_,_loc7_.index);
-               this.m_ObjectiveIconsV[_loc6_ - 1].setColor(this.TitleText_tf.textColor);
+               this.m_ObjectiveIconsV[_loc4_ - 1].setData(_loc6_,_loc5_.index);
+               this.m_ObjectiveIconsV[_loc4_ - 1].setColor(this.TitleText_tf.textColor);
             }
-            _loc5_ = _loc5_.replace(_loc7_[0],ICON_SPACE);
-            _loc7_ = _loc4_.exec(_loc5_);
+            _loc3_ = _loc3_.replace(_loc5_[0],ICON_SPACE);
+            _loc5_ = _loc2_.exec(_loc3_);
          }
-         if(_loc6_ > 0 && _loc5_.charAt(_loc5_.length - 1) == " ")
+         if(_loc4_ > 0 && _loc3_.charAt(_loc3_.length - 1) == " ")
          {
-            _loc5_ += "​";
+            _loc3_ += "​";
          }
-         while(_loc6_ < this.m_ObjectiveIconsV.length)
+         while(_loc4_ < this.m_ObjectiveIconsV.length)
          {
             removeChild(this.m_ObjectiveIconsV.pop());
          }
-         this.TitleText_tf.text = _loc5_;
+         this.TitleText_tf.text = _loc3_;
          if(this.TitleText_tf.length > 0 && this.m_ObjectiveIconsV.length > 0)
          {
             addEventListener(Event.EXIT_FRAME,this.onExitFrame);

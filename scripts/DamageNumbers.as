@@ -94,17 +94,17 @@ package
       
       public function RemoveDamageNumber(param1:int) : *
       {
-         var _loc2_:DamageNumberClip = null;
-         var _loc3_:int = 0;
-         while(_loc3_ < this.DamageClipVector.length)
+         var _loc3_:DamageNumberClip = null;
+         var _loc2_:int = 0;
+         while(_loc2_ < this.DamageClipVector.length)
          {
-            _loc2_ = this.DamageClipVector[_loc3_] as DamageNumberClip;
-            if(_loc2_.UniqueId == param1)
+            _loc3_ = this.DamageClipVector[_loc2_] as DamageNumberClip;
+            if(_loc3_.UniqueId == param1)
             {
-               this.DamageClipVector.splice(_loc3_,1);
-               removeChild(MovieClip(_loc2_));
+               this.DamageClipVector.splice(_loc2_,1);
+               removeChild(MovieClip(_loc3_));
             }
-            _loc3_++;
+            _loc2_++;
          }
       }
       

@@ -39,23 +39,23 @@ package
       
       public function AddSegments(param1:Array) : *
       {
-         var _loc2_:ActionPointBarSegment = null;
-         var _loc3_:Number = NaN;
+         var _loc4_:ActionPointBarSegment = null;
+         var _loc5_:Number = NaN;
          while(this.ActionPointSegments_mc.numChildren > 0)
          {
             this.ActionPointSegments_mc.removeChildAt(0);
          }
-         var _loc4_:Number = 0;
-         var _loc5_:uint = 0;
-         while(_loc5_ < param1.length)
+         var _loc2_:Number = 0;
+         var _loc3_:uint = 0;
+         while(_loc3_ < param1.length)
          {
-            _loc2_ = new ActionPointBarSegment();
-            _loc3_ = param1[_loc5_] * this.TotalBarWidth;
-            _loc2_.width = _loc3_ - 2 * this.SegmentBorder;
-            _loc2_.x = _loc4_ + this.SegmentBorder;
-            this.ActionPointSegments_mc.addChild(_loc2_);
-            _loc4_ += _loc3_;
-            _loc5_++;
+            _loc4_ = new ActionPointBarSegment();
+            _loc5_ = param1[_loc3_] * this.TotalBarWidth;
+            _loc4_.width = _loc5_ - 2 * this.SegmentBorder;
+            _loc4_.x = _loc2_ + this.SegmentBorder;
+            this.ActionPointSegments_mc.addChild(_loc4_);
+            _loc2_ += _loc5_;
+            _loc3_++;
          }
       }
       

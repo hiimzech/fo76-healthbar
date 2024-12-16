@@ -260,26 +260,26 @@ package
       
       private function onMenuStackChange(param1:FromClientDataEvent) : void
       {
-         var _loc2_:* = undefined;
-         var _loc3_:Boolean = false;
+         var _loc3_:* = undefined;
+         var _loc2_:Boolean = false;
          if(param1.data.menuStackA.length > 0)
          {
-            _loc2_ = 0;
-            while(_loc2_ < param1.data.menuStackA.length)
+            _loc3_ = 0;
+            while(_loc3_ < param1.data.menuStackA.length)
             {
-               switch(param1.data.menuStackA[_loc2_].menuName)
+               switch(param1.data.menuStackA[_loc3_].menuName)
                {
                   case "PerksMenu":
                   case "WorkshopMenu":
                   case "CampVendingMenu":
                   case "NPCVendingMenu":
                   case "ContainerMenu":
-                     _loc3_ = true;
+                     _loc2_ = true;
                      break;
                }
-               _loc2_++;
+               _loc3_++;
             }
-            if(_loc3_)
+            if(_loc2_)
             {
                this.setDisplayed(false);
             }
@@ -336,42 +336,42 @@ package
       
       private function consolidateQuestEvents() : Object
       {
-         var _loc1_:* = undefined;
-         var _loc2_:Array = null;
-         var _loc3_:uint = 0;
-         var _loc4_:Object = null;
+         var _loc2_:* = undefined;
+         var _loc3_:Array = null;
+         var _loc4_:uint = 0;
+         var _loc1_:Object = null;
          if(this.m_ForceConsolidateAllQuests)
          {
-            _loc1_ = BSUIDataManager.GetDataFromClient("QuestTrackerData").data.quests;
-            _loc2_ = [];
-            _loc3_ = 0;
-            while(_loc3_ < this.m_QuestData.length)
+            _loc2_ = BSUIDataManager.GetDataFromClient("QuestTrackerData").data.quests;
+            _loc3_ = [];
+            _loc4_ = 0;
+            while(_loc4_ < this.m_QuestData.length)
             {
-               if(this.questDataValidForDisplay(_loc1_[_loc3_]))
+               if(this.questDataValidForDisplay(_loc2_[_loc4_]))
                {
-                  _loc2_.push({
-                     "questID":_loc1_[_loc3_].questID,
+                  _loc3_.push({
+                     "questID":_loc2_[_loc4_].questID,
                      "eventType":QUEST_EVENT_INVALID
                   });
                }
-               _loc3_++;
+               _loc4_++;
             }
-            _loc4_ = {
-               "quests":_loc2_,
+            _loc1_ = {
+               "quests":_loc3_,
                "objectives":this.m_PendingObjectiveEvents.slice()
             };
             this.m_ForceConsolidateAllQuests = false;
          }
          else
          {
-            _loc4_ = {
+            _loc1_ = {
                "quests":this.m_PendingQuestEvents.slice(),
                "objectives":this.m_PendingObjectiveEvents.slice()
             };
          }
          this.m_PendingQuestEvents.splice(0);
          this.m_PendingObjectiveEvents.splice(0);
-         return _loc4_;
+         return _loc1_;
       }
       
       public function SetAnimationBlocked(param1:Boolean) : void
@@ -611,7 +611,7 @@ package
       public function arrangeQuests(param1:Boolean = false) : void
       {
          var _loc2_:int = 0;
-         var _loc3_:HUDQuestTrackerEntry = null;
+         var _loc6_:HUDQuestTrackerEntry = null;
          _loc2_ = 0;
          while(_loc2_ < this.m_DisplayedQuests.length)
          {
@@ -623,40 +623,39 @@ package
             _loc2_++;
          }
          this.m_DisplayedQuests.sort(this.sortDisplayedQuests);
+         var _loc3_:Boolean = false;
          var _loc4_:Boolean = false;
-         var _loc5_:Boolean = false;
-         var _loc6_:Number = 0;
+         var _loc5_:Number = 0;
          _loc2_ = 0;
          while(_loc2_ < this.m_DisplayedQuests.length)
          {
             if(this.m_DisplayedQuests[_loc2_].isEvent)
             {
-               _loc5_ = true;
+               _loc4_ = true;
             }
             else
             {
-               if(_loc5_)
+               if(_loc4_)
                {
                   if(param1)
                   {
-                     this.eventQuestDividerPos(_loc6_);
+                     this.eventQuestDividerPos(_loc5_);
                   }
                   else
                   {
-                     this.EventQuestDivider_mc.y = _loc6_ + QUEST_SPACING;
+                     this.EventQuestDivider_mc.y = _loc5_ + QUEST_SPACING;
                   }
-                  _loc6_ += this.EventQuestDivider_mc.Sizer_mc.height + QUEST_SPACING;
-                  _loc4_ = true;
+                  _loc5_ += this.EventQuestDivider_mc.Sizer_mc.height + QUEST_SPACING;
+                  _loc3_ = true;
                }
-               _loc5_ = false;
+               _loc4_ = false;
             }
-            _loc3_ = this.m_DisplayedQuests[_loc2_];
-            _loc3_.setYPos(_loc6_,param1);
-            _loc6_ = _loc6_ + _loc3_.fullHeight + QUEST_SPACING;
+            (_loc6_ = this.m_DisplayedQuests[_loc2_]).setYPos(_loc5_,param1);
+            _loc5_ = _loc5_ + _loc6_.fullHeight + QUEST_SPACING;
             _loc2_++;
          }
-         this.eventQuestDividerVisible(_loc4_);
-         this.m_EventQuestDividerVisible = _loc4_;
+         this.eventQuestDividerVisible(_loc3_);
+         this.m_EventQuestDividerVisible = _loc3_;
       }
       
       private function initializeObjective(param1:Object) : HUDQuestTrackerObjective
@@ -684,64 +683,62 @@ package
       
       private function initializeQuest(param1:Object, param2:Boolean = false) : HUDQuestTrackerEntry
       {
-         var _loc3_:HUDQuestTrackerObjective = null;
-         var _loc4_:Object = null;
-         var _loc5_:* = undefined;
-         var _loc6_:HUDQuestTrackerEntry;
-         (_loc6_ = new HUDQuestTrackerEntry()).tracker = this;
-         _loc6_.title = param1.title;
-         _loc6_.questID = param1.questID;
-         _loc6_.state = param1.state;
-         _loc6_.isEvent = param1.isEventQuest;
-         _loc6_.isDisplayedToTeam = param1.isDisplayedToTeam;
-         _loc6_.questDisplayType = param1.questDisplayType;
-         _loc6_.isShareable = param1.isShareable;
-         _loc6_.useProvider = true;
-         _loc6_.timer = param1.timer;
-         for(_loc5_ in param1.objectives)
+         var _loc4_:HUDQuestTrackerObjective = null;
+         var _loc5_:Object = null;
+         var _loc6_:* = undefined;
+         var _loc3_:HUDQuestTrackerEntry = new HUDQuestTrackerEntry();
+         _loc3_.tracker = this;
+         _loc3_.title = param1.title;
+         _loc3_.questID = param1.questID;
+         _loc3_.state = param1.state;
+         _loc3_.isEvent = param1.isEventQuest;
+         _loc3_.questDisplayType = param1.questDisplayType;
+         _loc3_.isDisplayedToTeam = param1.isDisplayedToTeam;
+         _loc3_.isShareable = param1.isShareable;
+         _loc3_.useProvider = true;
+         _loc3_.timer = param1.timer;
+         for(_loc6_ in param1.objectives)
          {
-            if((_loc4_ = param1.objectives[_loc5_]).state == QUEST_STATE_INPROGRESS && _loc4_.isDisplayed && Boolean(_loc4_.isActive))
+            if((_loc5_ = param1.objectives[_loc6_]).state == QUEST_STATE_INPROGRESS && _loc5_.isDisplayed && Boolean(_loc5_.isActive))
             {
-               _loc3_ = this.initializeObjective(_loc4_);
-               _loc3_.questID = _loc6_.questID;
-               _loc6_.addObjective(_loc3_);
+               (_loc4_ = this.initializeObjective(_loc5_)).questID = _loc3_.questID;
+               _loc3_.addObjective(_loc4_);
                if(!param2)
                {
-                  _loc3_.stateUpdate();
+                  _loc4_.stateUpdate();
                }
             }
          }
-         _loc6_.arrangeObjectives();
-         return _loc6_;
+         _loc3_.arrangeObjectives();
+         return _loc3_;
       }
       
       private function populateFull() : void
       {
          var _loc1_:HUDQuestTrackerEntry = null;
-         var _loc2_:Object = null;
-         var _loc3_:HUDQuestTrackerEntry = null;
+         var _loc4_:Object = null;
+         var _loc5_:HUDQuestTrackerEntry = null;
          this.m_BusyAnimating = false;
-         var _loc4_:* = this.m_DisplayedQuests.length;
-         while(_loc4_ > 0)
+         var _loc2_:* = this.m_DisplayedQuests.length;
+         while(_loc2_ > 0)
          {
             _loc1_ = this.m_DisplayedQuests.pop();
             _loc1_.useProvider = false;
             removeChild(_loc1_);
-            _loc4_--;
+            _loc2_--;
          }
          this.setDisplayed(true);
-         var _loc5_:uint = 0;
-         while(_loc5_ < this.m_QuestData.length)
+         var _loc3_:uint = 0;
+         while(_loc3_ < this.m_QuestData.length)
          {
-            _loc2_ = this.m_QuestData[_loc5_];
-            if(this.questDataValidForDisplay(_loc2_))
+            _loc4_ = this.m_QuestData[_loc3_];
+            if(this.questDataValidForDisplay(_loc4_))
             {
-               _loc3_ = this.initializeQuest(_loc2_);
-               _loc3_.stateUpdate();
-               this.m_DisplayedQuests.push(_loc3_);
-               addChild(_loc3_);
+               (_loc5_ = this.initializeQuest(_loc4_)).stateUpdate();
+               this.m_DisplayedQuests.push(_loc5_);
+               addChild(_loc5_);
             }
-            _loc5_++;
+            _loc3_++;
          }
          this.arrangeQuests();
       }
@@ -1011,7 +1008,7 @@ package
       
       private function processQuestUpdateEvents() : void
       {
-         var delayMS:uint = 0;
+         var delayMS:uint;
          this.m_BusyAnimating = true;
          this.m_AnimationPassedRearrange = false;
          delayMS = 0;
@@ -1036,15 +1033,17 @@ package
       
       private function doProcessQuestUpdateEvents() : uint
       {
-         var questsToRemove:Boolean = false;
-         var focusQuestCount:uint = 0;
-         var updateEventInfo:Array = null;
-         var findQuestEventByID:* = undefined;
-         var findObjEventByID:* = undefined;
-         var updateMatchObj:Object = null;
-         var questEventIdx:uint = 0;
-         var objEventIdx:uint = 0;
-         var questFocusAnim:* = undefined;
+         var questsToRemove:Boolean;
+         var focusQuestCount:uint;
+         var updateEventInfo:Array;
+         var findQuestEventByID:*;
+         var findObjEventByID:*;
+         var updateMatchObj:Object;
+         var questEventIdx:uint;
+         var objEventIdx:uint;
+         var questFocusAnim:*;
+         var tempQuestData:Object = null;
+         var tempObjectiveData:Object = null;
          var newQuests:Vector.<HUDQuestTrackerEntry> = null;
          var objectivesUpdated:Vector.<HUDQuestTrackerObjective> = null;
          var newObjectives:Vector.<HUDQuestTrackerObjective> = null;
@@ -1053,16 +1052,6 @@ package
          var tempDisplayObjectives:Vector.<HUDQuestTrackerObjective> = null;
          var objectivesCompleted:Vector.<HUDQuestTrackerObjective> = null;
          var objectivesMergeChanged:Vector.<HUDQuestTrackerObjective> = null;
-         var tempQuestData:Object = null;
-         var tempObjectiveData:Object = null;
-         newQuests = null;
-         objectivesUpdated = null;
-         newObjectives = null;
-         questsCompleted = null;
-         tempDisplayQuests = null;
-         tempDisplayObjectives = null;
-         objectivesCompleted = null;
-         objectivesMergeChanged = null;
          var questEvent:Object = null;
          var objectiveEvent:Object = null;
          var questEventData:Object = null;
@@ -1571,20 +1560,20 @@ package
       {
          var _loc1_:HUDQuestTrackerEntry = null;
          var _loc2_:HUDQuestTrackerObjective = null;
-         var _loc3_:uint = 0;
          var _loc4_:uint = 0;
-         while(_loc4_ < this.m_DisplayedQuests.length)
+         var _loc3_:uint = 0;
+         while(_loc3_ < this.m_DisplayedQuests.length)
          {
-            _loc1_ = this.m_DisplayedQuests[_loc4_];
+            _loc1_ = this.m_DisplayedQuests[_loc3_];
             _loc1_.onQuestDataChange(this.m_QuestData);
-            _loc3_ = 0;
-            while(_loc3_ < _loc1_.objectives.length)
+            _loc4_ = 0;
+            while(_loc4_ < _loc1_.objectives.length)
             {
-               _loc2_ = _loc1_.objectives[_loc3_];
+               _loc2_ = _loc1_.objectives[_loc4_];
                _loc2_.onQuestDataChange(this.m_QuestData);
-               _loc3_++;
+               _loc4_++;
             }
-            _loc4_++;
+            _loc3_++;
          }
       }
       
@@ -1620,7 +1609,7 @@ package
                throw new Error("test_objectiveProgressChange : Could not find objective with usable progress.");
             }
             newProgress = Math.random() * 0.9 + 0.1;
-            trace("Progress for quest " + objectiveData.questID + " objective " + objectiveData.objectiveID + " set to " + newProgress);
+            trace("TEST | Progress for quest " + objectiveData.questID + " objective " + objectiveData.objectiveID + " set to " + newProgress);
             objectiveData.progressMeter = newProgress;
             this.test_forceQuestUpdateCallbacks();
          }
@@ -1667,7 +1656,7 @@ package
                throw new Error("test_objectiveTimerChange : Could not find objective with usable timer.");
             }
             newTimer = Math.random() * 2000 + 5;
-            trace("Timer for quest " + objectiveData.questID + " objective " + objectiveData.objectiveID + " set to " + newTimer);
+            trace("TEST | Timer for quest " + objectiveData.questID + " objective " + objectiveData.objectiveID + " set to " + newTimer);
             objectiveData.timer = newTimer;
             this.test_forceQuestUpdateCallbacks();
          }
@@ -1702,7 +1691,7 @@ package
                throw new Error("test_objectiveTimerChange : Could not find quest with usable timer.");
             }
             newTimer = Math.random() * 2000 + 5;
-            trace("Timer for quest " + questData.questID + " set to " + newTimer);
+            trace("TEST | Timer for quest " + questData.questID + " set to " + newTimer);
             questData.timer = newTimer;
             this.test_forceQuestUpdateCallbacks();
          }
@@ -1751,7 +1740,7 @@ package
             newState = Math.floor(Math.random() * 3) + 1;
             objectiveData.announceState = newState;
             this.test_forceQuestUpdateCallbacks();
-            trace("Alert state for quest " + questData.questID + " objective " + objectiveData.objectiveID + " set to " + newState);
+            trace("TEST | Alert state for quest " + questData.questID + " objective " + objectiveData.objectiveID + " set to " + newState);
          }
          catch(e:Error)
          {
@@ -1761,13 +1750,13 @@ package
       
       private function test_questStateUpdate(param1:String, param2:Boolean, param3:uint) : *
       {
-         var aStateType:String = param1;
-         var aStateEnabled:Boolean = param2;
-         var aEventType:uint = param3;
          var foundQuest:Boolean = false;
          var questID:String = null;
          var questData:Object = null;
          var i:uint = 0;
+         var aStateType:String = param1;
+         var aStateEnabled:Boolean = param2;
+         var aEventType:uint = param3;
          try
          {
             foundQuest = false;
@@ -1787,7 +1776,7 @@ package
             {
                throw new Error("Could not find quest to change state type \'" + aStateType + "\' to " + aStateEnabled + ", event type " + aEventType);
             }
-            trace("Quest " + questID + " state \'" + aStateType + "\' to " + aStateEnabled + ", event type " + aEventType + " (" + questData.title + ")");
+            trace("TEST | Quest " + questID + " state \'" + aStateType + "\' to " + aStateEnabled + ", event type " + aEventType + " (" + questData.title + ")");
             this.m_TempNewQuestEventData = {
                "questEvents":[{
                   "eventType":aEventType,
@@ -1805,10 +1794,10 @@ package
       
       private function test_questComplete(param1:Boolean = false) : *
       {
-         var aFailed:Boolean = param1;
          var foundQuest:Boolean = false;
          var questData:Object = null;
          var i:uint = 0;
+         var aFailed:Boolean = param1;
          try
          {
             foundQuest = false;
@@ -1856,7 +1845,7 @@ package
             "title":"Test objective " + Math.floor(Math.random() * 256),
             "objectiveID":"tobj" + Math.floor(Math.random() * 256),
             "isOptional":(Math.random() > 0.9 ? true : false),
-            "countMax":(!!_loc2_ ? _loc1_ : 0),
+            "countMax":(_loc2_ ? _loc1_ : 0),
             "count":Math.floor(Math.random() * _loc1_),
             "state":_loc3_,
             "timer":(Math.random() > 0.9 ? Math.floor(Math.random() * 250) : false),
@@ -1926,7 +1915,7 @@ package
                quest = this.m_QuestData[i];
                if(this.questDataValidForDisplay(quest) && this.getDisplayedQuestByID(quest.questID) != null)
                {
-                  trace("removing quest " + i + " : " + quest.title);
+                  trace("TEST | removing quest " + i + " : " + quest.title);
                   this.m_QuestData.splice(i,1);
                   removedQuest = true;
                   break;
@@ -1937,7 +1926,7 @@ package
             {
                throw new Error("Unable to remove quest.");
             }
-            trace("removed quest event....");
+            trace("TEST | removed quest event....");
             this.m_TempNewQuestEventData = {
                "objectiveEvents":[],
                "questEvents":[]
@@ -1962,12 +1951,12 @@ package
       
       private function test_objectiveCountUpdate(param1:Boolean = true) : *
       {
-         var aAdd:Boolean = param1;
          var foundObjective:Boolean = false;
          var quest:Object = null;
          var objective:Object = null;
          var i:uint = 0;
          var oIndex:uint = 0;
+         var aAdd:Boolean = param1;
          try
          {
             foundObjective = false;
@@ -1984,7 +1973,7 @@ package
                      {
                         objective = quest.objectives[oIndex];
                         foundObjective = true;
-                        trace("changing objective " + oIndex + " count for quest:: " + quest.title);
+                        trace("TEST | changing objective " + oIndex + " count for quest:: " + quest.title);
                         if(aAdd)
                         {
                            if(objective.count > 0)
@@ -2087,7 +2076,7 @@ package
                quest = this.m_QuestData[i];
                if(quest.isActive)
                {
-                  trace("quest name is" + quest.title);
+                  trace("TEST | quest name is" + quest.title);
                   objective = this.test_createObjective();
                   quest.objectives.push(objective);
                   foundQuest = true;
@@ -2117,7 +2106,6 @@ package
       
       private function test_objectiveComplete(param1:Boolean = false) : *
       {
-         var aFailed:Boolean = param1;
          var foundQuest:Boolean = false;
          var quest:Object = null;
          var objectiveID:String = null;
@@ -2126,6 +2114,7 @@ package
          var oIndex:uint = 0;
          var tempQuest:HUDQuestTrackerEntry = null;
          var tempObjective:HUDQuestTrackerObjective = null;
+         var aFailed:Boolean = param1;
          try
          {
             foundQuest = false;

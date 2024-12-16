@@ -97,19 +97,19 @@ package com.adobe.serialization.json
       
       final private function parseObject() : Object
       {
-         var _loc1_:String = null;
-         var _loc2_:Object = new Object();
+         var _loc2_:String = null;
+         var _loc1_:Object = new Object();
          this.nextValidToken();
          if(this.token.type == JSONTokenType.RIGHT_BRACE)
          {
-            return _loc2_;
+            return _loc1_;
          }
          if(!this.strict && this.token.type == JSONTokenType.COMMA)
          {
             this.nextValidToken();
             if(this.token.type == JSONTokenType.RIGHT_BRACE)
             {
-               return _loc2_;
+               return _loc1_;
             }
             this.tokenizer.parseError("Leading commas are not supported.  Expecting \'}\' but found " + this.token.value);
          }
@@ -117,12 +117,12 @@ package com.adobe.serialization.json
          {
             if(this.token.type == JSONTokenType.STRING)
             {
-               _loc1_ = String(this.token.value);
+               _loc2_ = String(this.token.value);
                this.nextValidToken();
                if(this.token.type == JSONTokenType.COLON)
                {
                   this.nextToken();
-                  _loc2_[_loc1_] = this.parseValue();
+                  _loc1_[_loc2_] = this.parseValue();
                   this.nextValidToken();
                   if(this.token.type == JSONTokenType.RIGHT_BRACE)
                   {
@@ -136,7 +136,7 @@ package com.adobe.serialization.json
                         this.checkValidToken();
                         if(this.token.type == JSONTokenType.RIGHT_BRACE)
                         {
-                           return _loc2_;
+                           return _loc1_;
                         }
                      }
                   }
@@ -155,7 +155,7 @@ package com.adobe.serialization.json
                this.tokenizer.parseError("Expecting string but found " + this.token.value);
             }
          }
-         return _loc2_;
+         return _loc1_;
       }
       
       final private function parseValue() : Object

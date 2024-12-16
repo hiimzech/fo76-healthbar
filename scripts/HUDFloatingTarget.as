@@ -283,25 +283,25 @@ package
       
       override public function redrawUIComponent() : void
       {
-         var _loc1_:Array = null;
-         var _loc2_:String = null;
-         var _loc3_:* = undefined;
+         var _loc2_:Array = null;
+         var _loc3_:String = null;
+         var _loc4_:* = undefined;
          if(this.m_AlertState > ALERT_STATE_NONE)
          {
             this.Alert_mc.visible = true;
-            _loc1_ = this.Alert_mc.currentLabels;
-            _loc2_ = "AlertState1";
-            _loc3_ = 0;
-            while(_loc3_ < _loc1_.length)
+            _loc2_ = this.Alert_mc.currentLabels;
+            _loc3_ = "AlertState1";
+            _loc4_ = 0;
+            while(_loc4_ < _loc2_.length)
             {
-               if(_loc1_[_loc3_].name == "AlertState" + this.m_AlertState)
+               if(_loc2_[_loc4_].name == "AlertState" + this.m_AlertState)
                {
-                  _loc2_ = String(_loc1_[_loc3_].name);
+                  _loc3_ = String(_loc2_[_loc4_].name);
                   break;
                }
-               _loc3_++;
+               _loc4_++;
             }
-            this.Alert_mc.gotoAndPlay(_loc2_);
+            this.Alert_mc.gotoAndPlay(_loc3_);
          }
          else
          {
@@ -312,9 +312,9 @@ package
          {
             this.Objective_mc.setTitleData(this.m_Label);
          }
-         var _loc4_:TextField;
-         (_loc4_ = this.Alert_mc.AlertText_mc.AlertText_tf).text = this.m_AlertMessage != null ? this.m_AlertMessage : "";
-         this.Alert_mc.Backer_mc.Box_mc.width = _loc4_.getLineMetrics(0).width + this.m_AlertSizeBuffer;
+         var _loc1_:TextField = this.Alert_mc.AlertText_mc.AlertText_tf;
+         _loc1_.text = this.m_AlertMessage != null ? this.m_AlertMessage : "";
+         this.Alert_mc.Backer_mc.Box_mc.width = _loc1_.getLineMetrics(0).width + this.m_AlertSizeBuffer;
          this.setType();
       }
    }

@@ -41,6 +41,8 @@ package
       
       public var Name_tf:TextField;
       
+      public var Title_tf:TextField;
+      
       public var Level_tf:TextField;
       
       public var Emote_mc:EmoteWidget;
@@ -70,6 +72,8 @@ package
       private var _EntityID:uint;
       
       private var _Name:String;
+      
+      private var _Title:String;
       
       private var _Rads:Number;
       
@@ -146,6 +150,7 @@ package
          Extensions.enabled = true;
          this._EntityID = uint.MAX_VALUE;
          this._Name = "PlayerName";
+         this._Title = "";
          this._HPPercent = 1;
          this._Rads = 0;
          this._PlayerState = "hostile";
@@ -154,12 +159,16 @@ package
          this.Emote_mc.scale = 1.2;
          this._deadStateBaseY = this.DeadState_mc.y;
          this._emoteBaseY = this.Emote_mc.y;
-         this.Name_tf = this.NamePlateNameGroup_mc.Name_tf;
-         this.Level_tf = this.NamePlateNameGroup_mc.Level_mc.Level_tf;
+         if(this.NamePlateNameGroup_mc)
+         {
+            this.Name_tf = this.NamePlateNameGroup_mc.Name_tf;
+            this.Title_tf = this.NamePlateNameGroup_mc.Title_tf;
+            this.Level_tf = this.NamePlateNameGroup_mc.Level_mc.Level_tf;
+            this.PTNameplate_mc = this.NamePlateNameGroup_mc.PTNameplate_mc;
+         }
          this._alertBaseY = this.AlertText_tf.y;
          TextFieldEx.setTextAutoSize(this.Level_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
          TextFieldEx.setTextAutoSize(this.Bounty_mc.Bounty_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
-         this.PTNameplate_mc = this.NamePlateNameGroup_mc.PTNameplate_mc;
          this.PTHUDIcon_mc = this.PTNameplate_mc.PTHUDIcon_mc;
          this.PTHUDIconSmall_mc = this.PTNameplate_mc.PTHUDIconSmall_mc;
          TextFieldEx.setTextAutoSize(this.PTNameplate_mc.PTNameplateLabel_mc.PTLabel_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
@@ -217,9 +226,15 @@ package
       
       public function set displayName(param1:String) : void
       {
-         if(param1 != this._Name)
+         var _loc2_:Array = GlobalFunc.GeneratePlayerNameAndTitleArray(param1);
+         if(this._Name != _loc2_[0] || _loc2_.length > 1 && this._Title != _loc2_[1] || _loc2_.length == 1 && this._Title != "")
          {
-            this._Name = param1;
+            this._Name = _loc2_[0];
+            this._Title = _loc2_.length > 1 ? String(_loc2_[1]) : "";
+            if(this._Title == " ")
+            {
+               this._Title = "";
+            }
             SetIsDirty();
          }
       }
@@ -452,61 +467,63 @@ package
       
       override public function redrawUIComponent() : void
       {
-         var _loc1_:TextField = null;
-         var _loc2_:Point = null;
-         var _loc3_:Point = null;
-         var _loc4_:Point = null;
+         var _loc11_:TextField = null;
+         var _loc12_:Number = NaN;
+         var _loc13_:Number = NaN;
+         var _loc14_:Point = null;
+         var _loc15_:Point = null;
+         var _loc16_:Point = null;
+         var _loc1_:Boolean = false;
+         var _loc2_:Boolean = true;
+         var _loc3_:Boolean = false;
+         var _loc4_:Boolean = false;
          var _loc5_:Boolean = false;
-         var _loc6_:Boolean = true;
-         var _loc7_:Boolean = false;
-         var _loc8_:Boolean = false;
-         var _loc9_:Boolean = false;
-         var _loc10_:uint = GlobalFunc.COLOR_TEXT_HEADER;
+         var _loc6_:uint = GlobalFunc.COLOR_TEXT_HEADER;
          switch(this._PlayerState)
          {
             case "eventgroupmate":
                if(this._inLOS && this._Distance < DISTANCE_VISIBLE_THRESHOLD)
                {
-                  _loc7_ = true;
+                  _loc3_ = true;
                }
                else
                {
-                  _loc5_ = true;
+                  _loc1_ = true;
                }
                break;
             case "teammate":
-               _loc9_ = this._IsBeyondRailLimits;
-               _loc7_ = true;
+               _loc5_ = this._IsBeyondRailLimits;
+               _loc3_ = true;
                if(this._Distance >= DISTANCE_VISIBLE_THRESHOLD)
                {
-                  _loc8_ = true;
+                  _loc4_ = true;
                }
                break;
             case "hostile":
             case "hostileGroup":
-               _loc6_ = false;
-               _loc10_ = GlobalFunc.COLOR_TEXT_ENEMY;
+               _loc2_ = false;
+               _loc6_ = GlobalFunc.COLOR_TEXT_ENEMY;
                if(this._inLOS && (this._Distance <= NON_ALLY_MAX_DISTANCE || this._isNuclearWinterMode))
                {
-                  _loc5_ = true;
+                  _loc1_ = true;
                }
                break;
             case "nonhostile":
             case "friend":
             case "potentialHostile":
-               _loc7_ = this._inLOS && this._Distance <= NON_ALLY_MAX_DISTANCE;
-               _loc10_ = GlobalFunc.COLOR_TEXT_BODY;
+               _loc3_ = this._inLOS && this._Distance <= NON_ALLY_MAX_DISTANCE;
+               _loc6_ = GlobalFunc.COLOR_TEXT_BODY;
          }
          if(this._IsLocalPlayer)
          {
-            _loc7_ = false;
+            _loc3_ = false;
          }
-         var _loc11_:Boolean = false;
+         var _loc7_:Boolean = false;
          if(this._isTeammate || this._isEventGroup && !this._isHostile)
          {
             if(this._deadState == DEAD_STATE_DBNO || this._deadState == DEAD_STATE_DEAD)
             {
-               _loc11_ = true;
+               _loc7_ = true;
                if(this._deadState == DEAD_STATE_DBNO)
                {
                   if(this.DisplayedDeadState != "dbno")
@@ -522,26 +539,33 @@ package
                }
             }
          }
-         this.DeadState_mc.visible = _loc11_;
-         this.Name_tf.textColor = _loc10_;
-         var _loc12_:String = "";
-         var _loc13_:* = this._WantedState == "mostWanted";
+         this.DeadState_mc.visible = _loc7_;
+         if(this.Name_tf)
+         {
+            this.Name_tf.textColor = _loc6_;
+         }
+         if(this.Title_tf)
+         {
+            this.Title_tf.textColor = _loc6_;
+         }
+         var _loc8_:String = "";
+         var _loc9_:* = this._WantedState == "mostWanted";
          if(!this._IsLocalPlayer && this._inLOS && this._Distance <= NON_ALLY_MAX_DISTANCE)
          {
             if(this._IsRevengeTarget)
             {
-               _loc12_ == "$REVENGE TARGET";
+               _loc8_ == "$REVENGE TARGET";
             }
-            else if(_loc13_)
+            else if(_loc9_)
             {
-               _loc12_ = "$MOSTWANTED";
+               _loc8_ = "$MOSTWANTED";
             }
             else if(this._WantedState == "wanted")
             {
-               _loc12_ = "$WANTED";
+               _loc8_ = "$WANTED";
             }
          }
-         GlobalFunc.SetText(this.AlertText_tf,_loc12_,false);
+         GlobalFunc.SetText(this.AlertText_tf,_loc8_,false);
          if(!this._IsLocalPlayer && this._inLOS && (this._WantedState == "wanted" || this._WantedState == "mostWanted") && this._Distance <= NON_ALLY_MAX_DISTANCE)
          {
             this.Bounty_mc.visible = true;
@@ -553,7 +577,7 @@ package
             this.Bounty_mc.visible = false;
             this.AlertText_tf.y = this._alertBaseY;
          }
-         this.ScreenEdgeArrow_mc.visible = _loc9_;
+         this.ScreenEdgeArrow_mc.visible = _loc5_;
          if(this.ScreenEdgeArrow_mc.visible)
          {
             if(this._PlayerState == "teammate")
@@ -571,12 +595,12 @@ package
             }
             this.ScreenEdgeArrow_mc.rotation = this._OffScreenAngle;
          }
-         this.Arrow_mc.visible = _loc5_ && !_loc9_ && this._PlayerState != "teammate";
+         this.Arrow_mc.visible = _loc1_ && !_loc5_ && this._PlayerState != "teammate";
          if(this.Arrow_mc.visible)
          {
-            if(_loc6_)
+            if(_loc2_)
             {
-               if(_loc10_ == GlobalFunc.COLOR_TEXT_BODY)
+               if(_loc6_ == GlobalFunc.COLOR_TEXT_BODY)
                {
                   if(this.DisplayedArrowState != "neutral")
                   {
@@ -596,61 +620,59 @@ package
                this.Arrow_mc.gotoAndStop("enemy");
             }
          }
-         this.AllyDistance_mc.visible = _loc8_ && !this._EmoteVisible && !_loc9_;
+         this.AllyDistance_mc.visible = _loc4_ && !this._EmoteVisible && !_loc5_;
          if(this.AllyDistance_mc.visible)
          {
+            this.AllyDistance_mc.gotoAndStop(Boolean(this._Title) && this._Title.length > 0 ? "title" : "default");
             this.AllyDistance_mc.AllyDistance_tf.text = Math.floor(this._Distance);
          }
-         this.NamePlateNameGroup_mc.visible = _loc7_ && !_loc9_;
+         this.NamePlateNameGroup_mc.visible = _loc3_ && !_loc5_;
          if(this.NamePlateNameGroup_mc.visible)
          {
             if(this._isLeader && this._isInConversation)
             {
-               _loc1_ = new TextField();
-               _loc1_.text = " $$InConversation";
-               GlobalFunc.SetText(this.Name_tf,this._Name + _loc1_.text,false);
+               (_loc11_ = new TextField()).text = " $$InConversation";
+               GlobalFunc.SetText(this.Name_tf,this._Name + _loc11_.text,false);
             }
             else
             {
                GlobalFunc.SetText(this.Name_tf,this._Name,false);
             }
+            if(this.Title_tf)
+            {
+               GlobalFunc.SetText(this.Title_tf,this._Title,false);
+               GlobalFunc.TruncateSingleLineText(this.Title_tf);
+            }
          }
          if(this.DeadState_mc.visible)
          {
-            if(this.NamePlateNameGroup_mc.visible)
-            {
-               this.DeadState_mc.y = this._deadStateBaseY - this.Name_tf.getLineMetrics(0).height - ICON_SPACING;
-            }
-            else
-            {
-               this.DeadState_mc.y = this._deadStateBaseY;
-            }
+            this.DeadState_mc.y = this.NamePlateNameGroup_mc.visible ? this._deadStateBaseY - this.Name_tf.getLineMetrics(0).height - ICON_SPACING : this._deadStateBaseY;
             this.Emote_mc.y = this._emoteBaseY - (this._deadStateBaseY - this.DeadState_mc.y) - this.DeadState_mc.height - ICON_SPACING * 2;
          }
          else
          {
             this.Emote_mc.y = this._emoteBaseY;
          }
-         var _loc14_:Array = [];
+         var _loc10_:Array = [];
          if(this.Arrow_mc.visible)
          {
-            _loc14_.push(this.Arrow_mc);
+            _loc10_.push(this.Arrow_mc);
          }
-         if(this.NamePlateNameGroup_mc.visible)
+         if(this.NamePlateNameGroup_mc.visible && Boolean(this.Title_tf))
          {
-            _loc14_.push(this.Name_tf);
+            _loc10_.push(this.Title_tf.textWidth > this.Name_tf.textWidth ? this.Title_tf : this.Name_tf);
          }
-         this.SpeakerIcon_mc.visible = (this.NamePlateNameGroup_mc.visible || _loc5_ && (_loc6_ || this._inLOS)) && this._voiceChatStatus != GlobalFunc.VOICE_STATUS_UNAVAILABLE;
+         this.SpeakerIcon_mc.visible = (this.NamePlateNameGroup_mc.visible || _loc1_ && (_loc2_ || this._inLOS)) && this._voiceChatStatus != GlobalFunc.VOICE_STATUS_UNAVAILABLE;
          if(this.SpeakerIcon_mc.visible)
          {
-            GlobalFunc.updateVoiceIndicator(this.SpeakerIcon_mc,this._voiceChatStatus > GlobalFunc.VOICE_STATUS_UNAVAILABLE,this._voiceChatStatus == GlobalFunc.VOICE_STATUS_SPEAKING,this._isSpeakingInSameChannel,_loc10_ == GlobalFunc.COLOR_TEXT_HEADER,_loc10_ == GlobalFunc.COLOR_TEXT_ENEMY);
+            GlobalFunc.updateVoiceIndicator(this.SpeakerIcon_mc,this._voiceChatStatus > GlobalFunc.VOICE_STATUS_UNAVAILABLE,this._voiceChatStatus == GlobalFunc.VOICE_STATUS_SPEAKING,this._isSpeakingInSameChannel,_loc6_ == GlobalFunc.COLOR_TEXT_HEADER,_loc6_ == GlobalFunc.COLOR_TEXT_ENEMY);
          }
          if(this._Level > 0)
          {
             this.NamePlateNameGroup_mc.Level_mc.visible = true;
-            _loc14_.unshift(this.NamePlateNameGroup_mc.Level_mc);
+            _loc10_.unshift(this.NamePlateNameGroup_mc.Level_mc);
             this.Level_tf.text = this._Level.toString();
-            switch(_loc10_)
+            switch(_loc6_)
             {
                case GlobalFunc.COLOR_TEXT_ENEMY:
                   this.NamePlateNameGroup_mc.Level_mc.gotoAndStop("red");
@@ -666,8 +688,28 @@ package
          {
             this.NamePlateNameGroup_mc.Level_mc.visible = false;
          }
-         _loc14_.push(this.SpeakerIcon_mc);
-         GlobalFunc.arrangeItems(_loc14_,false,GlobalFunc.ALIGN_CENTER,NAME_LEVEL_SPACING);
+         _loc10_.push(this.SpeakerIcon_mc);
+         GlobalFunc.arrangeItems(_loc10_,false,GlobalFunc.ALIGN_CENTER,NAME_LEVEL_SPACING);
+         if(this.NamePlateNameGroup_mc.visible && Boolean(this.Title_tf))
+         {
+            if(this.Title_tf.textWidth > this.Name_tf.textWidth)
+            {
+               this.Name_tf.x = this.Title_tf.x;
+            }
+            else
+            {
+               this.Title_tf.x = this.Name_tf.x;
+            }
+            if(this.NamePlateNameGroup_mc.Level_mc)
+            {
+               _loc12_ = 0;
+               if(Boolean(this._Title) && this._Title.length > 0)
+               {
+                  _loc12_ = (this.Title_tf.y + this.Title_tf.textHeight - this.Name_tf.y) / 2 - this.NamePlateNameGroup_mc.Level_mc.height / 3;
+               }
+               this.NamePlateNameGroup_mc.Level_mc.y = this.Name_tf.y + _loc12_;
+            }
+         }
          if(this._isPublicTeamLeader && PublicTeamsShared.IsValidPublicTeamType(this._teamType))
          {
             if(this._Distance >= PT_NAMEPLATE_DISTANCE_THRESHOLD)
@@ -694,9 +736,9 @@ package
             }
             this.PTNameplate_mc.visible = true;
             this.PTNameplate_mc.x = this.NamePlateNameGroup_mc.Level_mc.x - PT_NAMEPLATE_OFFSET;
-            if(this.Name_tf.textWidth + PT_NAMEPLATE_WIDTH_OFFSET > PT_NAMEPLATE_MIN_WIDTH)
+            if((_loc13_ = Math.max(this.Name_tf.textWidth,!!this.Title_tf ? this.Title_tf.textWidth : 0)) + PT_NAMEPLATE_WIDTH_OFFSET > PT_NAMEPLATE_MIN_WIDTH)
             {
-               this.PTNameplate_mc.PTNameplateBG_mc.width = this.Name_tf.textWidth + PT_NAMEPLATE_WIDTH_OFFSET;
+               this.PTNameplate_mc.PTNameplateBG_mc.width = _loc13_ + PT_NAMEPLATE_WIDTH_OFFSET;
             }
             else
             {
@@ -704,10 +746,10 @@ package
             }
             if(this.PTHUDIconSmall_mc.visible)
             {
-               _loc2_ = this.NamePlateNameGroup_mc.localToGlobal(new Point(this.NamePlateNameGroup_mc.Name_tf.x,this.NamePlateNameGroup_mc.Name_tf.y));
-               _loc3_ = this.PTNameplate_mc.localToGlobal(new Point(this.PTHUDIconSmall_mc.x,this.PTHUDIconSmall_mc.y));
-               _loc4_ = this.PTNameplate_mc.globalToLocal(new Point(_loc2_.x + this.NamePlateNameGroup_mc.Name_tf.textWidth + PT_SMALL_ICON_OFFSET,_loc3_.y));
-               this.PTHUDIconSmall_mc.x = _loc4_.x;
+               _loc14_ = this.NamePlateNameGroup_mc.localToGlobal(new Point(this.NamePlateNameGroup_mc.Name_tf.x,this.NamePlateNameGroup_mc.Name_tf.y));
+               _loc15_ = this.PTNameplate_mc.localToGlobal(new Point(this.PTHUDIconSmall_mc.x,this.PTHUDIconSmall_mc.y));
+               _loc16_ = this.PTNameplate_mc.globalToLocal(new Point(_loc14_.x + this.NamePlateNameGroup_mc.Name_tf.textWidth + PT_SMALL_ICON_OFFSET,_loc15_.y));
+               this.PTHUDIconSmall_mc.x = _loc16_.x;
             }
          }
          else

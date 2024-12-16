@@ -580,19 +580,19 @@ package Shared.AS3
       
       private function UpdateIconTextField(param1:TextField, param2:String) : *
       {
-         var _loc3_:* = undefined;
+         var _loc6_:* = undefined;
          param1.text = param2;
-         var _loc4_:String = this.GetExpectedFont();
-         var _loc5_:String = param1.getTextFormat().font;
-         if(_loc4_ != _loc5_)
+         var _loc3_:String = this.GetExpectedFont();
+         var _loc4_:String = param1.getTextFormat().font;
+         if(_loc3_ != _loc4_)
          {
-            _loc3_ = new TextFormat(_loc4_);
-            param1.setTextFormat(_loc3_);
+            _loc6_ = new TextFormat(_loc3_);
+            param1.setTextFormat(_loc6_);
          }
-         var _loc6_:Number = this.UsePCKey ? 1.25 : 2.25;
-         if(param1.y != _loc6_)
+         var _loc5_:Number = this.UsePCKey ? 1.25 : 2.25;
+         if(param1.y != _loc5_)
          {
-            param1.y = _loc6_;
+            param1.y = _loc5_;
          }
       }
       

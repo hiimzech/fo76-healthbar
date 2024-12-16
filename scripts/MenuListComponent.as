@@ -192,17 +192,17 @@ package
       
       public function OnMenuListDataChanged(param1:FromClientDataEvent) : *
       {
-         var _loc2_:* = undefined;
-         var _loc3_:Array = this.m_ListData[this.dataSubscriptionKeyword_Inspectable].dataArray as Array;
-         if(_loc3_ == null)
+         var _loc3_:* = undefined;
+         var _loc2_:Array = this.m_ListData[this.dataSubscriptionKeyword_Inspectable].dataArray as Array;
+         if(_loc2_ == null)
          {
             return;
          }
-         this.List_mc.MenuListData = _loc3_;
+         this.List_mc.MenuListData = _loc2_;
          if(this.List_mc.MenuListData)
          {
-            _loc2_ = _loc3_.length;
-            if(_loc2_ > 0)
+            _loc3_ = _loc2_.length;
+            if(_loc3_ > 0)
             {
                SetIsDirty();
             }

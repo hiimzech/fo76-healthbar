@@ -56,8 +56,8 @@ package
       
       public function QuickContainerWidget()
       {
-         var _loc1_:FrameLabel = null;
-         var _loc2_:QuickContainerItem = null;
+         var _loc4_:FrameLabel = null;
+         var _loc5_:QuickContainerItem = null;
          this.AButton = new BSButtonHintData("$TAKE","E","PSN_A","Xenon_A",1,null);
          this.XButton = new BSButtonHintData("$QuickContainerTransfer","R","PSN_X","Xenon_X",1,null);
          this.YButton = new BSButtonHintData("Special Action","$SPACEBAR","PSN_Y","Xenon_Y",1,null);
@@ -70,32 +70,31 @@ package
          this.ItemDataA = new Vector.<QuickContainerItemData>();
          this.ItemClipsA = new Vector.<QuickContainerItem>(cuiNumClips,true);
          this.PositionForListSize = new Vector.<int>(cuiNumClips + 1,true);
-         var _loc3_:TextField = this.ListHeaderAndBracket_mc.ContainerName_mc.textField_tf as TextField;
-         this.m_HeaderTextFormat = _loc3_.getTextFormat();
-         _loc3_.multiline = false;
-         _loc3_.wordWrap = false;
-         var _loc4_:Number = 0;
-         while(_loc4_ < cuiNumClips)
+         var _loc1_:TextField = this.ListHeaderAndBracket_mc.ContainerName_mc.textField_tf as TextField;
+         this.m_HeaderTextFormat = _loc1_.getTextFormat();
+         _loc1_.multiline = false;
+         _loc1_.wordWrap = false;
+         var _loc2_:Number = 0;
+         while(_loc2_ < cuiNumClips)
          {
-            _loc2_ = this.ListItems_mc.getChildByName("ItemText" + _loc4_) as QuickContainerItem;
-            this.ItemClipsA[_loc4_] = _loc2_;
-            this.PositionForListSize[cuiNumClips - _loc4_] = _loc2_.y;
-            _loc4_++;
+            _loc5_ = this.ListItems_mc.getChildByName("ItemText" + _loc2_) as QuickContainerItem;
+            this.ItemClipsA[_loc2_] = _loc5_;
+            this.PositionForListSize[cuiNumClips - _loc2_] = _loc5_.y;
+            _loc2_++;
          }
          this.PositionForListSize[0] = this.PositionForListSize[1];
          visible = false;
          alpha = 0;
-         var _loc5_:Array = this.currentLabels;
-         _loc4_ = 0;
-         while(_loc4_ < _loc5_.length)
+         var _loc3_:Array = this.currentLabels;
+         _loc2_ = 0;
+         while(_loc2_ < _loc3_.length)
          {
-            _loc1_ = _loc5_[_loc4_];
-            if(_loc1_.name == "rollOff")
+            if((_loc4_ = _loc3_[_loc2_]).name == "rollOff")
             {
-               this.m_PostInventoryFrame = _loc1_.frame;
+               this.m_PostInventoryFrame = _loc4_.frame;
                break;
             }
-            _loc4_++;
+            _loc2_++;
          }
          this.ButtonHintBar_mc.useVaultTecColor = true;
          this.ButtonHintBar_mc.useBackground = false;
@@ -193,23 +192,23 @@ package
       
       public function UpdateList(param1:int, param2:Boolean) : void
       {
-         var _loc3_:QuickContainerItem = null;
+         var _loc4_:QuickContainerItem = null;
          this._selectedIndex = param1;
-         var _loc4_:uint = 0;
-         while(_loc4_ < cuiNumClips)
+         var _loc3_:uint = 0;
+         while(_loc3_ < cuiNumClips)
          {
-            _loc3_ = this.ItemClipsA[_loc4_];
-            if(_loc4_ < this.ItemDataA.length)
+            _loc4_ = this.ItemClipsA[_loc3_];
+            if(_loc3_ < this.ItemDataA.length)
             {
-               _loc3_.data = this.ItemDataA[_loc4_];
-               _loc3_.selected = this._selectedIndex == _loc4_;
-               _loc3_.ConditionMeterEnabled = this._ConditionMeterEnabled;
+               _loc4_.data = this.ItemDataA[_loc3_];
+               _loc4_.selected = this._selectedIndex == _loc3_;
+               _loc4_.ConditionMeterEnabled = this._ConditionMeterEnabled;
             }
             else
             {
-               _loc3_.data = null;
+               _loc4_.data = null;
             }
-            _loc4_++;
+            _loc3_++;
          }
          if(param2 && this._bracketsVisible && this.ItemClipsA[0].data == null)
          {

@@ -212,26 +212,26 @@ package Shared.AS3
       
       private function ShowNextCondition() : *
       {
-         var _loc1_:Boolean = false;
-         var _loc2_:URLRequest = null;
-         var _loc3_:Object = null;
+         var _loc2_:Boolean = false;
+         var _loc3_:URLRequest = null;
+         var _loc1_:Object = null;
          if(this.SecondaryConditions.length > 0)
          {
-            _loc3_ = this.SecondaryConditions.pop();
+            _loc1_ = this.SecondaryConditions.pop();
          }
          else if(this.PrimaryConditionChanged || Boolean(this.PrimaryCondition.isPersistent))
          {
-            _loc3_ = this.PrimaryCondition;
+            _loc1_ = this.PrimaryCondition;
             this.PrimaryConditionChanged = false;
          }
-         if(_loc3_)
+         if(_loc1_)
          {
-            _loc1_ = this.IsShowingCondition(_loc3_) && Boolean(_loc3_.isPersistent);
-            if(!_loc1_)
+            _loc2_ = this.IsShowingCondition(_loc1_) && Boolean(_loc1_.isPersistent);
+            if(!_loc2_)
             {
                this.UnloadBody();
-               this.CurrentlyShownCondition.headFrame = _loc3_.headFrame;
-               this.CurrentlyShownCondition.bodyId = _loc3_.bodyId;
+               this.CurrentlyShownCondition.headFrame = _loc1_.headFrame;
+               this.CurrentlyShownCondition.bodyId = _loc1_.bodyId;
                if(this.PreloadedBodyClips != null)
                {
                   this.onConditionBodyLoadComplete(null);
@@ -241,8 +241,8 @@ package Shared.AS3
                   this.BodyLoader = new PipboyLoader();
                   this.BodyLoader.contentLoaderInfo.addEventListener(Event.COMPLETE,this.onConditionBodyLoadComplete);
                   this.BodyLoader.contentLoaderInfo.addEventListener(IOErrorEvent.IO_ERROR,this.onConditionBodyLoadFailed);
-                  _loc2_ = new URLRequest(this.GetPathForCondition(_loc3_.bodyId));
-                  this.BodyLoader.load(_loc2_);
+                  _loc3_ = new URLRequest(this.GetPathForCondition(_loc1_.bodyId));
+                  this.BodyLoader.load(_loc3_);
                }
             }
          }

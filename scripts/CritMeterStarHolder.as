@@ -38,28 +38,27 @@ package
       
       override public function redrawUIComponent() : void
       {
-         var _loc1_:CritMeterStar = null;
-         _loc1_ = null;
-         var _loc2_:* = undefined;
+         var _loc2_:CritMeterStar = null;
+         var _loc3_:* = undefined;
          super.redrawUIComponent();
          while(this._starClips.length < this._numStarsShown)
          {
-            _loc1_ = new CritMeterStar();
-            addChild(_loc1_);
-            _loc1_.x = this._starClips.length * this._starSpacingX;
-            _loc1_.visible = true;
-            this._starClips.push(_loc1_);
+            _loc2_ = new CritMeterStar();
+            addChild(_loc2_);
+            _loc2_.x = this._starClips.length * this._starSpacingX;
+            _loc2_.visible = true;
+            this._starClips.push(_loc2_);
          }
          while(this._starClips.length > this._numStarsShown)
          {
-            _loc2_ = this._starClips.pop();
-            removeChild(_loc2_);
+            _loc3_ = this._starClips.pop();
+            removeChild(_loc3_);
          }
-         var _loc3_:uint = 0;
-         while(_loc3_ < this._starClips.length)
+         var _loc1_:uint = 0;
+         while(_loc1_ < this._starClips.length)
          {
-            this._starClips[_loc3_].gotoAndStop(this._numStarsFilled > _loc3_ ? "full" : "empty");
-            _loc3_++;
+            this._starClips[_loc1_].gotoAndStop(this._numStarsFilled > _loc1_ ? "full" : "empty");
+            _loc1_++;
          }
       }
    }

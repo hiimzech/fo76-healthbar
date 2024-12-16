@@ -29,19 +29,19 @@ package
       
       public function HUDObjectiveUpdates()
       {
-         var _loc1_:HUDObjectiveItem = null;
+         var _loc2_:HUDObjectiveItem = null;
          super();
          this.ObjectiveDataV = new Vector.<HUDObjectiveItemData>();
          this.ShownObjectivesV = new Vector.<HUDObjectiveItem>();
          this.ObjectiveItemPoolV = new Vector.<HUDObjectiveItem>();
          this.isShowingXP = false;
-         var _loc2_:int = 0;
-         while(_loc2_ < MAX_SHOWN)
+         var _loc1_:int = 0;
+         while(_loc1_ < MAX_SHOWN)
          {
-            _loc1_ = new HUDObjectiveItem();
-            this.ObjectiveItemPoolV.push(_loc1_);
-            addChild(_loc1_);
-            _loc2_++;
+            _loc2_ = new HUDObjectiveItem();
+            this.ObjectiveItemPoolV.push(_loc2_);
+            addChild(_loc2_);
+            _loc1_++;
          }
       }
       
@@ -103,27 +103,27 @@ package
       
       public function get CanFadeInMostRecent() : Boolean
       {
-         var _loc1_:HUDObjectiveItem = null;
-         var _loc2_:Number = NaN;
-         var _loc3_:* = true;
+         var _loc2_:HUDObjectiveItem = null;
+         var _loc3_:Number = NaN;
+         var _loc1_:* = true;
          if(this.ShownObjectivesV.length > 0 && this.mostRecentIndex == this.ShownObjectivesV.length - 1)
          {
-            _loc3_ = this.MostRecentItem.CanFadeIn();
+            _loc1_ = this.MostRecentItem.CanFadeIn();
          }
          else if(this.ShownObjectivesV.length > 1)
          {
-            _loc1_ = this.MostRecentItem;
-            if(_loc1_.CanFadeIn())
+            _loc2_ = this.MostRecentItem;
+            if(_loc2_.CanFadeIn())
             {
-               _loc2_ = _loc1_.y + _loc1_.height + Y_SPACING;
-               _loc3_ = this.ShownObjectivesV[this.mostRecentIndex + 1].y >= _loc2_;
+               _loc3_ = _loc2_.y + _loc2_.height + Y_SPACING;
+               _loc1_ = this.ShownObjectivesV[this.mostRecentIndex + 1].y >= _loc3_;
             }
             else
             {
-               _loc3_ = false;
+               _loc1_ = false;
             }
          }
-         return _loc3_;
+         return _loc1_;
       }
       
       private function AddObjectiveAtBottom() : *

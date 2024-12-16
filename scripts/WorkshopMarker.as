@@ -58,40 +58,32 @@ package
       
       private function AdjustPosition(param1:Boolean) : void
       {
-         var _loc2_:Number = NaN;
-         var _loc3_:Number = NaN;
+         var _loc6_:Number = NaN;
+         var _loc7_:Number = NaN;
          if(param1)
          {
             this.x = Extensions.visibleRect.left + Extensions.visibleRect.width / 2;
             this.y = Extensions.visibleRect.top;
          }
-         var _loc4_:Number = this.ArrowBorder.width + this.Arrow.width;
-         var _loc5_:Number = this.ArrowBorder.height + this.Arrow.height;
-         var _loc6_:Number;
-         if((_loc6_ = this.x - _loc4_ / 2) < 0)
+         var _loc2_:Number = this.ArrowBorder.width + this.Arrow.width;
+         var _loc3_:Number = this.ArrowBorder.height + this.Arrow.height;
+         var _loc4_:Number;
+         if((_loc4_ = this.x - _loc2_ / 2) < 0)
+         {
+            this.x -= _loc4_;
+         }
+         else if((_loc6_ = this.x + _loc2_ / 2 - Extensions.visibleRect.right) > 0)
          {
             this.x -= _loc6_;
          }
-         else
+         var _loc5_:Number;
+         if((_loc5_ = this.y - _loc3_ / 2) < 0)
          {
-            _loc2_ = this.x + _loc4_ / 2 - Extensions.visibleRect.right;
-            if(_loc2_ > 0)
-            {
-               this.x -= _loc2_;
-            }
+            this.y -= _loc5_;
          }
-         var _loc7_:Number;
-         if((_loc7_ = this.y - _loc5_ / 2) < 0)
+         else if((_loc7_ = this.y + _loc3_ / 2 - Extensions.visibleRect.bottom) > 0)
          {
             this.y -= _loc7_;
-         }
-         else
-         {
-            _loc3_ = this.y + _loc5_ / 2 - Extensions.visibleRect.bottom;
-            if(_loc3_ > 0)
-            {
-               this.y -= _loc3_;
-            }
          }
       }
    }

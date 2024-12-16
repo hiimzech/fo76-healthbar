@@ -53,7 +53,6 @@ package
       
       private function onDataUpdate(param1:FromClientDataEvent) : void
       {
-         var _loc2_:* = undefined;
          if(param1.data.resetDisplay)
          {
             gotoAndStop("off");
@@ -68,8 +67,7 @@ package
                case TYPE_ATTACKINGPLAYER:
                   BSUIDataManager.dispatchEvent(new CustomEvent(GlobalFunc.PLAY_MENU_SOUND,{"soundID":"UIMenuPromptPlayerAttacked"}));
             }
-            _loc2_ = param1.data.type;
-            var _loc3_:int = 0;
+            var _loc2_:* = param1.data.type;
             switch(0)
             {
             }

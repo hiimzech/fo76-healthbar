@@ -5,7 +5,6 @@ package
    import Shared.AS3.BSScrollingListFadeEntry;
    import Shared.GlobalFunc;
    import flash.display.MovieClip;
-   import flash.text.TextField;
    import scaleform.gfx.Extensions;
    import scaleform.gfx.TextFieldEx;
    
@@ -16,7 +15,11 @@ package
       
       public static const SPEAKER_ICON_SPACING:Number = 10;
       
+      public static const EMOTE_ICON_SPACING:Number = 25;
+      
       private static const XPD_NOTICE_SPACING:Number = 10;
+      
+      private static const EMOTE_MIN_X:Number = 295.45;
        
       
       public var AccountIcon_mc:MovieClip;
@@ -50,6 +53,8 @@ package
       public var BondMeter_mc:PublicTeamsBondMeter;
       
       public var expFlare_mc:MovieClip;
+      
+      public var PoseidonMeter_mc:MovieClip;
       
       private var _hpMeterFrames:int = 100;
       
@@ -188,10 +193,6 @@ package
       
       override public function SetEntryText(param1:Object, param2:String) : *
       {
-         var _loc3_:TextField = null;
-         var _loc4_:TextField = null;
-         var _loc5_:TextField = null;
-         var _loc6_:Number = NaN;
          this.AccountIcon_mc.mouseEnabled = false;
          this.Background_mc.mouseEnabled = false;
          this.Meter_mc.mouseEnabled = false;
@@ -216,7 +217,6 @@ package
             this.nameField_mc.textField.textColor = GlobalFunc.COLOR_TEXT_HEADER;
             this.TeammateStatus_mc.gotoAndStop("off");
          }
-         this.nameField_mc.textField.text = param1.name;
          if(param1.showDetails)
          {
             this.Meter_mc.visible = true;
@@ -247,46 +247,46 @@ package
             this.OverseerRank_mc.visible = false;
          }
          this.LeaderIcon_mc.visible = param1.isLeader;
-         if(Boolean(param1.isLeader) && Boolean(param1.isInConversation))
+         var _loc3_:String = "";
+         if(param1.isInExpedition)
          {
-            _loc3_ = new TextField();
-            _loc3_.text = " $$InConversation";
-            GlobalFunc.SetText(this.nameField_mc.textField,param1.name + _loc3_.text,true);
+            _loc3_ = " " + param1.expeditionName.toUpperCase();
+         }
+         else if(Boolean(param1.isLeader) && Boolean(param1.isInConversation))
+         {
+            _loc3_ = GlobalFunc.LocalizeFormattedString("$InConversation");
+         }
+         else if(param1.isInRaid)
+         {
+            _loc3_ = GlobalFunc.LocalizeFormattedString("$InRaid");
          }
          else if(param1.isInDailyOp)
          {
-            (_loc4_ = new TextField()).text = " $$InDailyOp";
-            GlobalFunc.SetText(this.nameField_mc.textField,param1.name + _loc4_.text,true);
+            _loc3_ = GlobalFunc.LocalizeFormattedString("$InDailyOp");
          }
-         if(param1.isInExpedition)
-         {
-            this.showExpeditionFlare = false;
-            (_loc5_ = new TextField()).text = " " + param1.expeditionName;
-            GlobalFunc.SetText(this.nameField_mc.textField,param1.name + _loc5_.text.toUpperCase(),true);
-         }
-         else
-         {
-            this.showExpeditionFlare = false;
-         }
+         GlobalFunc.SetText(this.nameField_mc.textField,this.generateName(param1.name,_loc3_),true);
+         GlobalFunc.TruncateSingleLineText(this.nameField_mc.textField);
          if(param1.voiceChatStatus != null)
          {
             this.SpeakerIcon_mc.visible = param1.voiceChatStatus > GlobalFunc.VOICE_STATUS_UNAVAILABLE;
          }
+         var _loc4_:Number = this.nameField_mc.x + this.nameField_mc.textField.getLineMetrics(0).width;
          if(this.SpeakerIcon_mc.visible)
          {
             if(param1.voiceChatStatus != null)
             {
                GlobalFunc.updateVoiceIndicator(this.SpeakerIcon_mc,param1.voiceChatStatus > GlobalFunc.VOICE_STATUS_UNAVAILABLE,param1.voiceChatStatus == GlobalFunc.VOICE_STATUS_SPEAKING,param1.isSpeakingInSameChannel,true,false);
             }
-            if((_loc6_ = this.nameField_mc.x + this.nameField_mc.textField.getLineMetrics(0).width) + SPEAKER_ICON_SPACING > this._SpeakerIconMinX)
+            if(_loc4_ + SPEAKER_ICON_SPACING > this._SpeakerIconMinX)
             {
-               this.SpeakerIcon_mc.x = _loc6_ + SPEAKER_ICON_SPACING;
+               this.SpeakerIcon_mc.x = _loc4_ + SPEAKER_ICON_SPACING;
             }
             else
             {
                this.SpeakerIcon_mc.x = this._SpeakerIconMinX;
             }
          }
+         this.Emote_mc.x = Math.max(EMOTE_MIN_X,_loc4_ + EMOTE_ICON_SPACING);
          this.Meter_mc.gotoAndStop(param1.healthPercentage / 100 * this._hpMeterFrames);
          this.RadsMeter_mc.gotoAndStop(param1.radsPercentage / 100 * this._radsMeterFrames);
          this.AccountIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(param1.avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
@@ -341,6 +341,12 @@ package
             }
             this.BondMeter_mc.visible = false;
          }
+      }
+      
+      private function generateName(param1:String, param2:String = "") : String
+      {
+         var _loc3_:Array = GlobalFunc.GeneratePlayerNameAndTitleArray(param1);
+         return _loc3_[0] + param2 + (_loc3_.length > 1 ? GlobalFunc.PLAYER_TITLE_DIVIDER + " " + _loc3_[1] : "");
       }
       
       public function animateExpFlare() : void

@@ -15,7 +15,7 @@ package
       
       private var m_Targets:Array;
       
-      private var m_HudModes:Array;
+      private var HUDModes:Array;
       
       private var m_AimOuterDistanceThreshold:Number = 100;
       
@@ -28,7 +28,7 @@ package
       
       private function onAddedToStage(param1:Event) : *
       {
-         this.m_HudModes = new Array(HUDModes.ALL,HUDModes.ACTIVATE_TYPE,HUDModes.SIT_WAIT_MODE,HUDModes.VERTIBIRD_MODE,HUDModes.POWER_ARMOR,HUDModes.IRON_SIGHTS,HUDModes.SCOPE_MENU,HUDModes.INSIDE_MEMORY,HUDModes.WORKSHOP_MODE,HUDModes.CAMP_PLACEMENT,HUDModes.CROSSHAIR_AND_ACTIVATE_ONLY);
+         this.HUDModes = new Array(Shared.HUDModes.ALL,Shared.HUDModes.ACTIVATE_TYPE,Shared.HUDModes.SIT_WAIT_MODE,Shared.HUDModes.VERTIBIRD_MODE,Shared.HUDModes.POWER_ARMOR,Shared.HUDModes.IRON_SIGHTS,Shared.HUDModes.SCOPE_MENU,Shared.HUDModes.INSIDE_MEMORY,Shared.HUDModes.WORKSHOP_MODE,Shared.HUDModes.CAMP_PLACEMENT,Shared.HUDModes.CROSSHAIR_AND_ACTIVATE_ONLY);
          BSUIDataManager.Subscribe("MapMenuDataChanges",this.onFloatingTargetChange);
          BSUIDataManager.Subscribe("HotMapMarkerData",this.onHotMapMenuData);
          BSUIDataManager.Subscribe("HUDModeData",this.onHudModeDataChange);
@@ -37,83 +37,82 @@ package
       
       private function onHudModeDataChange(param1:FromClientDataEvent) : *
       {
-         this.visible = param1.data.showFloatingMarkers == true && this.m_HudModes.indexOf(param1.data.hudMode) != -1;
+         this.visible = param1.data.showFloatingMarkers == true && this.HUDModes.indexOf(param1.data.hudMode) != -1;
       }
       
       private function onHotMapMenuData(param1:FromClientDataEvent) : *
       {
-         var _loc2_:uint = 0;
-         var _loc3_:Array = BSUIDataManager.GetDataFromClient("MapMenuData").data.MarkerData;
-         var _loc4_:Array = param1.data.updates;
          var _loc5_:uint = 0;
-         while(_loc5_ < _loc4_.length)
+         var _loc2_:Array = BSUIDataManager.GetDataFromClient("MapMenuData").data.MarkerData;
+         var _loc3_:Array = param1.data.updates;
+         var _loc4_:uint = 0;
+         while(_loc4_ < _loc3_.length)
          {
-            _loc2_ = this.getTargetByID(this.m_Targets,_loc4_[_loc5_].markerID);
-            if(_loc2_ != uint.MAX_VALUE)
+            if((_loc5_ = this.getTargetByID(this.m_Targets,_loc3_[_loc4_].markerID)) != uint.MAX_VALUE)
             {
-               this.updateTargetHot(this.m_Targets[_loc2_],_loc4_[_loc5_]);
+               this.updateTargetHot(this.m_Targets[_loc5_],_loc3_[_loc4_]);
             }
-            _loc5_++;
+            _loc4_++;
          }
       }
       
       private function onFloatingTargetChange(param1:FromClientDataEvent) : *
       {
-         var _loc2_:* = undefined;
-         var _loc3_:* = undefined;
-         var _loc4_:* = undefined;
-         var _loc5_:uint = 0;
+         var _loc5_:* = undefined;
          var _loc6_:* = undefined;
          var _loc7_:* = undefined;
          var _loc8_:uint = 0;
-         var _loc9_:Array = BSUIDataManager.GetDataFromClient("MapMenuData").data.MarkerData;
-         var _loc10_:Array = param1.data.MarkerChanges;
+         var _loc9_:* = undefined;
+         var _loc10_:* = undefined;
          var _loc11_:uint = 0;
-         for(; _loc11_ < _loc10_.length; _loc11_++)
+         var _loc2_:Array = BSUIDataManager.GetDataFromClient("MapMenuData").data.MarkerData;
+         var _loc3_:Array = param1.data.MarkerChanges;
+         var _loc4_:uint = 0;
+         for(; _loc4_ < _loc3_.length; _loc4_++)
          {
-            _loc2_ = _loc10_[_loc11_].index;
-            _loc3_ = _loc10_[_loc11_].type;
-            _loc4_ = _loc10_[_loc11_].markerID;
-            if(_loc3_ == "RemoveMarker")
+            _loc5_ = _loc3_[_loc4_].index;
+            _loc6_ = _loc3_[_loc4_].type;
+            _loc7_ = _loc3_[_loc4_].markerID;
+            if(_loc6_ == "RemoveMarker")
             {
-               if((_loc5_ = this.getTargetByID(this.m_Targets,_loc4_)) != uint.MAX_VALUE)
+               if((_loc8_ = this.getTargetByID(this.m_Targets,_loc7_)) != uint.MAX_VALUE)
                {
-                  removeChild(this.m_Targets[_loc5_]);
-                  this.m_Targets.splice(_loc5_,1);
+                  removeChild(this.m_Targets[_loc8_]);
+                  this.m_Targets.splice(_loc8_,1);
                }
                continue;
             }
-            if(_loc2_ >= _loc9_.length)
+            if(_loc5_ >= _loc2_.length)
             {
                continue;
             }
-            if((_loc6_ = _loc9_[_loc2_]).markerType != "ActiveQuest" && _loc6_.markerType != "InactiveQuest" && _loc6_.markerType != "SharedQuest" && _loc6_.markerType != "MainActiveQuest")
+            if((_loc9_ = _loc2_[_loc5_]).markerType != "ActiveQuest" && _loc9_.markerType != "InactiveQuest" && _loc9_.markerType != "SharedQuest" && _loc9_.markerType != "MainActiveQuest")
             {
                continue;
             }
-            _loc7_ = _loc6_.markerID;
-            _loc8_ = this.getTargetByID(this.m_Targets,_loc7_);
-            switch(_loc3_)
+            _loc10_ = _loc9_.markerID;
+            _loc11_ = this.getTargetByID(this.m_Targets,_loc10_);
+            switch(_loc6_)
             {
                case "AddMarker":
-                  if(_loc8_ != uint.MAX_VALUE)
+                  if(_loc11_ != uint.MAX_VALUE)
                   {
-                     this.updateTarget(this.m_Targets[_loc8_],_loc6_);
+                     this.updateTarget(this.m_Targets[_loc11_],_loc9_);
                   }
                   else
                   {
-                     this.addTarget(_loc6_);
+                     this.addTarget(_loc9_);
                   }
                   break;
                case "UpdateMarker":
                case "UpdateScreenCoords":
-                  if(_loc8_ != uint.MAX_VALUE)
+                  if(_loc11_ != uint.MAX_VALUE)
                   {
-                     this.updateTarget(this.m_Targets[_loc8_],_loc6_);
+                     this.updateTarget(this.m_Targets[_loc11_],_loc9_);
                   }
                   else
                   {
-                     this.addTarget(_loc6_);
+                     this.addTarget(_loc9_);
                   }
                   break;
             }
@@ -127,45 +126,44 @@ package
       
       private function onReconMarkerData(param1:FromClientDataEvent) : *
       {
-         var _loc2_:Boolean = false;
-         var _loc3_:uint = 0;
-         var _loc4_:uint = 0;
-         var _loc5_:Array = param1.data.reconMarkers;
-         var _loc6_:Array = new Array();
+         var _loc5_:Boolean = false;
+         var _loc6_:uint = 0;
          var _loc7_:uint = 0;
-         while(_loc7_ < this.m_Targets.length)
+         var _loc2_:Array = param1.data.reconMarkers;
+         var _loc3_:Array = new Array();
+         var _loc4_:uint = 0;
+         while(_loc4_ < this.m_Targets.length)
          {
-            _loc2_ = false;
-            if(this.IsReconMarker(this.m_Targets[_loc7_]))
+            _loc5_ = false;
+            if(this.IsReconMarker(this.m_Targets[_loc4_]))
             {
-               _loc3_ = this.getTargetByID(_loc5_,this.m_Targets[_loc7_].markerID);
-               if(_loc3_ == uint.MAX_VALUE)
+               if((_loc6_ = this.getTargetByID(_loc2_,this.m_Targets[_loc4_].markerID)) == uint.MAX_VALUE)
                {
-                  removeChild(this.m_Targets[_loc7_]);
-                  this.m_Targets.splice(_loc7_,1);
-                  _loc2_ = true;
+                  removeChild(this.m_Targets[_loc4_]);
+                  this.m_Targets.splice(_loc4_,1);
+                  _loc5_ = true;
                }
             }
-            if(!_loc2_)
+            if(!_loc5_)
             {
-               _loc7_++;
+               _loc4_++;
             }
          }
-         _loc7_ = 0;
-         while(_loc7_ < _loc5_.length)
+         _loc4_ = 0;
+         while(_loc4_ < _loc2_.length)
          {
-            if((_loc4_ = this.getTargetByID(this.m_Targets,_loc5_[_loc7_].markerID)) != uint.MAX_VALUE)
+            if((_loc7_ = this.getTargetByID(this.m_Targets,_loc2_[_loc4_].markerID)) != uint.MAX_VALUE)
             {
-               if(this.IsReconMarker(this.m_Targets[_loc4_]))
+               if(this.IsReconMarker(this.m_Targets[_loc7_]))
                {
-                  this.updateTarget(this.m_Targets[_loc4_],_loc5_[_loc7_]);
+                  this.updateTarget(this.m_Targets[_loc7_],_loc2_[_loc4_]);
                }
             }
             else
             {
-               this.addTarget(_loc5_[_loc7_]);
+               this.addTarget(_loc2_[_loc4_]);
             }
-            _loc7_++;
+            _loc4_++;
          }
       }
       

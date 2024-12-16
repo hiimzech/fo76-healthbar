@@ -32,6 +32,8 @@ package
       
       private static const HOLD_METER_TICK_AMOUNT:Number = 0.05;
       
+      private static const MAX_STARS:Number = 4;
+      
       public static const EVENT_CONSUME:String = "HUD::DiscardFanfare";
       
       public static const EVENT_CLEAR_COMPLETION_REWARD_FLAG:String = "HUD::ClearCompletionRewardsFlag";
@@ -128,6 +130,8 @@ package
       private var m_CurClip:MovieClip;
       
       private var m_ValidHudModes:Array;
+      
+      private var m_LastHudMode:String = "";
       
       private var m_LocationBusy:Boolean = false;
       
@@ -310,44 +314,42 @@ package
       
       private function isValidFanfareQuest(param1:String) : Boolean
       {
-         var _loc2_:Object = null;
-         var _loc3_:uint = 0;
-         var _loc4_:uint = 0;
+         var _loc4_:Object = null;
          var _loc5_:uint = 0;
-         var _loc6_:Object = BSUIDataManager.GetDataFromClient("QuestTrackerData").data;
-         var _loc7_:Object = BSUIDataManager.GetDataFromClient("QuestTrackerProvider").data;
-         if(_loc6_.active)
+         var _loc6_:uint = 0;
+         var _loc7_:uint = 0;
+         var _loc2_:Object = BSUIDataManager.GetDataFromClient("QuestTrackerData").data;
+         var _loc3_:Object = BSUIDataManager.GetDataFromClient("QuestTrackerProvider").data;
+         if(_loc2_.active)
          {
-            _loc3_ = 0;
-            while(_loc6_.quests != null && _loc3_ < _loc6_.quests.length)
+            _loc5_ = 0;
+            while(_loc2_.quests != null && _loc5_ < _loc2_.quests.length)
             {
-               _loc2_ = _loc6_.quests[_loc3_];
-               if(_loc2_.questBaseID == param1)
+               if((_loc4_ = _loc2_.quests[_loc5_]).questBaseID == param1)
                {
-                  _loc4_ = 0;
-                  while(_loc2_.objectives != null && _loc4_ < _loc2_.objectives.length)
+                  _loc6_ = 0;
+                  while(_loc4_.objectives != null && _loc6_ < _loc4_.objectives.length)
                   {
-                     if(_loc2_.objectives[_loc4_].isDisplayed)
+                     if(_loc4_.objectives[_loc6_].isDisplayed)
                      {
                         return true;
                      }
-                     _loc4_++;
+                     _loc6_++;
                   }
                }
-               _loc3_++;
+               _loc5_++;
             }
          }
-         else if(_loc7_.active)
+         else if(_loc3_.active)
          {
-            _loc5_ = 0;
-            while(_loc7_.quests != null && _loc5_ < _loc7_.quests.length)
+            _loc7_ = 0;
+            while(_loc3_.quests != null && _loc7_ < _loc3_.quests.length)
             {
-               _loc2_ = _loc7_.quests[_loc5_];
-               if(_loc2_.questId == param1)
+               if((_loc4_ = _loc3_.quests[_loc7_]).questId == param1)
                {
                   return true;
                }
-               _loc5_++;
+               _loc7_++;
             }
          }
          return false;
@@ -369,7 +371,15 @@ package
                if(this.m_ProcessedEventIDList.indexOf(_loc4_.fanfareEventID) == -1)
                {
                   _loc5_ = false;
-                  _loc6_ = (_loc6_ = !_loc2_ && (!this.m_IsBusy || param1)) && (!_loc3_ || _loc4_.isCompletionRewards && _loc4_.fanfareEventType == FANFARE_TYPE_ITEMREWARD && _loc4_.questInstanceId == this.m_CurEvent.questInstanceId);
+                  _loc6_ = !_loc2_ && (!this.m_IsBusy || param1);
+                  if(this.m_LastHudMode == HUDModes.INSPECT_MODE)
+                  {
+                     if(_loc4_.fanfareEventType != FANFARE_TYPE_FEATUREDITEM)
+                     {
+                        continue;
+                     }
+                  }
+                  _loc6_ &&= !_loc3_ || _loc4_.isCompletionRewards && _loc4_.fanfareEventType == FANFARE_TYPE_ITEMREWARD && _loc4_.questInstanceId == this.m_CurEvent.questInstanceId;
                   switch(_loc4_.fanfareEventType)
                   {
                      case FANFARE_TYPE_LOCATIONDISCOVERED:
@@ -435,7 +445,7 @@ package
       
       private function animateLocationDiscovered(param1:Object) : void
       {
-         var titleTF:TextField = null;
+         var titleTF:TextField;
          var discoverEvent:Object = param1;
          this.m_LocationBusy = true;
          BSUIDataManager.dispatchEvent(new CustomEvent(EVENT_LOC_BUSY,{"isLocationBusy":true}));
@@ -502,13 +512,13 @@ package
       
       private function CloneObjectData(param1:Object) : Object
       {
-         var _loc2_:* = undefined;
-         var _loc3_:Object = new Object();
-         for(_loc2_ in param1)
+         var _loc3_:* = undefined;
+         var _loc2_:Object = new Object();
+         for(_loc3_ in param1)
          {
-            this.CloneKey(_loc2_,_loc3_,param1);
+            this.CloneKey(_loc3_,_loc2_,param1);
          }
-         return _loc3_;
+         return _loc2_;
       }
       
       private function ShouldCloneEvent(param1:Object) : Boolean
@@ -533,9 +543,8 @@ package
       
       private function animateEvent(param1:Object) : Boolean
       {
-         var eventTypeData:Object = null;
-         var startedAnim:Boolean = false;
-         var aEvent:Object = param1;
+         var eventTypeData:Object;
+         var startedAnim:Boolean;
          var eventClip:MovieClip = null;
          var vaultBoyImage:VaultBoyImageLoader = null;
          var description:String = null;
@@ -553,10 +562,12 @@ package
          var bonusReward:* = undefined;
          var rewardText:String = null;
          var i:int = 0;
+         var s:int = 0;
          var starsIndex:int = 0;
          var availableQuestHintBar:BSButtonHintBar = null;
          var dlopMarkupRemovedText:String = null;
          var xpdMarkupRemovedText:String = null;
+         var aEvent:Object = param1;
          if(this.ShouldCloneEvent(aEvent))
          {
             this.m_CurEvent = this.CloneObjectData(aEvent);
@@ -697,27 +708,16 @@ package
                editorNewlinePattern = /\r\n/g;
                parsedDesc = String(this.m_CurEvent.shortDescription.replace(editorNewlinePattern," \n"));
                eventClip.FanfareDescription_mc.FanfareDescription_tf.text = parsedDesc;
-               eventClip.FanfareInternal_mc.LegendaryStar01_mc.visible = false;
-               eventClip.FanfareInternal_mc.LegendaryStar02_mc.visible = false;
-               eventClip.FanfareInternal_mc.LegendaryStar03_mc.visible = false;
+               s = 1;
+               while(s <= MAX_STARS)
+               {
+                  eventClip.FanfareInternal_mc["LegendaryStar0" + s + "_mc"].visible = s <= this.m_CurEvent.numLegendaryStars;
+                  s++;
+               }
                if(this.m_CurEvent.numLegendaryStars > 0)
                {
                   starsIndex = name.indexOf("¬");
                   name = name.substr(0,starsIndex);
-                  switch(this.m_CurEvent.numLegendaryStars)
-                  {
-                     case 1:
-                        eventClip.FanfareInternal_mc.LegendaryStar01_mc.visible = true;
-                        break;
-                     case 2:
-                        eventClip.FanfareInternal_mc.LegendaryStar01_mc.visible = true;
-                        eventClip.FanfareInternal_mc.LegendaryStar02_mc.visible = true;
-                        break;
-                     case 3:
-                        eventClip.FanfareInternal_mc.LegendaryStar01_mc.visible = true;
-                        eventClip.FanfareInternal_mc.LegendaryStar02_mc.visible = true;
-                        eventClip.FanfareInternal_mc.LegendaryStar03_mc.visible = true;
-                  }
                   GlobalFunc.PlayMenuSound("UIFanfareLegendaryCrafted0" + this.m_CurEvent.numLegendaryStars);
                }
                eventClip.FanfareInternal_mc.Name_mc.Name_tf.text = name;
@@ -913,10 +913,9 @@ package
       
       private function DisplaySimpleRewards(param1:Object) : void
       {
-         var xpDelay:Number = NaN;
+         var xpDelay:Number;
          var xpReward:Number = NaN;
          var aEvent:Object = param1;
-         xpReward = NaN;
          this.ShowCurrencyReward(aEvent.currencyID,aEvent.currencyRewarded);
          xpDelay = 700;
          xpReward = Number(aEvent.xpRewarded);
@@ -1115,7 +1114,8 @@ package
       
       private function onHUDModeUpdate(param1:FromClientDataEvent) : void
       {
-         this.m_IsValidHudMode = this.m_ValidHudModes.indexOf(param1.data.hudMode) != -1;
+         this.m_LastHudMode = param1.data.hudMode;
+         this.m_IsValidHudMode = this.m_ValidHudModes.indexOf(this.m_LastHudMode) != -1;
          if(this.m_DOCompleteVisible)
          {
             this.m_ProcessedEventIDList.pop();
@@ -1236,23 +1236,22 @@ package
       
       private function onMenuStackChange(param1:FromClientDataEvent) : void
       {
-         var _loc2_:String = null;
-         var _loc3_:Array = param1.data.menuStackA;
-         var _loc4_:Boolean = false;
-         var _loc5_:* = 0;
-         while(_loc5_ < _loc3_.length)
+         var _loc5_:String = null;
+         var _loc2_:Array = param1.data.menuStackA;
+         var _loc3_:Boolean = false;
+         var _loc4_:* = 0;
+         while(_loc4_ < _loc2_.length)
          {
-            _loc2_ = String(_loc3_[_loc5_].menuName);
-            if(_loc2_ == "FaderMenu")
+            if((_loc5_ = String(_loc2_[_loc4_].menuName)) == "FaderMenu")
             {
-               _loc4_ = true;
+               _loc3_ = true;
                break;
             }
-            _loc5_++;
+            _loc4_++;
          }
-         if(_loc4_ != this.m_WaitingForFaderMenu)
+         if(_loc3_ != this.m_WaitingForFaderMenu)
          {
-            this.m_WaitingForFaderMenu = _loc4_;
+            this.m_WaitingForFaderMenu = _loc3_;
             BSUIDataManager.dispatchEvent(new CustomEvent(EVENT_FADERMENU,{"isOpen":this.m_WaitingForFaderMenu}));
          }
          this.evaluateQueue();
@@ -1260,7 +1259,7 @@ package
       
       private function onAddedToStage(param1:Event) : void
       {
-         this.m_ValidHudModes = new Array(HUDModes.ALL,HUDModes.ACTIVATE_TYPE,HUDModes.SIT_WAIT_MODE,HUDModes.VERTIBIRD_MODE,HUDModes.POWER_ARMOR,HUDModes.IRON_SIGHTS,HUDModes.SCOPE_MENU,HUDModes.INSIDE_MEMORY,HUDModes.WORKSHOP_MODE,HUDModes.CAMP_PLACEMENT,HUDModes.FURNITURE_ENTER_EXIT);
+         this.m_ValidHudModes = new Array(HUDModes.ALL,HUDModes.ACTIVATE_TYPE,HUDModes.SIT_WAIT_MODE,HUDModes.VERTIBIRD_MODE,HUDModes.POWER_ARMOR,HUDModes.IRON_SIGHTS,HUDModes.SCOPE_MENU,HUDModes.INSIDE_MEMORY,HUDModes.INSPECT_MODE,HUDModes.WORKSHOP_MODE,HUDModes.CAMP_PLACEMENT,HUDModes.FURNITURE_ENTER_EXIT);
          BSUIDataManager.Subscribe("FireForgetEvent",this.onFFEvent);
          this.m_EventData = BSUIDataManager.GetDataFromClient("FanfareData");
          BSUIDataManager.Subscribe("FanfareData",this.onDataUpdate);

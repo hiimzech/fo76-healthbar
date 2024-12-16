@@ -10,12 +10,22 @@ package HUDMenu_fla
       public function healthBar_frame_52()
       {
          super();
-         addFrameScript(0,this.frame1);
+         addFrameScript(0,this.frame1,19,this.frame20,69,this.frame70);
       }
       
       internal function frame1() : *
       {
          stop();
+      }
+      
+      internal function frame20() : *
+      {
+         gotoAndStop("static");
+      }
+      
+      internal function frame70() : *
+      {
+         gotoAndPlay("StartDoTFlash");
       }
    }
 }

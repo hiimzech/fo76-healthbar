@@ -52,36 +52,36 @@ package
       
       private function updateWarning() : void
       {
-         var _loc1_:String = null;
-         var _loc2_:Boolean = false;
+         var _loc2_:String = null;
+         var _loc1_:Boolean = false;
          if(this.m_FusionCoreCount == 0 && this.m_FusionCorePercent < this.m_FusionCoreWarnPercent)
          {
-            _loc2_ = true;
+            _loc1_ = true;
             if(this.m_FusionCorePercent > 0)
             {
-               _loc1_ = "$PowerArmorLowPowerWarning";
+               _loc2_ = "$PowerArmorLowPowerWarning";
             }
             else
             {
-               _loc1_ = "$PowerArmorNoPowerPrompt";
+               _loc2_ = "$PowerArmorNoPowerPrompt";
             }
          }
-         if(_loc2_)
+         if(_loc1_)
          {
-            this.warningText = GlobalFunc.LocalizeFormattedString(_loc1_);
+            this.warningText = GlobalFunc.LocalizeFormattedString(_loc2_);
          }
-         this.visible = this.m_InPowerArmor && _loc2_;
+         this.visible = this.m_InPowerArmor && _loc1_;
       }
       
       public function set warningText(param1:String) : *
       {
-         var _loc2_:Array = null;
-         var _loc3_:Array = param1.split("{");
+         var _loc3_:Array = null;
+         var _loc2_:Array = param1.split("{");
          TextFieldEx.setNoTranslate(this.PowerArmorLowBatteryWarning_tf,true);
-         if(_loc3_.length > 1 && this.BGSCodeObj != null)
+         if(_loc2_.length > 1 && this.BGSCodeObj != null)
          {
-            _loc2_ = _loc3_[1].split("}");
-            GlobalFunc.SetText(this.PowerArmorLowBatteryWarning_tf,_loc3_[0] + this.BGSCodeObj.GetButtonFromUserEvent("Activate") + _loc2_[1],true);
+            _loc3_ = _loc2_[1].split("}");
+            GlobalFunc.SetText(this.PowerArmorLowBatteryWarning_tf,_loc2_[0] + this.BGSCodeObj.GetButtonFromUserEvent("Activate") + _loc3_[1],true);
          }
          else
          {

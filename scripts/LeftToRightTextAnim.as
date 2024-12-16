@@ -29,15 +29,15 @@ package
       
       public function AddLetter() : *
       {
-         var _loc1_:Timer = null;
+         var _loc2_:Timer = null;
          this["textField"].SetText(this.DisplayText.substr(0,this["textField"].text.length + 1),true);
-         var _loc2_:TextLineMetrics = this["textField"].getLineMetrics(0);
-         this["BlinkCursor_mc"].x = this["textField"].x + _loc2_.width + 5;
+         var _loc1_:TextLineMetrics = this["textField"].getLineMetrics(0);
+         this["BlinkCursor_mc"].x = this["textField"].x + _loc1_.width + 5;
          if(this["textField"].text.length == this.DisplayText.length)
          {
-            _loc1_ = new Timer(4000,1);
-            _loc1_.addEventListener(TimerEvent.TIMER,this.StartAnimOut);
-            _loc1_.start();
+            _loc2_ = new Timer(4000,1);
+            _loc2_.addEventListener(TimerEvent.TIMER,this.StartAnimOut);
+            _loc2_.start();
          }
       }
       

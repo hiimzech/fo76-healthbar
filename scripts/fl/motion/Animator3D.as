@@ -96,17 +96,17 @@ package fl.motion
       
       override protected function setTime3D(param1:int, param2:MotionBase) : Boolean
       {
-         var _loc3_:Matrix3D = null;
          var _loc4_:Matrix3D = null;
-         var _loc5_:Number = NaN;
+         var _loc5_:Matrix3D = null;
          var _loc6_:Number = NaN;
          var _loc7_:Number = NaN;
          var _loc8_:Number = NaN;
          var _loc9_:Number = NaN;
          var _loc10_:Number = NaN;
-         var _loc11_:Matrix = null;
-         var _loc12_:Matrix3D = null;
-         var _loc13_:Matrix3D = param2.getMatrix3D(param1) as Matrix3D;
+         var _loc11_:Number = NaN;
+         var _loc12_:Matrix = null;
+         var _loc13_:Matrix3D = null;
+         var _loc3_:Matrix3D = param2.getMatrix3D(param1) as Matrix3D;
          if(Boolean(motionArray) && param2 != _lastMotionUsed)
          {
             this.transformationPoint = !!param2.motion_internal::transformationPoint ? param2.motion_internal::transformationPoint : new Point(0,0);
@@ -120,52 +120,52 @@ package fl.motion
             }
             _lastMotionUsed = param2;
          }
-         if(_loc13_)
+         if(_loc3_)
          {
-            if(!motionArray || !_lastMatrix3DApplied || !matrices3DEqual(_loc13_,Matrix3D(_lastMatrix3DApplied)))
+            if(!motionArray || !_lastMatrix3DApplied || !matrices3DEqual(_loc3_,Matrix3D(_lastMatrix3DApplied)))
             {
-               _loc3_ = _loc13_.clone();
+               _loc4_ = _loc3_.clone();
                if(this._initialMatrixOfTarget)
                {
-                  _loc3_.append(this._initialMatrixOfTarget);
+                  _loc4_.append(this._initialMatrixOfTarget);
                }
-               this._target.transform.matrix3D = _loc3_;
-               _lastMatrix3DApplied = _loc13_;
+               this._target.transform.matrix3D = _loc4_;
+               _lastMatrix3DApplied = _loc3_;
             }
             return true;
          }
          if(param2.is3D)
          {
-            _loc4_ = new Matrix3D();
-            _loc5_ = param2.getValue(param1,Tweenables.ROTATION_X) * Math.PI / 180;
-            _loc6_ = param2.getValue(param1,Tweenables.ROTATION_Y) * Math.PI / 180;
-            _loc7_ = param2.getValue(param1,Tweenables.ROTATION_CONCAT) * Math.PI / 180;
-            _loc4_.prepend(MatrixTransformer3D.rotateAboutAxis(_loc7_,MatrixTransformer3D.AXIS_Z));
-            _loc4_.prepend(MatrixTransformer3D.rotateAboutAxis(_loc6_,MatrixTransformer3D.AXIS_Y));
-            _loc4_.prepend(MatrixTransformer3D.rotateAboutAxis(_loc5_,MatrixTransformer3D.AXIS_X));
-            _loc8_ = param2.getValue(param1,Tweenables.X);
-            _loc9_ = param2.getValue(param1,Tweenables.Y);
-            _loc10_ = param2.getValue(param1,Tweenables.Z);
-            if(getSign(_loc8_) != 0 || getSign(_loc9_) != 0 || getSign(_loc10_) != 0)
+            _loc5_ = new Matrix3D();
+            _loc6_ = param2.getValue(param1,Tweenables.ROTATION_X) * Math.PI / 180;
+            _loc7_ = param2.getValue(param1,Tweenables.ROTATION_Y) * Math.PI / 180;
+            _loc8_ = param2.getValue(param1,Tweenables.ROTATION_CONCAT) * Math.PI / 180;
+            _loc5_.prepend(MatrixTransformer3D.rotateAboutAxis(_loc8_,MatrixTransformer3D.AXIS_Z));
+            _loc5_.prepend(MatrixTransformer3D.rotateAboutAxis(_loc7_,MatrixTransformer3D.AXIS_Y));
+            _loc5_.prepend(MatrixTransformer3D.rotateAboutAxis(_loc6_,MatrixTransformer3D.AXIS_X));
+            _loc9_ = param2.getValue(param1,Tweenables.X);
+            _loc10_ = param2.getValue(param1,Tweenables.Y);
+            _loc11_ = param2.getValue(param1,Tweenables.Z);
+            if(getSign(_loc9_) != 0 || getSign(_loc10_) != 0 || getSign(_loc11_) != 0)
             {
-               _loc4_.appendTranslation(_loc8_,_loc9_,_loc10_);
+               _loc5_.appendTranslation(_loc9_,_loc10_,_loc11_);
             }
-            _loc4_.prependTranslation(-this.transformationPoint.x,-this.transformationPoint.y,-this.transformationPointZ);
+            _loc5_.prependTranslation(-this.transformationPoint.x,-this.transformationPoint.y,-this.transformationPointZ);
             if(this._initialPosition)
             {
-               _loc4_.appendTranslation(this._initialPosition.x,this._initialPosition.y,this._initialPosition.z);
+               _loc5_.appendTranslation(this._initialPosition.x,this._initialPosition.y,this._initialPosition.z);
             }
-            _loc11_ = this.getScaleSkewMatrix(param2,param1,this.transformationPoint.x,this.transformationPoint.y);
-            _loc12_ = convertMatrixToMatrix3D(_loc11_);
-            _loc4_.prepend(_loc12_);
+            _loc12_ = this.getScaleSkewMatrix(param2,param1,this.transformationPoint.x,this.transformationPoint.y);
+            _loc13_ = convertMatrixToMatrix3D(_loc12_);
+            _loc5_.prepend(_loc13_);
             if(this._initialMatrixOfTarget)
             {
-               _loc4_.append(this._initialMatrixOfTarget);
+               _loc5_.append(this._initialMatrixOfTarget);
             }
-            if(!motionArray || !_lastMatrix3DApplied || !matrices3DEqual(_loc4_,Matrix3D(_lastMatrix3DApplied)))
+            if(!motionArray || !_lastMatrix3DApplied || !matrices3DEqual(_loc5_,Matrix3D(_lastMatrix3DApplied)))
             {
-               this._target.transform.matrix3D = _loc4_;
-               _lastMatrix3DApplied = _loc4_;
+               this._target.transform.matrix3D = _loc5_;
+               _lastMatrix3DApplied = _loc5_;
             }
          }
          return false;
@@ -182,16 +182,16 @@ package fl.motion
       
       private function getScaleSkewMatrix(param1:MotionBase, param2:int, param3:Number, param4:Number) : Matrix
       {
-         var _loc9_:Matrix = null;
-         var _loc10_:Matrix = null;
-         var _loc11_:Matrix = null;
          var _loc5_:Number = param1.getValue(param2,Tweenables.SCALE_X);
          var _loc6_:Number = param1.getValue(param2,Tweenables.SCALE_Y);
          var _loc7_:Number = param1.getValue(param2,Tweenables.SKEW_X);
          var _loc8_:Number = param1.getValue(param2,Tweenables.SKEW_Y);
+         var _loc9_:Matrix;
          (_loc9_ = new Matrix()).translate(-param3,-param4);
+         var _loc10_:Matrix;
          (_loc10_ = new Matrix()).scale(_loc5_,_loc6_);
          _loc9_.concat(_loc10_);
+         var _loc11_:Matrix;
          (_loc11_ = new Matrix()).a = Math.cos(_loc8_ * (Math.PI / 180));
          _loc11_.b = Math.sin(_loc8_ * (Math.PI / 180));
          _loc11_.c = -Math.sin(_loc7_ * (Math.PI / 180));

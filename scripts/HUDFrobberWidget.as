@@ -264,73 +264,72 @@ package
       
       private function updateButtonHold(param1:int, param2:Boolean) : void
       {
-         var _loc3_:HUDFrobberButtonData = null;
-         var _loc4_:Boolean = false;
+         var _loc4_:HUDFrobberButtonData = null;
+         var _loc3_:Boolean = false;
          var _loc5_:uint = 0;
          while(_loc5_ < BUTTON_TYPE_COUNT)
          {
-            _loc3_ = this.m_ButtonData[_loc5_];
-            if(_loc3_ != null)
+            if((_loc4_ = this.m_ButtonData[_loc5_]) != null)
             {
-               if(_loc3_.canHold)
+               if(_loc4_.canHold)
                {
                   if(param1 == _loc5_)
                   {
-                     _loc3_.isHolding = param2;
+                     _loc4_.isHolding = param2;
                   }
-                  if(_loc3_.isHolding)
+                  if(_loc4_.isHolding)
                   {
-                     _loc4_ = true;
+                     _loc3_ = true;
                   }
                }
             }
             _loc5_++;
          }
-         this.isHolding = _loc4_;
+         this.isHolding = _loc3_;
       }
       
       public function ProcessUserEvent(param1:String, param2:Boolean) : Boolean
       {
-         var _loc3_:HUDFrobberButtonData = null;
-         var _loc4_:uint = 0;
-         var _loc5_:* = false;
-         var _loc6_:int;
-         if((_loc6_ = this.getButtonTypeFromEvent(param1)) >= 0)
+         var _loc5_:HUDFrobberButtonData = null;
+         var _loc6_:uint = 0;
+         var _loc3_:* = false;
+         var _loc4_:int;
+         if((_loc4_ = this.getButtonTypeFromEvent(param1)) >= 0)
          {
-            _loc5_ = this.m_ButtonData[_loc6_] != null;
+            _loc3_ = this.m_ButtonData[_loc4_] != null;
             if(param2)
             {
-               this.updateButtonHold(_loc6_,true);
+               this.updateButtonHold(_loc4_,true);
             }
             else
             {
-               _loc4_ = 0;
-               while(_loc4_ < BUTTON_TYPE_COUNT)
+               _loc6_ = 0;
+               while(_loc6_ < BUTTON_TYPE_COUNT)
                {
-                  _loc3_ = this.m_ButtonData[_loc4_];
-                  if(_loc6_ == _loc4_ && _loc3_ != null)
+                  _loc5_ = this.m_ButtonData[_loc6_];
+                  if(_loc4_ == _loc6_ && _loc5_ != null)
                   {
-                     if(_loc3_.canHold && _loc3_.holdTimeMet)
+                     if(_loc5_.canHold && _loc5_.holdTimeMet)
                      {
                         BSUIDataManager.dispatchEvent(new CustomEvent(EVENT_BUTTON,{
-                           "eButtonType":_loc6_,
+                           "eButtonType":_loc4_,
                            "bPressAndHold":true
                         }));
                      }
-                     else if(_loc3_.canTap)
+                     else if(_loc5_.canTap)
                      {
                         BSUIDataManager.dispatchEvent(new CustomEvent(EVENT_BUTTON,{
-                           "eButtonType":_loc6_,
+                           "eButtonType":_loc4_,
                            "bPressAndHold":false
                         }));
                      }
                   }
-                  _loc4_++;
+                  _loc6_++;
                }
-               this.updateButtonHold(_loc6_,false);
+               this.updateButtonHold(_loc4_,false);
             }
          }
-         return _loc5_;
+         return _loc3_;
       }
       
       private function decideHeaderTextColor() : void

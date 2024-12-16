@@ -327,7 +327,7 @@ package
                   break;
                default:
                   this.Icon_mc.gotoAndStop("questTracker");
-                  trace("Quest Tracker: Quest is not defined as Main/Side/Misc/Shared. Setting to Side/Misc by default");
+                  trace("Quest Tracker: Quest (" + this.m_Title + ") is not defined as Main/Side/Misc/Shared. Setting to Side/Misc by default");
             }
          }
       }
@@ -467,18 +467,18 @@ package
       
       public function getObjectiveIndexById(param1:uint) : uint
       {
-         var _loc2_:uint = 0;
-         var _loc3_:uint = uint.MAX_VALUE;
-         while(_loc2_ < this.objectives.length)
+         var _loc3_:uint = 0;
+         var _loc2_:uint = uint.MAX_VALUE;
+         while(_loc3_ < this.objectives.length)
          {
-            if(this.objectives[_loc2_].objectiveID == param1)
+            if(this.objectives[_loc3_].objectiveID == param1)
             {
-               _loc3_ = _loc2_;
+               _loc2_ = _loc3_;
                break;
             }
-            _loc2_++;
+            _loc3_++;
          }
-         return _loc3_;
+         return _loc2_;
       }
       
       public function setYPos(param1:Number, param2:Boolean = false) : void
@@ -525,17 +525,17 @@ package
       
       public function arrangeObjectivesNoSort(param1:Boolean = false) : void
       {
-         var _loc2_:HUDQuestTrackerObjective = null;
-         var _loc3_:Number = this.Sizer_mc.height;
+         var _loc3_:HUDQuestTrackerObjective = null;
+         var _loc2_:Number = this.Sizer_mc.height;
          var _loc4_:int = 0;
          while(_loc4_ < this.m_Objectives.length)
          {
-            _loc2_ = this.m_Objectives[_loc4_];
-            _loc2_.setYPos(_loc3_,param1);
-            _loc3_ += _loc2_.Sizer_mc.height;
-            if(_loc2_.Meter_mc.visible)
+            _loc3_ = this.m_Objectives[_loc4_];
+            _loc3_.setYPos(_loc2_,param1);
+            _loc2_ += _loc3_.Sizer_mc.height;
+            if(_loc3_.Meter_mc.visible)
             {
-               _loc3_ += _loc2_.Meter_mc.Internal_mc.Sizer_mc.height;
+               _loc2_ += _loc3_.Meter_mc.Internal_mc.Sizer_mc.height;
             }
             _loc4_++;
          }

@@ -145,15 +145,15 @@ package
       private function StartNextClip() : *
       {
          var _loc1_:MovieClip = null;
-         var _loc2_:* = false;
+         var _loc3_:* = false;
          this.CrosshairTicks_mc.visible = false;
          this.CrosshairClips_mc.visible = true;
          this._currentAnimStart = this._currentState;
          this._currentAnimFinish = this._requestedState;
          this._activeClipName = this._currentState + "_" + this._requestedState;
          _loc1_ = this.CrosshairClips_mc[this._activeClipName] as MovieClip;
-         var _loc3_:Boolean = Boolean(this._activeClip) && this._activeClip != _loc1_;
-         if(_loc3_)
+         var _loc2_:Boolean = Boolean(this._activeClip) && this._activeClip != _loc1_;
+         if(_loc2_)
          {
             this._activeClip.removeEventListener(ANIMATION_COMPLETE,this.onAnimationComplete);
             this._activeClip.visible = false;
@@ -164,8 +164,8 @@ package
          }
          else
          {
-            _loc2_ = this._activeClip != _loc1_;
-            if(_loc2_)
+            _loc3_ = this._activeClip != _loc1_;
+            if(_loc3_)
             {
                this._activeClip = _loc1_;
                this._activeClip.addEventListener(ANIMATION_COMPLETE,this.onAnimationComplete);

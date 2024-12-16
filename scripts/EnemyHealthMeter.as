@@ -10,7 +10,7 @@ package
       public function EnemyHealthMeter()
       {
          super();
-         addFrameScript(0,this.frame1,5,this.frame6,10,this.frame11);
+         addFrameScript(0,this.frame1,3,this.frame4,8,this.frame9);
       }
       
       internal function frame1() : *
@@ -19,13 +19,13 @@ package
          this.LevelText_mc.transform.colorTransform = new ColorTransform(0.96,0.46,0.46,1,0,0,0,0);
       }
       
-      internal function frame6() : *
+      internal function frame4() : *
       {
          stop();
          this.LevelText_mc.transform.colorTransform = new ColorTransform(1,1,1,1,0,0,0,0);
       }
       
-      internal function frame11() : *
+      internal function frame9() : *
       {
          stop();
          this.LevelText_mc.transform.colorTransform = new ColorTransform(0.97,0.8,0.46,1,0,0,0,0);

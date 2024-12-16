@@ -46,19 +46,19 @@ package
       
       public function Messages()
       {
-         var processEvent:Function = null;
+         var processEvent:Function;
          super();
          processEvent = function(param1:Object, param2:Function):*
          {
-            var _loc3_:* = undefined;
-            var _loc4_:*;
-            var _loc5_:* = (_loc4_ = param1.events).length;
-            var _loc6_:* = 0;
-            while(_loc6_ < _loc5_)
+            var _loc6_:* = undefined;
+            var _loc3_:* = param1.events;
+            var _loc4_:* = _loc3_.length;
+            var _loc5_:* = 0;
+            while(_loc5_ < _loc4_)
             {
-               _loc3_ = _loc4_[_loc6_];
-               param2(_loc3_);
-               _loc6_++;
+               _loc6_ = _loc3_[_loc5_];
+               param2(_loc6_);
+               _loc5_++;
             }
          };
          this.MessageArray = new Vector.<HUDMessageItemData>();
@@ -73,62 +73,62 @@ package
             var messages:* = MessagePayload.data.messages;
             processEvent(arEvent.data,function(param1:Object):*
             {
-               var _loc2_:* = undefined;
                var _loc3_:* = undefined;
-               var _loc4_:Boolean = false;
-               var _loc5_:* = undefined;
+               var _loc4_:* = undefined;
+               var _loc5_:Boolean = false;
                var _loc6_:* = undefined;
-               var _loc7_:* = param1.eventIndex;
+               var _loc7_:* = undefined;
+               var _loc2_:* = param1.eventIndex;
                switch(param1.eventType)
                {
                   case "new":
-                     _loc2_ = MessagePayload.data.messages[_loc7_];
-                     _loc3_ = false;
-                     if(_loc2_.canBeThrottled)
+                     _loc3_ = MessagePayload.data.messages[_loc2_];
+                     _loc4_ = false;
+                     if(_loc3_.canBeThrottled)
                      {
-                        _loc6_ = 0;
-                        while(_loc6_ < ThrottledMessages.length)
+                        _loc7_ = 0;
+                        while(_loc7_ < ThrottledMessages.length)
                         {
-                           if(ThrottledMessages[_loc6_].msg == _loc2_.messageText && ThrottledMessages[_loc6_].title == _loc2_.titleText && ThrottledMessages[_loc6_].header == _loc2_.headerText)
+                           if(ThrottledMessages[_loc7_].msg == _loc3_.messageText && ThrottledMessages[_loc7_].title == _loc3_.titleText && ThrottledMessages[_loc7_].header == _loc3_.headerText)
                            {
-                              _loc3_ = true;
+                              _loc4_ = true;
                               break;
                            }
-                           _loc6_++;
+                           _loc7_++;
                         }
-                        if(!_loc3_)
+                        if(!_loc4_)
                         {
                            ThrottledMessages.push({
-                              "msg":_loc2_.messageText,
-                              "title":_loc2_.titleText,
-                              "header":_loc2_.headerText,
+                              "msg":_loc3_.messageText,
+                              "title":_loc3_.titleText,
+                              "header":_loc3_.headerText,
                               "throttledTime":THROTTLE_DURATION
                            });
                         }
                      }
-                     _loc4_ = false;
-                     _loc5_ = 0;
-                     while(_loc5_ < MessageArray.length)
+                     _loc5_ = false;
+                     _loc6_ = 0;
+                     while(_loc6_ < MessageArray.length)
                      {
-                        if(MessageArray[_loc5_].messageID == _loc2_.messageId && MessageArray[_loc5_].type == _loc2_.type && MessageArray[_loc5_].data == _loc2_)
+                        if(MessageArray[_loc6_].messageID == _loc3_.messageId && MessageArray[_loc6_].type == _loc3_.type && MessageArray[_loc6_].data == _loc3_)
                         {
-                           _loc4_ = true;
+                           _loc5_ = true;
                            break;
                         }
-                        _loc5_++;
+                        _loc6_++;
                      }
-                     if(!_loc3_ && !_loc4_)
+                     if(!_loc4_ && !_loc5_)
                      {
-                        MessageArray.push(new HUDMessageItemData(_loc2_.messageId,_loc2_.type,_loc2_,_loc2_.sound));
+                        MessageArray.push(new HUDMessageItemData(_loc3_.messageId,_loc3_.type,_loc3_,_loc3_.sound));
                      }
                      else
                      {
-                        DiscardMessage(_loc2_.messageId);
+                        DiscardMessage(_loc3_.messageId);
                      }
                      break;
                   case "remove":
-                     _loc2_ = MessagePayload.data.messages[_loc7_];
-                     DiscardMessage(_loc2_.messageId);
+                     _loc3_ = MessagePayload.data.messages[_loc2_];
+                     DiscardMessage(_loc3_.messageId);
                      break;
                   case "clear":
                      RemoveMessages(false);
@@ -192,34 +192,34 @@ package
       
       public function UpdatePositions() : *
       {
-         var _loc1_:HUDFadingListItem = null;
-         var _loc2_:* = undefined;
-         var _loc3_:HUDMessageItemBase = null;
+         var _loc2_:HUDFadingListItem = null;
+         var _loc3_:* = undefined;
          var _loc4_:HUDMessageItemBase = null;
-         var _loc5_:uint = 0;
+         var _loc5_:HUDMessageItemBase = null;
          var _loc6_:uint = 0;
-         var _loc7_:int = 0;
+         var _loc7_:uint = 0;
          var _loc8_:int = 0;
-         var _loc9_:Boolean = false;
-         var _loc10_:* = undefined;
-         var _loc11_:Number = NaN;
-         var _loc12_:Boolean = false;
-         var _loc13_:int;
-         if((_loc13_ = this.ShownCount) == 1)
+         var _loc9_:int = 0;
+         var _loc10_:Boolean = false;
+         var _loc11_:* = undefined;
+         var _loc12_:Number = NaN;
+         var _loc13_:Boolean = false;
+         var _loc1_:int = this.ShownCount;
+         if(_loc1_ == 1)
          {
-            _loc1_ = this.ShownMessageArray[0];
-            if(!_loc1_.fadeInStarted)
+            _loc2_ = this.ShownMessageArray[0];
+            if(!_loc2_.fadeInStarted)
             {
-               if(_loc1_.CanFadeIn())
+               if(_loc2_.CanFadeIn())
                {
                   this.bAnimating = true;
-                  _loc1_.FadeIn();
+                  _loc2_.FadeIn();
                }
                this.fadingOutMessage = false;
             }
-            else if(this.MessageArray.length == 0 && !this.fadingOutMessage && _loc1_.CanFadeOut())
+            else if(this.MessageArray.length == 0 && !this.fadingOutMessage && _loc2_.CanFadeOut())
             {
-               _loc1_.FadeOut();
+               _loc2_.FadeOut();
                this.bAnimating = false;
                this.fadingOutMessage = true;
             }
@@ -229,35 +229,35 @@ package
                this.fadingOutMessage = false;
             }
          }
-         else if(_loc13_ > 1)
+         else if(_loc1_ > 1)
          {
-            _loc2_ = _loc13_ - 1;
-            _loc3_ = this.ShownMessageArray[_loc2_];
-            _loc4_ = this.ShownMessageArray[_loc2_ - 1];
-            _loc5_ = _loc3_.height;
-            _loc6_ = _loc4_.y;
-            _loc8_ = (_loc7_ = _loc5_ + this.MessageSpacing) - _loc6_;
-            this.bAnimating = _loc8_ > 0 || _loc3_.bIsDirty;
-            if(!_loc3_.bIsDirty)
+            _loc3_ = _loc1_ - 1;
+            _loc4_ = this.ShownMessageArray[_loc3_];
+            _loc5_ = this.ShownMessageArray[_loc3_ - 1];
+            _loc6_ = _loc4_.height;
+            _loc7_ = _loc5_.y;
+            _loc9_ = (_loc8_ = _loc6_ + this.MessageSpacing) - _loc7_;
+            this.bAnimating = _loc9_ > 0 || _loc4_.bIsDirty;
+            if(!_loc4_.bIsDirty)
             {
-               if(_loc9_ = _loc3_.CanFadeIn() && height + _loc3_.height + this.MessageSpacing < this._maxClipHeight)
+               if(_loc10_ = _loc4_.CanFadeIn() && height + _loc4_.height + this.MessageSpacing < this._maxClipHeight)
                {
-                  _loc3_.FadeIn();
+                  _loc4_.FadeIn();
                }
-               if(this.bAnimating && _loc3_.fadeInStarted)
+               if(this.bAnimating && _loc4_.fadeInStarted)
                {
-                  _loc10_ = 1;
-                  _loc11_ = 0;
-                  while(_loc11_ < _loc2_)
+                  _loc11_ = 1;
+                  _loc12_ = 0;
+                  while(_loc12_ < _loc3_)
                   {
-                     this.ShownMessageArray[_loc11_].y += _loc10_;
-                     _loc11_++;
+                     this.ShownMessageArray[_loc12_].y += _loc11_;
+                     _loc12_++;
                   }
                }
                else if(!this.fadingOutMessage)
                {
-                  _loc12_ = !_loc9_ && _loc3_.CanFadeIn();
-                  if(!this.bqueuedMessage || _loc13_ == MAX_SHOWN || _loc12_ && this.ShownMessageArray[0].CanFadeOut())
+                  _loc13_ = !_loc10_ && _loc4_.CanFadeIn();
+                  if(!this.bqueuedMessage || _loc1_ == MAX_SHOWN || _loc13_ && this.ShownMessageArray[0].CanFadeOut())
                   {
                      this.fadingOutMessage = true;
                      this.ShownMessageArray[0].FadeOut();
@@ -269,18 +269,18 @@ package
       
       public function RemoveMessages(param1:Boolean) : *
       {
-         var _loc2_:Vector.<HUDMessageItemBase> = null;
-         var _loc3_:int = int(this.ShownMessageArray.length - 1);
-         while(_loc3_ >= 0)
+         var _loc3_:Vector.<HUDMessageItemBase> = null;
+         var _loc2_:int = int(this.ShownMessageArray.length - 1);
+         while(_loc2_ >= 0)
          {
-            if(!param1 || this.ShownMessageArray[_loc3_].currentFrame >= this.ShownMessageArray[_loc3_].endAnimFrame || this.ShownMessageArray[_loc3_].fullyFadedOut)
+            if(!param1 || this.ShownMessageArray[_loc2_].currentFrame >= this.ShownMessageArray[_loc2_].endAnimFrame || this.ShownMessageArray[_loc2_].fullyFadedOut)
             {
-               _loc2_ = this.ShownMessageArray.splice(_loc3_,1);
-               this.removeChild(_loc2_[0]);
+               _loc3_ = this.ShownMessageArray.splice(_loc2_,1);
+               this.removeChild(_loc3_[0]);
                this.fadingOutMessage = false;
-               this.DiscardMessage(_loc2_[0].data.messageID);
+               this.DiscardMessage(_loc3_[0].data.messageID);
             }
-            _loc3_--;
+            _loc2_--;
          }
       }
       

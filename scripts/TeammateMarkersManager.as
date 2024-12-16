@@ -82,73 +82,73 @@ package
       private function onTeamMarkersUpdate(param1:FromClientDataEvent) : void
       {
          var _loc2_:Array = null;
-         var _loc3_:Object = null;
-         var _loc4_:int = 0;
-         var _loc5_:int = 0;
-         var _loc6_:TeammateNameplate = null;
-         var _loc7_:TeammateNameplate = null;
-         var _loc8_:TeammateNameplate = null;
-         var _loc9_:Boolean = false;
-         var _loc10_:int = 0;
+         var _loc6_:Object = null;
+         var _loc7_:int = 0;
+         var _loc8_:int = 0;
+         var _loc9_:TeammateNameplate = null;
+         var _loc10_:TeammateNameplate = null;
+         var _loc11_:TeammateNameplate = null;
+         var _loc12_:Boolean = false;
+         var _loc13_:int = 0;
          _loc2_ = param1.data.Markers;
-         var _loc11_:int = int(_loc2_.length);
-         var _loc12_:int = 0;
-         while(_loc12_ < _loc11_)
+         var _loc3_:int = int(_loc2_.length);
+         var _loc4_:int = 0;
+         while(_loc4_ < _loc3_)
          {
-            _loc3_ = _loc2_[_loc12_];
-            _loc4_ = int(this.TeamNameplates.length);
-            _loc5_ = 0;
-            while(_loc5_ < _loc4_)
+            _loc6_ = _loc2_[_loc4_];
+            _loc7_ = int(this.TeamNameplates.length);
+            _loc8_ = 0;
+            while(_loc8_ < _loc7_)
             {
-               if((_loc6_ = this.TeamNameplates[_loc5_]).entityID == _loc3_.entityID)
+               if((_loc9_ = this.TeamNameplates[_loc8_]).entityID == _loc6_.entityID)
                {
-                  if(_loc3_.isMarkerDirty)
+                  if(_loc6_.isMarkerDirty)
                   {
-                     this.UpdateTeammate(_loc6_,_loc3_);
+                     this.UpdateTeammate(_loc9_,_loc6_);
                   }
                   break;
                }
-               _loc5_++;
+               _loc8_++;
             }
-            if(_loc5_ == _loc4_)
+            if(_loc8_ == _loc7_)
             {
                if(this.UnusedTeamNameplates.length == 0)
                {
-                  _loc7_ = new TeammateNameplate();
-                  addChild(_loc7_);
+                  _loc10_ = new TeammateNameplate();
+                  addChild(_loc10_);
                }
                else
                {
-                  _loc7_ = this.UnusedTeamNameplates.shift();
+                  _loc10_ = this.UnusedTeamNameplates.shift();
                }
-               _loc7_.visible = !this.m_HideMarkers;
-               this.UpdateTeammate(_loc7_,_loc3_);
-               this.TeamNameplates.push(_loc7_);
+               _loc10_.visible = !this.m_HideMarkers;
+               this.UpdateTeammate(_loc10_,_loc6_);
+               this.TeamNameplates.push(_loc10_);
             }
-            _loc12_++;
+            _loc4_++;
          }
-         var _loc13_:int;
-         _loc5_ = (_loc13_ = int(this.TeamNameplates.length)) - 1;
-         while(_loc5_ >= 0)
+         var _loc5_:int;
+         _loc8_ = (_loc5_ = int(this.TeamNameplates.length)) - 1;
+         while(_loc8_ >= 0)
          {
-            _loc8_ = this.TeamNameplates[_loc5_];
-            _loc9_ = false;
-            _loc10_ = 0;
-            while(!_loc9_ && _loc10_ < _loc11_)
+            _loc11_ = this.TeamNameplates[_loc8_];
+            _loc12_ = false;
+            _loc13_ = 0;
+            while(!_loc12_ && _loc13_ < _loc3_)
             {
-               if(_loc2_[_loc10_].entityID == _loc8_.entityID)
+               if(_loc2_[_loc13_].entityID == _loc11_.entityID)
                {
-                  _loc9_ = true;
-                  _loc8_.visible = !this.m_HideMarkers;
+                  _loc12_ = true;
+                  _loc11_.visible = !this.m_HideMarkers;
                }
-               _loc10_++;
+               _loc13_++;
             }
-            if(!_loc9_)
+            if(!_loc12_)
             {
-               this.UnusedTeamNameplates.push(this.TeamNameplates.splice(_loc5_,1)[0]);
+               this.UnusedTeamNameplates.push(this.TeamNameplates.splice(_loc8_,1)[0]);
                this.UnusedTeamNameplates[this.UnusedTeamNameplates.length - 1].visible = false;
             }
-            _loc5_--;
+            _loc8_--;
          }
       }
    }

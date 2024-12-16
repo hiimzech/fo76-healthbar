@@ -128,80 +128,80 @@ package
       
       private function updateQuestTracker(param1:Array) : void
       {
-         var _loc2_:String = null;
-         var _loc3_:Object = null;
-         var _loc4_:HUDQuestTrackerEntry = null;
-         var _loc5_:Dictionary = null;
-         var _loc6_:uint = 0;
-         var _loc7_:uint = 0;
+         var _loc4_:String = null;
+         var _loc5_:Object = null;
+         var _loc6_:HUDQuestTrackerEntry = null;
+         var _loc7_:Dictionary = null;
          var _loc8_:uint = 0;
-         var _loc9_:HUDQuestTrackerObjective = null;
-         var _loc10_:HUDQuestTrackerObjective = null;
+         var _loc9_:uint = 0;
+         var _loc10_:uint = 0;
          var _loc11_:HUDQuestTrackerObjective = null;
-         var _loc12_:HUDQuestTrackerEntry = null;
+         var _loc12_:HUDQuestTrackerObjective = null;
          var _loc13_:HUDQuestTrackerObjective = null;
-         var _loc14_:Dictionary = new Dictionary();
-         var _loc15_:uint = 0;
-         while(_loc15_ < param1.length)
+         var _loc14_:HUDQuestTrackerEntry = null;
+         var _loc15_:HUDQuestTrackerObjective = null;
+         var _loc2_:Dictionary = new Dictionary();
+         var _loc3_:uint = 0;
+         while(_loc3_ < param1.length)
          {
-            _loc3_ = param1[_loc15_];
-            if(_loc4_ = this.m_DisplayedQuests[_loc3_.questId])
+            _loc5_ = param1[_loc3_];
+            if(_loc6_ = this.m_DisplayedQuests[_loc5_.questId])
             {
-               this.initializeQuest(_loc3_,_loc4_,false);
-               _loc4_.stateUpdate();
-               _loc5_ = new Dictionary();
-               _loc6_ = 0;
-               while(_loc6_ < _loc3_.objectives.length)
+               this.initializeQuest(_loc5_,_loc6_,false);
+               _loc6_.stateUpdate();
+               _loc7_ = new Dictionary();
+               _loc8_ = 0;
+               while(_loc8_ < _loc5_.objectives.length)
                {
-                  if((_loc8_ = _loc4_.getObjectiveIndexById(_loc3_.objectives[_loc6_].objectiveId)) < _loc4_.objectives.length)
+                  if((_loc10_ = _loc6_.getObjectiveIndexById(_loc5_.objectives[_loc8_].objectiveId)) < _loc6_.objectives.length)
                   {
-                     _loc9_ = _loc4_.objectives[_loc8_];
-                     this.initializeObjective(_loc3_.objectives[_loc6_],_loc9_);
-                     _loc9_.displayIndex = _loc6_;
-                     _loc5_[_loc9_.objectiveID] = _loc9_;
+                     _loc11_ = _loc6_.objectives[_loc10_];
+                     this.initializeObjective(_loc5_.objectives[_loc8_],_loc11_);
+                     _loc11_.displayIndex = _loc8_;
+                     _loc7_[_loc11_.objectiveID] = _loc11_;
                   }
                   else
                   {
-                     _loc10_ = new HUDQuestTrackerObjective();
-                     _loc4_.addObjective(_loc10_);
-                     this.initializeObjective(_loc3_.objectives[_loc6_],_loc10_);
-                     _loc10_.displayIndex = _loc6_;
-                     _loc10_.fadeIn();
-                     _loc5_[_loc10_.objectiveID] = _loc10_;
+                     _loc12_ = new HUDQuestTrackerObjective();
+                     _loc6_.addObjective(_loc12_);
+                     this.initializeObjective(_loc5_.objectives[_loc8_],_loc12_);
+                     _loc12_.displayIndex = _loc8_;
+                     _loc12_.fadeIn();
+                     _loc7_[_loc12_.objectiveID] = _loc12_;
                   }
-                  _loc6_++;
+                  _loc8_++;
                }
-               _loc7_ = 0;
-               while(_loc7_ < _loc4_.objectives.length)
+               _loc9_ = 0;
+               while(_loc9_ < _loc6_.objectives.length)
                {
-                  if(!_loc5_[_loc4_.objectives[_loc7_].objectiveID])
+                  if(!_loc7_[_loc6_.objectives[_loc9_].objectiveID])
                   {
-                     (_loc11_ = _loc4_.objectives[_loc7_]).fadeOut(true);
-                     this.m_ObjectivesToRemove.push(new RemoveObjectiveData(_loc11_,_loc4_));
+                     (_loc13_ = _loc6_.objectives[_loc9_]).fadeOut(true);
+                     this.m_ObjectivesToRemove.push(new RemoveObjectiveData(_loc13_,_loc6_));
                   }
-                  _loc7_++;
+                  _loc9_++;
                }
-               _loc4_.newArrangeObjectives();
+               _loc6_.newArrangeObjectives();
             }
             else
             {
-               _loc4_ = this.addQuest(_loc3_,true);
+               _loc6_ = this.addQuest(_loc5_,true);
             }
-            _loc14_[_loc3_.questId] = _loc4_;
-            _loc15_++;
+            _loc2_[_loc5_.questId] = _loc6_;
+            _loc3_++;
          }
-         for(_loc2_ in this.m_DisplayedQuests)
+         for(_loc4_ in this.m_DisplayedQuests)
          {
-            if(!_loc14_[_loc2_])
+            if(!_loc2_[_loc4_])
             {
-               if(_loc12_ = this.m_DisplayedQuests[_loc2_])
+               if(_loc14_ = this.m_DisplayedQuests[_loc4_])
                {
-                  _loc12_.fadeOut(true);
-                  for each(_loc13_ in _loc12_.objectives)
+                  _loc14_.fadeOut(true);
+                  for each(_loc15_ in _loc14_.objectives)
                   {
-                     _loc13_.fadeOut(true);
+                     _loc15_.fadeOut(true);
                   }
-                  this.m_QuestsToRemove.push(_loc12_);
+                  this.m_QuestsToRemove.push(_loc14_);
                }
             }
          }
@@ -264,38 +264,37 @@ package
       
       private function arrangeQuests(param1:Boolean = false) : void
       {
-         var _loc2_:HUDQuestTrackerEntry = null;
+         var _loc7_:HUDQuestTrackerEntry = null;
+         var _loc2_:Boolean = false;
          var _loc3_:Boolean = false;
-         var _loc4_:Boolean = false;
-         var _loc5_:Number = 0;
-         var _loc6_:Array = BSUIDataManager.GetDataFromClient("QuestTrackerProvider").data.quests;
-         var _loc7_:uint = 0;
-         while(_loc7_ < _loc6_.length)
+         var _loc4_:Number = 0;
+         var _loc5_:Array = BSUIDataManager.GetDataFromClient("QuestTrackerProvider").data.quests;
+         var _loc6_:uint = 0;
+         while(_loc6_ < _loc5_.length)
          {
-            _loc2_ = this.m_DisplayedQuests[_loc6_[_loc7_].questId];
-            if(_loc2_)
+            if(_loc7_ = this.m_DisplayedQuests[_loc5_[_loc6_].questId])
             {
-               if(_loc2_.isEvent)
+               if(_loc7_.isEvent)
                {
-                  _loc4_ = true;
+                  _loc3_ = true;
                }
                else
                {
-                  if(_loc4_)
+                  if(_loc3_)
                   {
-                     this.EventQuestDivider_mc.y = _loc5_ + QUEST_SPACING;
-                     _loc5_ += this.EventQuestDivider_mc.Sizer_mc.height + QUEST_SPACING;
-                     _loc3_ = true;
+                     this.EventQuestDivider_mc.y = _loc4_ + QUEST_SPACING;
+                     _loc4_ += this.EventQuestDivider_mc.Sizer_mc.height + QUEST_SPACING;
+                     _loc2_ = true;
                   }
-                  _loc4_ = false;
+                  _loc3_ = false;
                }
-               _loc2_.setYPos(_loc5_,param1 && !_loc2_.isNew);
-               _loc5_ = _loc5_ + _loc2_.fullHeight + QUEST_SPACING;
-               _loc2_.isNew = false;
+               _loc7_.setYPos(_loc4_,param1 && !_loc7_.isNew);
+               _loc4_ = _loc4_ + _loc7_.fullHeight + QUEST_SPACING;
+               _loc7_.isNew = false;
             }
-            _loc7_++;
+            _loc6_++;
          }
-         this.eventQuestDividerVisible(_loc3_);
+         this.eventQuestDividerVisible(_loc2_);
       }
       
       private function addTimer(param1:Number, param2:Boolean) : *
@@ -355,8 +354,8 @@ package
          param2.questID = param1.questId;
          param2.state = param1.state;
          param2.isEvent = param1.displayType == GlobalFunc.QUEST_DISPLAY_TYPE_EVENT;
-         param2.isDisplayedToTeam = param1.isDisplayedToTeam;
          param2.questDisplayType = param1.displayType;
+         param2.isDisplayedToTeam = param1.isDisplayedToTeam;
          param2.isShareable = param1.isShareable;
          param2.useProvider = false;
          param2.timer = param1.startTime.total_time;
@@ -401,14 +400,14 @@ package
       
       private function onMenuStackChange(param1:FromClientDataEvent) : void
       {
-         var _loc2_:* = undefined;
-         var _loc3_:Boolean = false;
+         var _loc3_:* = undefined;
+         var _loc2_:Boolean = false;
          if(param1.data.menuStackA.length > 0)
          {
-            _loc2_ = 0;
-            while(_loc2_ < param1.data.menuStackA.length)
+            _loc3_ = 0;
+            while(_loc3_ < param1.data.menuStackA.length)
             {
-               switch(param1.data.menuStackA[_loc2_].menuName)
+               switch(param1.data.menuStackA[_loc3_].menuName)
                {
                   case "PerksMenu":
                   case "WorkshopMenu":
@@ -417,12 +416,12 @@ package
                   case "ContainerMenu":
                   case "MapMenu":
                   case "NewPlayerLoadoutsMenu":
-                     _loc3_ = true;
+                     _loc2_ = true;
                      break;
                }
-               _loc2_++;
+               _loc3_++;
             }
-            if(_loc3_)
+            if(_loc2_)
             {
                this.setDisplayed(false);
             }
@@ -459,58 +458,58 @@ package
       
       private function onUpdateTimers(param1:Event) : void
       {
-         var _loc2_:uint = 0;
-         var _loc3_:Number = NaN;
-         var _loc4_:HUDQuestTrackerEntry = null;
-         var _loc5_:uint = 0;
-         var _loc6_:Number = new Date().getTime() / 1000;
-         if(this.m_PreviousTime < _loc6_)
+         var _loc3_:uint = 0;
+         var _loc4_:Number = NaN;
+         var _loc5_:HUDQuestTrackerEntry = null;
+         var _loc6_:uint = 0;
+         var _loc2_:Number = new Date().getTime() / 1000;
+         if(this.m_PreviousTime < _loc2_)
          {
-            _loc2_ = 0;
-            _loc3_ = _loc6_ - this.m_PreviousTime;
+            _loc3_ = 0;
+            _loc4_ = _loc2_ - this.m_PreviousTime;
             if(this.m_HasTimers)
             {
-               for each(_loc4_ in this.m_DisplayedQuests)
+               for each(_loc5_ in this.m_DisplayedQuests)
                {
-                  if(!_loc4_.isTimerPaused)
+                  if(!_loc5_.isTimerPaused)
                   {
-                     if(_loc4_.timer > 0 && _loc4_.useCountdownTimer)
+                     if(_loc5_.timer > 0 && _loc5_.useCountdownTimer)
                      {
-                        _loc2_++;
-                        _loc4_.timer -= _loc3_;
+                        _loc3_++;
+                        _loc5_.timer -= _loc4_;
                      }
-                     else if(!_loc4_.useCountdownTimer)
+                     else if(!_loc5_.useCountdownTimer)
                      {
-                        _loc2_++;
-                        _loc4_.timer += _loc3_;
+                        _loc3_++;
+                        _loc5_.timer += _loc4_;
                      }
                   }
-                  _loc5_ = 0;
-                  while(_loc5_ < _loc4_.objectives.length)
+                  _loc6_ = 0;
+                  while(_loc6_ < _loc5_.objectives.length)
                   {
-                     if(!_loc4_.objectives[_loc5_].isTimerPaused)
+                     if(!_loc5_.objectives[_loc6_].isTimerPaused)
                      {
-                        if(_loc4_.objectives[_loc5_].timer > 0 && _loc4_.objectives[_loc5_].useCountdownTimer)
+                        if(_loc5_.objectives[_loc6_].timer > 0 && _loc5_.objectives[_loc6_].useCountdownTimer)
                         {
-                           _loc2_++;
-                           _loc4_.objectives[_loc5_].timer -= _loc3_;
+                           _loc3_++;
+                           _loc5_.objectives[_loc6_].timer -= _loc4_;
                         }
-                        else if(!_loc4_.objectives[_loc5_].useCountdownTimer)
+                        else if(!_loc5_.objectives[_loc6_].useCountdownTimer)
                         {
-                           _loc2_++;
-                           _loc4_.objectives[_loc5_].timer += _loc3_;
+                           _loc3_++;
+                           _loc5_.objectives[_loc6_].timer += _loc4_;
                         }
                      }
-                     _loc5_++;
+                     _loc6_++;
                   }
                }
             }
-            if(_loc2_ == 0)
+            if(_loc3_ == 0)
             {
                removeEventListener(Event.ENTER_FRAME,this.onUpdateTimers);
                this.m_HasTimers = false;
             }
-            this.m_PreviousTime = _loc6_;
+            this.m_PreviousTime = _loc2_;
          }
       }
       

@@ -85,22 +85,22 @@ package
       
       private function animateUpdate(param1:Object) : void
       {
-         var _loc2_:Array = null;
+         var _loc3_:Array = null;
          if(TEST_MODE)
          {
-            _loc2_ = this.m_ReputationData.data.reputationDeltaArray;
-            _loc2_.shift();
+            _loc3_ = this.m_ReputationData.data.reputationDeltaArray;
+            _loc3_.shift();
          }
          BSUIDataManager.dispatchEvent(new CustomEvent(EVENT_PULL,{"uDeltaID":param1.uDeltaID},true));
          this.m_IsBusy = true;
          this.m_LastUpdate = this.m_CurUpdate;
-         var _loc3_:Object = this.buildDeltaInfo(param1);
-         this.m_CurUpdate = _loc3_;
-         if(_loc3_.tierStart != _loc3_.tierEnd)
+         var _loc2_:Object = this.buildDeltaInfo(param1);
+         this.m_CurUpdate = _loc2_;
+         if(_loc2_.tierStart != _loc2_.tierEnd)
          {
-            if(_loc3_.tierEnd > _loc3_.tierStart)
+            if(_loc2_.tierEnd > _loc2_.tierStart)
             {
-               this.LevelUpAnimation_mc.RepLevelUpBoy_mc.gotoAndStop(_loc3_.factionCode);
+               this.LevelUpAnimation_mc.RepLevelUpBoy_mc.gotoAndStop(_loc2_.factionCode);
                this.LevelUpAnimation_mc.gotoAndPlay("rollOn");
                dispatchEvent(new Event(EVENT_LEVELUP_VISIBLE,true));
             }
@@ -116,44 +116,44 @@ package
                this.ReputationMeter_mc.fadeIn();
                dispatchEvent(new Event(EVENT_CHANGE_VISIBLE,true));
             }
-            this.ReputationMeter_mc.data = _loc3_;
+            this.ReputationMeter_mc.data = _loc2_;
          }
       }
       
       public function buildDeltaInfo(param1:Object) : Object
       {
-         var _loc2_:Object = null;
-         var _loc3_:String = null;
-         var _loc4_:int = 0;
-         var _loc5_:Object = {};
-         var _loc6_:Array = ["Crater","Foundation"];
+         var _loc4_:Object = null;
+         var _loc5_:String = null;
+         var _loc6_:int = 0;
+         var _loc2_:Object = {};
+         var _loc3_:Array = ["Crater","Foundation"];
          var _loc7_:uint = 0;
-         while(_loc7_ < _loc6_.length)
+         while(_loc7_ < _loc3_.length)
          {
-            _loc3_ = String(_loc6_[_loc7_]);
-            _loc2_ = this.m_ReputationData.data["factionData" + _loc3_];
-            if(param1.uFactionID == _loc2_.uFactionID)
+            _loc5_ = String(_loc3_[_loc7_]);
+            _loc4_ = this.m_ReputationData.data["factionData" + _loc5_];
+            if(param1.uFactionID == _loc4_.uFactionID)
             {
-               _loc5_.factionID = _loc2_.uFactionID;
-               _loc5_.factionName = _loc2_.szFactionName;
-               _loc5_.factionCode = _loc3_;
-               _loc5_.tierInfo = _loc2_.reputationTiers;
+               _loc2_.factionID = _loc4_.uFactionID;
+               _loc2_.factionName = _loc4_.szFactionName;
+               _loc2_.factionCode = _loc5_;
+               _loc2_.tierInfo = _loc4_.reputationTiers;
                break;
             }
             _loc7_++;
          }
-         _loc5_.tierStart = param1.uTierStart;
-         _loc5_.tierEnd = param1.uTierEnd;
-         _loc5_.percentStart = Factions.getNextReputationTierPercent(param1.fAmountStart,param1.uTierStart,_loc2_.reputationTiers);
+         _loc2_.tierStart = param1.uTierStart;
+         _loc2_.tierEnd = param1.uTierEnd;
+         _loc2_.percentStart = Factions.getNextReputationTierPercent(param1.fAmountStart,param1.uTierStart,_loc4_.reputationTiers);
          if(param1.uTierStart == param1.uTierEnd)
          {
-            _loc5_.percentEnd = Factions.getNextReputationTierPercent(param1.fAmountEnd,param1.uTierStart,_loc2_.reputationTiers);
+            _loc2_.percentEnd = Factions.getNextReputationTierPercent(param1.fAmountEnd,param1.uTierStart,_loc4_.reputationTiers);
          }
          else
          {
-            _loc5_.percentEnd = _loc5_.percentStart;
+            _loc2_.percentEnd = _loc2_.percentStart;
          }
-         return _loc5_;
+         return _loc2_;
       }
       
       private function onAddedToStage(param1:Event) : void

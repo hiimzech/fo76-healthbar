@@ -49,29 +49,29 @@ package Shared.AS3
       
       public static function buildFactionInfo(param1:Object) : Array
       {
-         var _loc2_:Object = null;
-         var _loc3_:String = null;
-         var _loc4_:int = 0;
-         var _loc5_:uint = 0;
-         var _loc6_:Array = new Array();
-         var _loc7_:Array = ["Crater","Foundation"];
+         var _loc4_:Object = null;
+         var _loc5_:String = null;
+         var _loc6_:int = 0;
+         var _loc7_:uint = 0;
+         var _loc2_:Array = new Array();
+         var _loc3_:Array = ["Crater","Foundation"];
          var _loc8_:uint = 0;
-         while(_loc8_ < _loc7_.length)
+         while(_loc8_ < _loc3_.length)
          {
-            _loc3_ = String(_loc7_[_loc8_]);
-            _loc2_ = param1["factionData" + _loc3_];
-            _loc4_ = int(param1["playerRep" + _loc3_]);
-            _loc5_ = getReputationTier(_loc4_,_loc2_.reputationTiers);
-            _loc6_[_loc8_] = {
-               "name":_loc2_.szFactionName,
-               "code":_loc7_[_loc8_].toLowerCase(),
-               "tier":_loc5_,
-               "factionID":_loc2_.uFactionID,
-               "tierPercent":getNextReputationTierPercent(_loc4_,_loc5_,_loc2_.reputationTiers)
+            _loc5_ = String(_loc3_[_loc8_]);
+            _loc4_ = param1["factionData" + _loc5_];
+            _loc6_ = int(param1["playerRep" + _loc5_]);
+            _loc7_ = getReputationTier(_loc6_,_loc4_.reputationTiers);
+            _loc2_[_loc8_] = {
+               "name":_loc4_.szFactionName,
+               "code":_loc3_[_loc8_].toLowerCase(),
+               "tier":_loc7_,
+               "factionID":_loc4_.uFactionID,
+               "tierPercent":getNextReputationTierPercent(_loc6_,_loc7_,_loc4_.reputationTiers)
             };
             _loc8_++;
          }
-         return _loc6_;
+         return _loc2_;
       }
       
       public static function getNextReputationTierPercent(param1:int, param2:uint, param3:Array) : Number

@@ -27,219 +27,219 @@ package com.adobe.serialization.json
       
       public function getNextToken() : JSONToken
       {
-         var _loc1_:String = null;
          var _loc2_:String = null;
          var _loc3_:String = null;
          var _loc4_:String = null;
-         var _loc5_:JSONToken = null;
+         var _loc5_:String = null;
+         var _loc1_:JSONToken = null;
          this.skipIgnored();
          switch(this.ch)
          {
             case "{":
-               _loc5_ = JSONToken.create(JSONTokenType.LEFT_BRACE,this.ch);
+               _loc1_ = JSONToken.create(JSONTokenType.LEFT_BRACE,this.ch);
                this.nextChar();
                break;
             case "}":
-               _loc5_ = JSONToken.create(JSONTokenType.RIGHT_BRACE,this.ch);
+               _loc1_ = JSONToken.create(JSONTokenType.RIGHT_BRACE,this.ch);
                this.nextChar();
                break;
             case "[":
-               _loc5_ = JSONToken.create(JSONTokenType.LEFT_BRACKET,this.ch);
+               _loc1_ = JSONToken.create(JSONTokenType.LEFT_BRACKET,this.ch);
                this.nextChar();
                break;
             case "]":
-               _loc5_ = JSONToken.create(JSONTokenType.RIGHT_BRACKET,this.ch);
+               _loc1_ = JSONToken.create(JSONTokenType.RIGHT_BRACKET,this.ch);
                this.nextChar();
                break;
             case ",":
-               _loc5_ = JSONToken.create(JSONTokenType.COMMA,this.ch);
+               _loc1_ = JSONToken.create(JSONTokenType.COMMA,this.ch);
                this.nextChar();
                break;
             case ":":
-               _loc5_ = JSONToken.create(JSONTokenType.COLON,this.ch);
+               _loc1_ = JSONToken.create(JSONTokenType.COLON,this.ch);
                this.nextChar();
                break;
             case "t":
-               _loc1_ = "t" + this.nextChar() + this.nextChar() + this.nextChar();
-               if(_loc1_ == "true")
+               _loc2_ = "t" + this.nextChar() + this.nextChar() + this.nextChar();
+               if(_loc2_ == "true")
                {
-                  _loc5_ = JSONToken.create(JSONTokenType.TRUE,true);
+                  _loc1_ = JSONToken.create(JSONTokenType.TRUE,true);
                   this.nextChar();
                }
                else
                {
-                  this.parseError("Expecting \'true\' but found " + _loc1_);
+                  this.parseError("Expecting \'true\' but found " + _loc2_);
                }
                break;
             case "f":
-               _loc2_ = "f" + this.nextChar() + this.nextChar() + this.nextChar() + this.nextChar();
-               if(_loc2_ == "false")
+               _loc3_ = "f" + this.nextChar() + this.nextChar() + this.nextChar() + this.nextChar();
+               if(_loc3_ == "false")
                {
-                  _loc5_ = JSONToken.create(JSONTokenType.FALSE,false);
+                  _loc1_ = JSONToken.create(JSONTokenType.FALSE,false);
                   this.nextChar();
                }
                else
                {
-                  this.parseError("Expecting \'false\' but found " + _loc2_);
+                  this.parseError("Expecting \'false\' but found " + _loc3_);
                }
                break;
             case "n":
-               _loc3_ = "n" + this.nextChar() + this.nextChar() + this.nextChar();
-               if(_loc3_ == "null")
+               if((_loc4_ = "n" + this.nextChar() + this.nextChar() + this.nextChar()) == "null")
                {
-                  _loc5_ = JSONToken.create(JSONTokenType.NULL,null);
+                  _loc1_ = JSONToken.create(JSONTokenType.NULL,null);
                   this.nextChar();
                }
                else
                {
-                  this.parseError("Expecting \'null\' but found " + _loc3_);
+                  this.parseError("Expecting \'null\' but found " + _loc4_);
                }
                break;
             case "N":
-               if((_loc4_ = "N" + this.nextChar() + this.nextChar()) == "NaN")
+               if((_loc5_ = "N" + this.nextChar() + this.nextChar()) == "NaN")
                {
-                  _loc5_ = JSONToken.create(JSONTokenType.NAN,NaN);
+                  _loc1_ = JSONToken.create(JSONTokenType.NAN,NaN);
                   this.nextChar();
                }
                else
                {
-                  this.parseError("Expecting \'NaN\' but found " + _loc4_);
+                  this.parseError("Expecting \'NaN\' but found " + _loc5_);
                }
                break;
             case "\"":
-               _loc5_ = this.readString();
+               _loc1_ = this.readString();
                break;
             default:
                if(this.isDigit(this.ch) || this.ch == "-")
                {
-                  _loc5_ = this.readNumber();
+                  _loc1_ = this.readNumber();
                }
                else if(this.ch == "")
                {
-                  _loc5_ = null;
+                  _loc1_ = null;
                }
                else
                {
                   this.parseError("Unexpected " + this.ch + " encountered");
                }
          }
-         return _loc5_;
+         return _loc1_;
       }
       
       final private function readString() : JSONToken
       {
-         var _loc1_:int = 0;
-         var _loc2_:int = 0;
-         var _loc3_:int = this.loc;
+         var _loc3_:int = 0;
+         var _loc4_:int = 0;
+         var _loc1_:int = this.loc;
          while(true)
          {
-            _loc3_ = this.jsonString.indexOf("\"",_loc3_);
-            if(_loc3_ >= 0)
+            _loc1_ = this.jsonString.indexOf("\"",_loc1_);
+            if(_loc1_ >= 0)
             {
-               _loc1_ = 0;
-               _loc2_ = _loc3_ - 1;
-               while(this.jsonString.charAt(_loc2_) == "\\")
+               _loc3_ = 0;
+               _loc4_ = _loc1_ - 1;
+               while(this.jsonString.charAt(_loc4_) == "\\")
                {
-                  _loc1_++;
-                  _loc2_--;
+                  _loc3_++;
+                  _loc4_--;
                }
-               if((_loc1_ & 1) == 0)
+               if((_loc3_ & 1) == 0)
                {
                   break;
                }
-               _loc3_++;
+               _loc1_++;
             }
             else
             {
                this.parseError("Unterminated string literal");
             }
          }
-         var _loc4_:JSONToken = JSONToken.create(JSONTokenType.STRING,this.unescapeString(this.jsonString.substr(this.loc,_loc3_ - this.loc)));
-         this.loc = _loc3_ + 1;
+         var _loc2_:JSONToken = JSONToken.create(JSONTokenType.STRING,this.unescapeString(this.jsonString.substr(this.loc,_loc1_ - this.loc)));
+         this.loc = _loc1_ + 1;
          this.nextChar();
-         return _loc4_;
+         return _loc2_;
       }
       
       public function unescapeString(param1:String) : String
       {
-         var _loc2_:int = 0;
-         var _loc3_:String = null;
-         var _loc4_:String = null;
-         var _loc5_:int = 0;
-         var _loc6_:int = 0;
+         var _loc4_:int = 0;
+         var _loc6_:String = null;
          var _loc7_:String = null;
+         var _loc8_:int = 0;
+         var _loc9_:int = 0;
+         var _loc10_:String = null;
          if(this.strict && this.controlCharsRegExp.test(param1))
          {
             this.parseError("String contains unescaped control character (0x00-0x1F)");
          }
-         var _loc8_:* = "";
-         var _loc9_:int = 0;
-         _loc2_ = 0;
-         var _loc10_:int = param1.length;
+         var _loc2_:* = "";
+         var _loc3_:int = 0;
+         _loc4_ = 0;
+         var _loc5_:int = param1.length;
          do
          {
-            if((_loc9_ = param1.indexOf("\\",_loc2_)) < 0)
+            _loc3_ = param1.indexOf("\\",_loc4_);
+            if(_loc3_ < 0)
             {
-               _loc8_ += param1.substr(_loc2_);
+               _loc2_ += param1.substr(_loc4_);
                break;
             }
-            _loc8_ += param1.substr(_loc2_,_loc9_ - _loc2_);
-            _loc2_ = _loc9_ + 2;
-            _loc3_ = param1.charAt(_loc9_ + 1);
-            switch(_loc3_)
+            _loc2_ += param1.substr(_loc4_,_loc3_ - _loc4_);
+            _loc4_ = _loc3_ + 2;
+            _loc6_ = param1.charAt(_loc3_ + 1);
+            switch(_loc6_)
             {
                case "\"":
-                  _loc8_ += _loc3_;
+                  _loc2_ += _loc6_;
                   break;
                case "\\":
-                  _loc8_ += _loc3_;
+                  _loc2_ += _loc6_;
                   break;
                case "n":
-                  _loc8_ += "\n";
+                  _loc2_ += "\n";
                   break;
                case "r":
-                  _loc8_ += "\r";
+                  _loc2_ += "\r";
                   break;
                case "t":
-                  _loc8_ += "\t";
+                  _loc2_ += "\t";
                   break;
                case "u":
-                  _loc4_ = "";
-                  if((_loc5_ = _loc2_ + 4) > _loc10_)
+                  _loc7_ = "";
+                  if((_loc8_ = _loc4_ + 4) > _loc5_)
                   {
                      this.parseError("Unexpected end of input.  Expecting 4 hex digits after \\u.");
                   }
-                  _loc6_ = _loc2_;
-                  while(_loc6_ < _loc5_)
+                  _loc9_ = _loc4_;
+                  while(_loc9_ < _loc8_)
                   {
-                     _loc7_ = param1.charAt(_loc6_);
-                     if(!this.isHexDigit(_loc7_))
+                     _loc10_ = param1.charAt(_loc9_);
+                     if(!this.isHexDigit(_loc10_))
                      {
-                        this.parseError("Excepted a hex digit, but found: " + _loc7_);
+                        this.parseError("Excepted a hex digit, but found: " + _loc10_);
                      }
-                     _loc4_ += _loc7_;
-                     _loc6_++;
+                     _loc7_ += _loc10_;
+                     _loc9_++;
                   }
-                  _loc8_ += String.fromCharCode(parseInt(_loc4_,16));
-                  _loc2_ = _loc5_;
+                  _loc2_ += String.fromCharCode(parseInt(_loc7_,16));
+                  _loc4_ = _loc8_;
                   break;
                case "f":
-                  _loc8_ += "\f";
+                  _loc2_ += "\f";
                   break;
                case "/":
-                  _loc8_ += "/";
+                  _loc2_ += "/";
                   break;
                case "b":
-                  _loc8_ += "\b";
+                  _loc2_ += "\b";
                   break;
                default:
-                  _loc8_ += "\\" + _loc3_;
+                  _loc2_ += "\\" + _loc6_;
                   break;
             }
          }
-         while(_loc2_ < _loc10_);
+         while(_loc4_ < _loc5_);
          
-         return _loc8_;
+         return _loc2_;
       }
       
       final private function readNumber() : JSONToken

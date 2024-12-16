@@ -113,16 +113,16 @@ package
       public function onQuestDataChange(param1:Array) : void
       {
          var _loc2_:Object = null;
-         var _loc3_:uint = 0;
          var _loc4_:uint = 0;
-         while(_loc4_ < param1.length)
+         var _loc3_:uint = 0;
+         while(_loc3_ < param1.length)
          {
-            if(param1[_loc4_].questID == this.m_QuestID)
+            if(param1[_loc3_].questID == this.m_QuestID)
             {
-               _loc3_ = 0;
-               while(param1[_loc4_].objectives.length)
+               _loc4_ = 0;
+               while(param1[_loc3_].objectives.length)
                {
-                  _loc2_ = param1[_loc4_].objectives[_loc3_];
+                  _loc2_ = param1[_loc3_].objectives[_loc4_];
                   if(_loc2_.contextQuestID == this.m_ContextQuestID && _loc2_.objectiveID == this.m_ObjectiveID)
                   {
                      this.meterType = !!_loc2_.isTwoWayProgressMeter ? METER_TYPE_TWO_WAY : METER_TYPE_DEFAULT;
@@ -135,10 +135,10 @@ package
                      this.isMergedLeaderObjective = _loc2_.isMergedLeaderObj;
                      return;
                   }
-                  _loc3_++;
+                  _loc4_++;
                }
             }
-            _loc4_++;
+            _loc3_++;
          }
       }
       
@@ -332,7 +332,14 @@ package
          if(this.m_Progress >= 0)
          {
             this.Meter_mc.visible = true;
-            this.Meter_mc.Internal_mc.gotoAndStop(Math.floor(this.m_Progress * this.m_MeterFrames));
+            if(this.m_State >= HUDQuestTracker.QUEST_STATE_COMPLETE)
+            {
+               this.Meter_mc.Internal_mc.gotoAndStop(this.m_MeterFrames);
+            }
+            else
+            {
+               this.Meter_mc.Internal_mc.gotoAndStop(Math.floor(this.m_Progress * this.m_MeterFrames));
+            }
             _loc1_ = this.parent as HUDQuestTrackerEntry;
             if(_loc1_ != null)
             {

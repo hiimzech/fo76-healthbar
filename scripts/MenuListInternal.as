@@ -148,17 +148,17 @@ package
       
       override protected function PositionEntries() : *
       {
-         var _loc1_:BSScrollingListEntry = null;
+         var _loc2_:BSScrollingListEntry = null;
          super.PositionEntries();
-         var _loc2_:Number = 0;
+         var _loc1_:Number = 0;
          var _loc3_:int = 0;
          while(_loc3_ < iListItemsShown)
          {
-            _loc1_ = GetClipByIndex(_loc3_);
-            _loc2_ = Math.max(_loc1_.width,_loc2_);
+            _loc2_ = GetClipByIndex(_loc3_);
+            _loc1_ = Math.max(_loc2_.width,_loc1_);
             _loc3_++;
          }
-         border.width = _loc2_;
+         border.width = _loc1_;
       }
    }
 }

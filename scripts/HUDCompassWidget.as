@@ -23,8 +23,6 @@ package
       
       public var CompassBGHolder_mc:MovieClip;
       
-      public var CenterMarker_mc:MovieClip;
-      
       public var AreaQuest_WithinClip_mc:MovieClip;
       
       public var AreaQuest_WithinClipPA_mc:MovieClip;
@@ -33,26 +31,12 @@ package
       
       private var m_IsPowerArmor:Boolean = false;
       
-      private var _bNuclearWinterMode:Boolean = false;
-      
       public function HUDCompassWidget()
       {
          this.WithinClipVisibility = false;
          super();
          this.AreaQuest_WithinClipPA_mc.visible = false;
-         this.CenterMarker_mc.visible = false;
          BSUIDataManager.Subscribe("CompassData",this.onDataChanged);
-      }
-      
-      public function get bNuclearWinterMode() : Boolean
-      {
-         return this._bNuclearWinterMode;
-      }
-      
-      public function set bNuclearWinterMode(param1:Boolean) : *
-      {
-         this._bNuclearWinterMode = param1;
-         this.OnNuclearWinterModeChange();
       }
       
       public function set isPowerArmor(param1:Boolean) : *
@@ -67,11 +51,6 @@ package
             this.QuestMarkerHolder_mc.x = -this.QuestMarkerHolder_mc.width * 1.5 + 100;
             this.OtherMarkerHolder_mc.x = -this.OtherMarkerHolder_mc.width * 1.5 + 100;
          }
-      }
-      
-      private function OnNuclearWinterModeChange() : *
-      {
-         this.CenterMarker_mc.visible = this.bNuclearWinterMode;
       }
       
       private function onDataChanged(param1:FromClientDataEvent) : *
@@ -111,8 +90,8 @@ package
       
       public function IsValidCompassMarker(param1:String) : Boolean
       {
-         var aMarkerType:String = param1;
          var clipClass:Class = null;
+         var aMarkerType:String = param1;
          try
          {
             clipClass = getDefinitionByName(aMarkerType) as Class;

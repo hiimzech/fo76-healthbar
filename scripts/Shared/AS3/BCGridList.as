@@ -972,52 +972,51 @@ package Shared.AS3
       
       private function createEntryClips() : void
       {
-         var _loc1_:BSScrollingListEntry = null;
+         var _loc4_:BSScrollingListEntry = null;
          while(this.EntryHolder_mc.numChildren > 0)
          {
-            _loc1_ = this.getClipByIndex(0);
-            _loc1_.Dtor();
+            (_loc4_ = this.getClipByIndex(0)).Dtor();
             this.EntryHolder_mc.removeChildAt(0);
          }
          this.m_ClipVector = new Vector.<BSScrollingListEntry>();
+         var _loc1_:uint = 0;
          var _loc2_:uint = 0;
          var _loc3_:uint = 0;
-         var _loc4_:uint = 0;
          if(this.m_ScrollVertical)
          {
-            _loc3_ = 0;
-            while(_loc3_ < this.m_MaxRows)
+            _loc2_ = 0;
+            while(_loc2_ < this.m_MaxRows)
             {
-               _loc4_ = 0;
-               while(_loc4_ < this.m_MaxCols)
+               _loc3_ = 0;
+               while(_loc3_ < this.m_MaxCols)
                {
-                  if(this.createEntryClip(_loc2_,_loc3_,_loc4_))
+                  if(this.createEntryClip(_loc1_,_loc2_,_loc3_))
                   {
-                     _loc2_++;
+                     _loc1_++;
                   }
-                  _loc4_++;
+                  _loc3_++;
                }
-               _loc3_++;
+               _loc2_++;
             }
          }
          else
          {
-            _loc4_ = 0;
-            while(_loc4_ < this.m_MaxCols)
+            _loc3_ = 0;
+            while(_loc3_ < this.m_MaxCols)
             {
-               _loc3_ = 0;
-               while(_loc3_ < this.m_MaxRows)
+               _loc2_ = 0;
+               while(_loc2_ < this.m_MaxRows)
                {
-                  if(this.createEntryClip(_loc2_,_loc3_,_loc4_))
+                  if(this.createEntryClip(_loc1_,_loc2_,_loc3_))
                   {
-                     _loc2_++;
+                     _loc1_++;
                   }
-                  _loc3_++;
+                  _loc2_++;
                }
-               _loc4_++;
+               _loc3_++;
             }
          }
-         this.m_MaxDisplayedItems = _loc2_;
+         this.m_MaxDisplayedItems = _loc1_;
          this.m_NeedRecreateClips = false;
       }
       

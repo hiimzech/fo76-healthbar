@@ -227,47 +227,46 @@ package Shared.AS3
       
       override public function redrawUIComponent() : void
       {
-         var _loc1_:BSButtonHint = null;
+         var _loc4_:BSButtonHint = null;
          super.redrawUIComponent();
-         var _loc2_:* = false;
+         var _loc1_:* = false;
+         var _loc2_:Number = 0;
          var _loc3_:Number = 0;
-         var _loc4_:Number = 0;
          if(CompanionAppMode.isOn)
          {
-            _loc4_ = stage.stageWidth - 75;
+            _loc3_ = stage.stageWidth - 75;
          }
          var _loc5_:int = -1;
          var _loc6_:Number = 0;
          while(_loc6_ < this.ButtonPoolV.length)
          {
-            _loc1_ = this.ButtonPoolV[_loc6_];
-            if(_loc1_.ButtonVisible && this.CanBeVisible())
+            if((_loc4_ = this.ButtonPoolV[_loc6_]).ButtonVisible && this.CanBeVisible())
             {
-               _loc2_ = true;
-               _loc1_.useVaultTecColor = this.useVaultTecColor;
+               _loc1_ = true;
+               _loc4_.useVaultTecColor = this.useVaultTecColor;
                _loc5_ = _loc6_;
-               if(!this.ButtonHintBarInternal_mc.contains(_loc1_))
+               if(!this.ButtonHintBarInternal_mc.contains(_loc4_))
                {
-                  this.ButtonHintBarInternal_mc.addChild(_loc1_);
+                  this.ButtonHintBarInternal_mc.addChild(_loc4_);
                }
-               if(_loc1_.bIsDirty)
+               if(_loc4_.bIsDirty)
                {
-                  _loc1_.redrawUIComponent();
+                  _loc4_.redrawUIComponent();
                }
-               if(CompanionAppMode.isOn && _loc1_.Justification == BSButtonHint.JUSTIFY_RIGHT)
+               if(CompanionAppMode.isOn && _loc4_.Justification == BSButtonHint.JUSTIFY_RIGHT)
                {
-                  _loc4_ -= _loc1_.Sizer_mc.width;
-                  _loc1_.x = _loc4_;
+                  _loc3_ -= _loc4_.Sizer_mc.width;
+                  _loc4_.x = _loc3_;
                }
                else
                {
-                  _loc1_.x = _loc3_;
-                  _loc3_ += _loc1_.Sizer_mc.width + BUTTON_SPACING;
+                  _loc4_.x = _loc2_;
+                  _loc2_ += _loc4_.Sizer_mc.width + BUTTON_SPACING;
                }
             }
-            else if(this.ButtonHintBarInternal_mc.contains(_loc1_))
+            else if(this.ButtonHintBarInternal_mc.contains(_loc4_))
             {
-               this.ButtonHintBarInternal_mc.removeChild(_loc1_);
+               this.ButtonHintBarInternal_mc.removeChild(_loc4_);
             }
             _loc6_++;
          }
@@ -297,7 +296,7 @@ package Shared.AS3
          {
             this.ButtonHintBarInternal_mc.x = -_loc7_.width / 2;
          }
-         visible = _loc2_;
+         visible = _loc1_;
          if(this.Alignment == ALIGN_LEFT)
          {
             this.x = this.StartingXPos + _loc7_.width / 2;

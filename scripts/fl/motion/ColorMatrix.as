@@ -66,86 +66,86 @@ package fl.motion
       
       public function SetHueMatrix(param1:Number) : void
       {
-         var _loc2_:int = 0;
+         var _loc11_:int = 0;
          if(!m_matrix)
          {
             return;
          }
          LoadIdentity();
+         var _loc2_:DynamicMatrix = new DynamicMatrix(3,3);
          var _loc3_:DynamicMatrix = new DynamicMatrix(3,3);
          var _loc4_:DynamicMatrix = new DynamicMatrix(3,3);
-         var _loc5_:DynamicMatrix = new DynamicMatrix(3,3);
-         var _loc6_:Number = Math.cos(param1);
-         var _loc7_:Number = Math.sin(param1);
-         var _loc8_:Number = 0.213;
-         var _loc9_:Number = 0.715;
-         var _loc10_:Number = 0.072;
-         _loc3_.SetValue(0,0,_loc8_);
-         _loc3_.SetValue(1,0,_loc8_);
-         _loc3_.SetValue(2,0,_loc8_);
-         _loc3_.SetValue(0,1,_loc9_);
-         _loc3_.SetValue(1,1,_loc9_);
-         _loc3_.SetValue(2,1,_loc9_);
-         _loc3_.SetValue(0,2,_loc10_);
-         _loc3_.SetValue(1,2,_loc10_);
-         _loc3_.SetValue(2,2,_loc10_);
-         _loc4_.SetValue(0,0,1 - _loc8_);
-         _loc4_.SetValue(1,0,-_loc8_);
-         _loc4_.SetValue(2,0,-_loc8_);
-         _loc4_.SetValue(0,1,-_loc9_);
-         _loc4_.SetValue(1,1,1 - _loc9_);
-         _loc4_.SetValue(2,1,-_loc9_);
-         _loc4_.SetValue(0,2,-_loc10_);
-         _loc4_.SetValue(1,2,-_loc10_);
-         _loc4_.SetValue(2,2,1 - _loc10_);
+         var _loc5_:Number = Math.cos(param1);
+         var _loc6_:Number = Math.sin(param1);
+         var _loc7_:Number = 0.213;
+         var _loc8_:Number = 0.715;
+         var _loc9_:Number = 0.072;
+         _loc2_.SetValue(0,0,_loc7_);
+         _loc2_.SetValue(1,0,_loc7_);
+         _loc2_.SetValue(2,0,_loc7_);
+         _loc2_.SetValue(0,1,_loc8_);
+         _loc2_.SetValue(1,1,_loc8_);
+         _loc2_.SetValue(2,1,_loc8_);
+         _loc2_.SetValue(0,2,_loc9_);
+         _loc2_.SetValue(1,2,_loc9_);
+         _loc2_.SetValue(2,2,_loc9_);
+         _loc3_.SetValue(0,0,1 - _loc7_);
+         _loc3_.SetValue(1,0,-_loc7_);
+         _loc3_.SetValue(2,0,-_loc7_);
+         _loc3_.SetValue(0,1,-_loc8_);
+         _loc3_.SetValue(1,1,1 - _loc8_);
+         _loc3_.SetValue(2,1,-_loc8_);
+         _loc3_.SetValue(0,2,-_loc9_);
+         _loc3_.SetValue(1,2,-_loc9_);
+         _loc3_.SetValue(2,2,1 - _loc9_);
+         _loc3_.MultiplyNumber(_loc5_);
+         _loc4_.SetValue(0,0,-_loc7_);
+         _loc4_.SetValue(1,0,0.143);
+         _loc4_.SetValue(2,0,-(1 - _loc7_));
+         _loc4_.SetValue(0,1,-_loc8_);
+         _loc4_.SetValue(1,1,0.14);
+         _loc4_.SetValue(2,1,_loc8_);
+         _loc4_.SetValue(0,2,1 - _loc9_);
+         _loc4_.SetValue(1,2,-0.283);
+         _loc4_.SetValue(2,2,_loc9_);
          _loc4_.MultiplyNumber(_loc6_);
-         _loc5_.SetValue(0,0,-_loc8_);
-         _loc5_.SetValue(1,0,0.143);
-         _loc5_.SetValue(2,0,-(1 - _loc8_));
-         _loc5_.SetValue(0,1,-_loc9_);
-         _loc5_.SetValue(1,1,0.14);
-         _loc5_.SetValue(2,1,_loc9_);
-         _loc5_.SetValue(0,2,1 - _loc10_);
-         _loc5_.SetValue(1,2,-0.283);
-         _loc5_.SetValue(2,2,_loc10_);
-         _loc5_.MultiplyNumber(_loc7_);
-         _loc3_.Add(_loc4_);
-         _loc3_.Add(_loc5_);
-         var _loc11_:int = 0;
-         while(_loc11_ < 3)
+         _loc2_.Add(_loc3_);
+         _loc2_.Add(_loc4_);
+         var _loc10_:int = 0;
+         while(_loc10_ < 3)
          {
-            _loc2_ = 0;
-            while(_loc2_ < 3)
+            _loc11_ = 0;
+            while(_loc11_ < 3)
             {
-               m_matrix[_loc11_][_loc2_] = _loc3_.GetValue(_loc11_,_loc2_);
-               _loc2_++;
+               m_matrix[_loc10_][_loc11_] = _loc2_.GetValue(_loc10_,_loc11_);
+               _loc11_++;
             }
-            _loc11_++;
+            _loc10_++;
          }
       }
       
       public function GetFlatArray() : Array
       {
-         var _loc1_:int = 0;
+         var _loc4_:int = 0;
          if(!m_matrix)
          {
             return null;
          }
-         var _loc2_:Array = new Array();
+         var _loc1_:Array = new Array();
+         var _loc2_:int = 0;
          var _loc3_:int = 0;
-         var _loc4_:int = 0;
-         while(_loc4_ < 4)
+         while(_loc3_ < 4)
          {
-            _loc1_ = 0;
-            while(_loc1_ < 5)
+            _loc4_ = 0;
+            while(_loc4_ < 5)
             {
-               _loc2_[_loc3_] = m_matrix[_loc4_][_loc1_];
-               _loc3_++;
-               _loc1_++;
+               _loc1_[_loc2_] = m_matrix[_loc3_][_loc4_];
+               _loc2_++;
+               _loc4_++;
             }
-            _loc4_++;
+            _loc3_++;
          }
-         return _loc2_;
+         return _loc1_;
       }
    }
 }

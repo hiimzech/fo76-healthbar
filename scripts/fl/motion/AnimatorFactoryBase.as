@@ -60,65 +60,65 @@ package fl.motion
       
       public function addTargetInfo(param1:DisplayObject, param2:String, param3:int = 0, param4:Boolean = true, param5:int = -1, param6:Boolean = false, param7:Array = null, param8:int = -1, param9:String = null, param10:Class = null) : AnimatorBase
       {
-         var _loc12_:Dictionary = null;
-         var _loc11_:Class = null;
+         var _loc14_:Class = null;
          if(!(param1 is DisplayObjectContainer) && !(param1 is SimpleButton))
          {
             return null;
          }
-         if(!(_loc12_ = this._animators[param1]))
+         var _loc11_:Dictionary;
+         if(!(_loc11_ = this._animators[param1]))
          {
-            _loc12_ = new Dictionary();
-            this._animators[param1] = _loc12_;
+            _loc11_ = new Dictionary();
+            this._animators[param1] = _loc11_;
          }
-         var _loc13_:AnimatorBase = _loc12_[param2];
-         var _loc14_:Boolean = false;
-         if(!_loc13_)
+         var _loc12_:AnimatorBase = _loc11_[param2];
+         var _loc13_:Boolean = false;
+         if(!_loc12_)
          {
-            _loc13_ = this.getNewAnimator();
-            if((_loc11_ = getDefinitionByName("flash.events.Event") as Class).hasOwnProperty("FRAME_CONSTRUCTED"))
+            _loc12_ = this.getNewAnimator();
+            if((_loc14_ = getDefinitionByName("flash.events.Event") as Class).hasOwnProperty("FRAME_CONSTRUCTED"))
             {
-               _loc13_.frameEvent = "frameConstructed";
+               _loc12_.frameEvent = "frameConstructed";
             }
-            _loc12_[param2] = _loc13_;
-            _loc14_ = true;
+            _loc11_[param2] = _loc12_;
+            _loc13_ = true;
          }
-         _loc13_.motion = this._motion;
-         _loc13_.motionArray = this._motionArray;
-         _loc13_.transformationPoint = this._transformationPoint;
-         _loc13_.transformationPointZ = this._transformationPointZ;
-         _loc13_.sceneName = this._sceneName;
-         if(_loc14_)
+         _loc12_.motion = this._motion;
+         _loc12_.motionArray = this._motionArray;
+         _loc12_.transformationPoint = this._transformationPoint;
+         _loc12_.transformationPointZ = this._transformationPointZ;
+         _loc12_.sceneName = this._sceneName;
+         if(_loc13_)
          {
             if(param1 is MovieClip)
             {
-               AnimatorBase.registerParentFrameHandler(param1 as MovieClip,_loc13_,param5,param3,param6);
+               AnimatorBase.registerParentFrameHandler(param1 as MovieClip,_loc12_,param5,param3,param6);
             }
          }
          if(param1 is MovieClip)
          {
-            _loc13_.targetParent = MovieClip(param1);
-            _loc13_.targetName = param2;
-            _loc13_.placeholderName = param9;
-            _loc13_.instanceFactoryClass = param10;
+            _loc12_.targetParent = MovieClip(param1);
+            _loc12_.targetName = param2;
+            _loc12_.placeholderName = param9;
+            _loc12_.instanceFactoryClass = param10;
          }
          else if(param1 is SimpleButton)
          {
-            AnimatorBase.registerButtonState(param1 as SimpleButton,_loc13_,param5,param8,param2,param9,param10);
+            AnimatorBase.registerButtonState(param1 as SimpleButton,_loc12_,param5,param8,param2,param9,param10);
          }
          else if(param1 is Sprite)
          {
-            AnimatorBase.registerSpriteParent(param1 as Sprite,_loc13_,param2,param9,param10);
+            AnimatorBase.registerSpriteParent(param1 as Sprite,_loc12_,param2,param9,param10);
          }
          if(param7)
          {
-            _loc13_.initialPosition = param7;
+            _loc12_.initialPosition = param7;
          }
          if(param4)
          {
-            AnimatorBase.processCurrentFrame(param1 as MovieClip,_loc13_,true,true);
+            AnimatorBase.processCurrentFrame(param1 as MovieClip,_loc12_,true,true);
          }
-         return _loc13_;
+         return _loc12_;
       }
       
       public function set transformationPoint(param1:Point) : void

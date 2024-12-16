@@ -112,8 +112,8 @@ package Shared.AS3
       
       public function SWFLoad(param1:String) : void
       {
-         var loadCompleteCallback:Function = null;
-         var menuLoadRequest:URLRequest = null;
+         var loadCompleteCallback:Function;
+         var menuLoadRequest:URLRequest;
          var aSwfLoaderURL:String = param1;
          this.VaultBoyImageInternal_mc.visible = false;
          if(this.menuLoader)
@@ -149,7 +149,7 @@ package Shared.AS3
       
       public function SetQuestMovieClip(param1:MovieClip) : void
       {
-         var _loc2_:Graphics = null;
+         var _loc4_:Graphics = null;
          this.VaultBoyImageInternal_mc.visible = true;
          this.SWF = param1;
          this.VaultBoyImageInternal_mc.addChild(this.SWF);
@@ -159,20 +159,19 @@ package Shared.AS3
          }
          if(this.bUseFixedQuestStageSize_Inspectable)
          {
-            _loc2_ = this.SWF.graphics;
-            _loc2_.clear();
-            _loc2_.beginFill(0,0);
-            _loc2_.drawRect(0,0,this.questAnimStageWidth_Inspectable,this.questAnimStageHeight_Inspectable);
-            _loc2_.endFill();
+            (_loc4_ = this.SWF.graphics).clear();
+            _loc4_.beginFill(0,0);
+            _loc4_.drawRect(0,0,this.questAnimStageWidth_Inspectable,this.questAnimStageHeight_Inspectable);
+            _loc4_.endFill();
          }
-         var _loc3_:Number = this._maxClipHeight;
-         var _loc4_:Number = _loc3_ / this.SWF.height;
-         this.SWF.scaleX = _loc4_;
-         this.SWF.scaleY = _loc4_;
+         var _loc2_:Number = this._maxClipHeight;
+         var _loc3_:Number = _loc2_ / this.SWF.height;
+         this.SWF.scaleX = _loc3_;
+         this.SWF.scaleY = _loc3_;
          if(this.ClipAlignment_Inspectable == "Center")
          {
-            this.SWF.x = -this.questAnimStageWidth_Inspectable * 0.5 * _loc4_;
-            this.SWF.y = -this.questAnimStageHeight_Inspectable * 0.5 * _loc4_;
+            this.SWF.x = -this.questAnimStageWidth_Inspectable * 0.5 * _loc3_;
+            this.SWF.y = -this.questAnimStageHeight_Inspectable * 0.5 * _loc3_;
          }
          this.menuLoader = null;
          SetIsDirty();

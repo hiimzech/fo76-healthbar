@@ -14,53 +14,53 @@ package Shared.AS3
       
       private static function aggregateSheetProperties(param1:Object, param2:Object, param3:Object, param4:Boolean = false) : *
       {
-         var _loc5_:XML = null;
-         var _loc6_:String = null;
-         var _loc7_:* = null;
-         var _loc8_:* = null;
-         var _loc9_:String = getQualifiedClassName(param2);
-         var _loc10_:XML;
-         var _loc11_:XMLList = (_loc10_ = describeType(param2))..variable;
-         for each(_loc5_ in _loc11_)
+         var _loc8_:XML = null;
+         var _loc9_:String = null;
+         var _loc10_:* = null;
+         var _loc11_:* = null;
+         var _loc5_:String = getQualifiedClassName(param2);
+         var _loc6_:XML;
+         var _loc7_:XMLList = (_loc6_ = describeType(param2))..variable;
+         for each(_loc8_ in _loc7_)
          {
-            _loc6_ = String(_loc5_.@name);
-            _loc7_ = typeof param2[_loc6_];
-            _loc8_ = typeof param1[_loc6_];
-            if(param1.hasOwnProperty(_loc6_))
+            _loc9_ = String(_loc8_.@name);
+            _loc10_ = typeof param2[_loc9_];
+            _loc11_ = typeof param1[_loc9_];
+            if(param1.hasOwnProperty(_loc9_))
             {
-               if(_loc7_ == "function")
+               if(_loc10_ == "function")
                {
-                  throw new Error("StyleSheet:aggregateSheetProperties - Stylesheet " + _loc9_ + " contains function parameters (prohibited).");
+                  throw new Error("StyleSheet:aggregateSheetProperties - Stylesheet " + _loc5_ + " contains function parameters (prohibited).");
                }
-               if(_loc7_ == typeof param1[_loc6_])
+               if(_loc10_ == typeof param1[_loc9_])
                {
-                  param3[_loc6_] = param2[_loc6_];
+                  param3[_loc9_] = param2[_loc9_];
                }
                else if(!param4)
                {
-                  trace("WARNING: StyleSheet:aggregateSheetProperties - Stylesheet " + _loc9_ + " : Type mismatch between source (" + _loc7_ + ") and target (" + _loc8_ + ") for property " + _loc6_);
+                  trace("WARNING: StyleSheet:aggregateSheetProperties - Stylesheet " + _loc5_ + " : Type mismatch between source (" + _loc10_ + ") and target (" + _loc11_ + ") for property " + _loc9_);
                }
             }
             else if(!param4)
             {
-               trace("WARNING: SheetSheet:aggregateSheetProperties - Stylesheet " + _loc9_ + " contains property " + _loc6_ + " which does not exist on target object.");
+               trace("WARNING: SheetSheet:aggregateSheetProperties - Stylesheet " + _loc5_ + " contains property " + _loc9_ + " which does not exist on target object.");
             }
          }
       }
       
       public static function apply(param1:Object, param2:Boolean = false, ... rest) : *
       {
-         var _loc4_:String = null;
-         var _loc5_:Object = new Object();
-         var _loc6_:* = 0;
-         while(_loc6_ < rest.length)
+         var _loc6_:String = null;
+         var _loc4_:Object = new Object();
+         var _loc5_:* = 0;
+         while(_loc5_ < rest.length)
          {
-            aggregateSheetProperties(param1,rest[_loc6_],_loc5_,param2);
-            _loc6_++;
+            aggregateSheetProperties(param1,rest[_loc5_],_loc4_,param2);
+            _loc5_++;
          }
-         for(_loc4_ in _loc5_)
+         for(_loc6_ in _loc4_)
          {
-            param1[_loc4_] = _loc5_[_loc4_];
+            param1[_loc6_] = _loc4_[_loc6_];
          }
       }
    }

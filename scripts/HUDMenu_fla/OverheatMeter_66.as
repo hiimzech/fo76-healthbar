@@ -38,6 +38,8 @@ package HUDMenu_fla
       
       public var Optional_mc:RadsBar;
       
+      public var OverheatIcon_mc:OverheatIcon;
+      
       public function OverheatMeter_66()
       {
          super();

@@ -410,34 +410,32 @@ package fl.motion
       
       public function set time(param1:int) : void
       {
-         var _loc8_:Boolean = false;
-         var _loc9_:KeyframeBase = null;
-         var _loc2_:Array = null;
-         var _loc3_:DisplayObject = null;
-         var _loc4_:int = 0;
-         var _loc5_:ColorTransform = null;
-         var _loc6_:Array = null;
+         var _loc3_:Array = null;
+         var _loc6_:DisplayObject = null;
+         var _loc7_:int = 0;
+         var _loc8_:ColorTransform = null;
+         var _loc9_:Array = null;
          if(param1 == this._time)
          {
             return;
          }
          if(this._placeholderName)
          {
-            if(!(_loc3_ = this._targetParent[this._placeholderName]))
+            if(!(_loc6_ = this._targetParent[this._placeholderName]))
             {
-               _loc3_ = this._targetParent.getChildByName(this._placeholderName);
+               _loc6_ = this._targetParent.getChildByName(this._placeholderName);
             }
-            if(_loc3_ && _loc3_.parent == this._targetParent && this._target.parent == this._targetParent)
+            if(_loc6_ && _loc6_.parent == this._targetParent && this._target.parent == this._targetParent)
             {
-               this._targetParent.addChildAt(this._target,this._targetParent.getChildIndex(_loc3_) + 1);
+               this._targetParent.addChildAt(this._target,this._targetParent.getChildIndex(_loc6_) + 1);
             }
          }
-         var _loc7_:MotionBase;
-         if(_loc7_ = this.motion)
+         var _loc2_:MotionBase = this.motion;
+         if(_loc2_)
          {
-            if(param1 > _loc7_.duration - 1)
+            if(param1 > _loc2_.duration - 1)
             {
-               param1 = _loc7_.duration - 1;
+               param1 = _loc2_.duration - 1;
             }
             else if(param1 < 0)
             {
@@ -447,39 +445,41 @@ package fl.motion
          }
          else
          {
-            _loc2_ = this.motionArray;
+            _loc3_ = this.motionArray;
             if(param1 <= this._spanStart)
             {
-               _loc7_ = _loc2_[0];
+               _loc2_ = _loc3_[0];
                param1 = this._spanStart;
             }
             else if(param1 >= this._spanEnd)
             {
-               _loc7_ = _loc2_[_loc2_.length - 1];
+               _loc2_ = _loc3_[_loc3_.length - 1];
                param1 = this._spanEnd;
             }
             else
             {
-               _loc4_ = 0;
-               while(_loc4_ < _loc2_.length)
+               _loc7_ = 0;
+               while(_loc7_ < _loc3_.length)
                {
-                  _loc7_ = _loc2_[_loc4_];
-                  if(param1 <= _loc7_.motion_internal::spanStart + _loc7_.duration - 1)
+                  _loc2_ = _loc3_[_loc7_];
+                  if(param1 <= _loc2_.motion_internal::spanStart + _loc2_.duration - 1)
                   {
                      break;
                   }
-                  _loc4_++;
+                  _loc7_++;
                }
             }
             this._time = param1;
-            param1 -= _loc7_.motion_internal::spanStart;
+            param1 -= _loc2_.motion_internal::spanStart;
          }
          this.dispatchEvent(new MotionEvent(MotionEvent.TIME_CHANGE));
-         if(_loc8_ = (_loc9_ = _loc7_.getCurrentKeyframe(param1)).index == this._lastRenderedTime && (!_loc2_ || this._lastRenderedMotion == _loc7_) && !_loc9_.tweensLength)
+         var _loc5_:Boolean;
+         var _loc4_:KeyframeBase;
+         if(_loc5_ = (_loc4_ = _loc2_.getCurrentKeyframe(param1)).index == this._lastRenderedTime && (!_loc3_ || this._lastRenderedMotion == _loc2_) && !_loc4_.tweensLength)
          {
             return;
          }
-         if(_loc9_.blank)
+         if(_loc4_.blank)
          {
             this._target.visible = false;
          }
@@ -488,61 +488,61 @@ package fl.motion
             if(this._isAnimator3D)
             {
                this._lastMatrixApplied = null;
-               this.setTime3D(param1,_loc7_);
+               this.setTime3D(param1,_loc2_);
             }
             else
             {
                this._lastMatrix3DApplied = null;
-               this.setTimeClassic(param1,_loc7_,_loc9_);
+               this.setTimeClassic(param1,_loc2_,_loc4_);
             }
-            _loc5_ = _loc7_.getColorTransform(param1);
-            if(_loc2_)
+            _loc8_ = _loc2_.getColorTransform(param1);
+            if(_loc3_)
             {
-               if(!_loc5_ && Boolean(this._lastColorTransformApplied))
+               if(!_loc8_ && Boolean(this._lastColorTransformApplied))
                {
-                  _loc5_ = new ColorTransform();
+                  _loc8_ = new ColorTransform();
                }
-               if(Boolean(_loc5_) && (!this._lastColorTransformApplied || !colorTransformsEqual(_loc5_,this._lastColorTransformApplied)))
+               if(Boolean(_loc8_) && (!this._lastColorTransformApplied || !colorTransformsEqual(_loc8_,this._lastColorTransformApplied)))
                {
-                  this._target.transform.colorTransform = _loc5_;
-                  this._lastColorTransformApplied = _loc5_;
+                  this._target.transform.colorTransform = _loc8_;
+                  this._lastColorTransformApplied = _loc8_;
                }
             }
-            else if(_loc5_)
+            else if(_loc8_)
             {
-               this._target.transform.colorTransform = _loc5_;
+               this._target.transform.colorTransform = _loc8_;
             }
-            _loc6_ = _loc7_.getFilters(param1);
-            if(_loc2_ && !_loc6_ && this._filtersApplied)
+            _loc9_ = _loc2_.getFilters(param1);
+            if(_loc3_ && !_loc9_ && this._filtersApplied)
             {
                this._target.filters = null;
                this._filtersApplied = false;
             }
-            else if(_loc6_)
+            else if(_loc9_)
             {
-               this._target.filters = _loc6_;
+               this._target.filters = _loc9_;
                this._filtersApplied = true;
             }
-            if(!_loc2_ || this._lastBlendModeApplied != _loc9_.blendMode)
+            if(!_loc3_ || this._lastBlendModeApplied != _loc4_.blendMode)
             {
-               this._target.blendMode = _loc9_.blendMode;
-               this._lastBlendModeApplied = _loc9_.blendMode;
+               this._target.blendMode = _loc4_.blendMode;
+               this._lastBlendModeApplied = _loc4_.blendMode;
             }
-            if(!_loc2_ || this._lastOpaqueBackgroundApplied != _loc9_.opaqueBackground || !this._opaqueBackgroundHasBeenApplied)
+            if(!_loc3_ || this._lastOpaqueBackgroundApplied != _loc4_.opaqueBackground || !this._opaqueBackgroundHasBeenApplied)
             {
-               this._target.opaqueBackground = _loc9_.opaqueBackground;
+               this._target.opaqueBackground = _loc4_.opaqueBackground;
                this._opaqueBackgroundHasBeenApplied = true;
-               this._lastOpaqueBackgroundApplied = _loc9_.opaqueBackground;
+               this._lastOpaqueBackgroundApplied = _loc4_.opaqueBackground;
             }
-            if(!_loc2_ || this._lastVisibleApplied != _loc9_.visible || !this._visibleHasBeenApplied)
+            if(!_loc3_ || this._lastVisibleApplied != _loc4_.visible || !this._visibleHasBeenApplied)
             {
-               this._target.visible = _loc9_.visible;
+               this._target.visible = _loc4_.visible;
                this._visibleHasBeenApplied = true;
-               this._lastVisibleApplied = _loc9_.visible;
+               this._lastVisibleApplied = _loc4_.visible;
             }
          }
          this._lastRenderedTime = param1;
-         this._lastRenderedMotion = _loc7_;
+         this._lastRenderedMotion = _loc2_;
          this.dispatchEvent(new MotionEvent(MotionEvent.MOTION_UPDATE));
       }
       
@@ -687,27 +687,27 @@ package fl.motion
       
       private function removeChildren() : void
       {
-         var _loc1_:Object = null;
-         var _loc2_:MovieClip = null;
-         var _loc3_:int = 0;
-         while(_loc3_ < this._toRemove.length)
+         var _loc2_:Object = null;
+         var _loc3_:MovieClip = null;
+         var _loc1_:int = 0;
+         while(_loc1_ < this._toRemove.length)
          {
-            _loc1_ = this._toRemove[_loc3_];
-            if(_loc1_.target == this._target || _loc1_.target.parent != this._targetParent)
+            _loc2_ = this._toRemove[_loc1_];
+            if(_loc2_.target == this._target || _loc2_.target.parent != this._targetParent)
             {
-               this._toRemove.splice(_loc3_,1);
+               this._toRemove.splice(_loc1_,1);
             }
             else
             {
-               _loc2_ = MovieClip(this._targetParent);
-               if(_loc1_.currentFrame == _loc2_.currentFrame && (_loc2_.scenes.length <= 1 || _loc1_.currentSceneName == _loc2_.currentScene.name))
+               _loc3_ = MovieClip(this._targetParent);
+               if(_loc2_.currentFrame == _loc3_.currentFrame && (_loc3_.scenes.length <= 1 || _loc2_.currentSceneName == _loc3_.currentScene.name))
                {
-                  _loc3_++;
+                  _loc1_++;
                }
                else
                {
-                  this.removeChildTarget(_loc2_,_loc1_.target,_loc1_.target.name);
-                  this._toRemove.splice(_loc3_,1);
+                  this.removeChildTarget(_loc3_,_loc2_.target,_loc2_.target.name);
+                  this._toRemove.splice(_loc1_,1);
                }
             }
          }
@@ -910,14 +910,14 @@ package fl.motion
       
       private function placeholderButtonEnterFrameHandler(param1:Event) : void
       {
-         var _loc2_:DisplayObjectContainer = null;
+         var _loc3_:DisplayObjectContainer = null;
          if(this._targetParentBtn == null || this.instanceFactory == null)
          {
             this._target.removeEventListener(this.frameEvent,this.placeholderButtonEnterFrameHandler);
             return;
          }
-         var _loc3_:DisplayObject = this.instanceFactory["getInstance"](this._targetParentBtn,this._targetName,this._spanStart);
-         if(_loc3_ == null)
+         var _loc2_:DisplayObject = this.instanceFactory["getInstance"](this._targetParentBtn,this._targetName,this._spanStart);
+         if(_loc2_ == null)
          {
             return;
          }
@@ -927,28 +927,28 @@ package fl.motion
             switch(this._spanStart)
             {
                case 1:
-                  this._targetParentBtn.overState = _loc3_;
+                  this._targetParentBtn.overState = _loc2_;
                   break;
                case 2:
-                  this._targetParentBtn.downState = _loc3_;
+                  this._targetParentBtn.downState = _loc2_;
                   break;
                case 3:
-                  this._targetParentBtn.hitTestState = _loc3_;
+                  this._targetParentBtn.hitTestState = _loc2_;
                   break;
                default:
-                  this._targetParentBtn.upState = _loc3_;
+                  this._targetParentBtn.upState = _loc2_;
             }
          }
          else
          {
-            _loc2_ = this._target.parent as DisplayObjectContainer;
-            if(_loc2_ != null)
+            _loc3_ = this._target.parent as DisplayObjectContainer;
+            if(_loc3_ != null)
             {
-               _loc2_.addChildAt(_loc3_,_loc2_.getChildIndex(this._target) + 1);
-               _loc2_.removeChild(this._target);
+               _loc3_.addChildAt(_loc2_,_loc3_.getChildIndex(this._target) + 1);
+               _loc3_.removeChild(this._target);
             }
          }
-         this.target = _loc3_;
+         this.target = _loc2_;
          this.time = 0;
       }
       

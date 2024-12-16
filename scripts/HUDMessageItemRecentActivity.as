@@ -42,6 +42,11 @@ package
                   Internal_mc.Icon_mc.clipWidth = Internal_mc.Icon_mc.width * 0.75;
                   Internal_mc.Icon_mc.clipHeight = Internal_mc.Icon_mc.height * 0.75;
                   _loc1_ = "InWorldMutatedPublicEventIcon";
+                  break;
+               case HUDMessageItemData.TYPE_RAID:
+                  Internal_mc.Icon_mc.clipWidth = Internal_mc.Icon_mc.width;
+                  Internal_mc.Icon_mc.clipHeight = Internal_mc.Icon_mc.height;
+                  _loc1_ = "RaidEventIcon";
             }
             Internal_mc.Icon_mc.setContainerIconClip(_loc1_);
             Internal_mc.TitleText_tf.text = data.data.titleText;

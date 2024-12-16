@@ -3,6 +3,7 @@ package
    import Shared.AS3.BSButtonHintBar;
    import Shared.AS3.BSButtonHintData;
    import Shared.AS3.BSUIComponent;
+   import Shared.GlobalFunc;
    import flash.display.MovieClip;
    import flash.text.TextField;
    import scaleform.gfx.Extensions;
@@ -16,6 +17,10 @@ package
       public var RolloverName_tf:TextField;
       
       public var RolloverName_mc:MovieClip;
+      
+      public var RolloverTitle_tf:TextField;
+      
+      public var RolloverTitle_mc:MovieClip;
       
       public var ButtonHintBar_mc:BSButtonHintBar;
       
@@ -40,6 +45,7 @@ package
          this.YButtonData = new BSButtonHintData("","Space","PSN_Y","Xenon_Y",1,null);
          this.BButtonData = new BSButtonHintData("","Tab","PSN_B","Xenon_B",1,null);
          super();
+         addFrameScript(0,this.frame1,1,this.frame2);
          this.RolloverName_tf = this.RolloverName_mc.RolloverName_tf;
          this.TaggedForSearchIcon_mc = this.RolloverName_mc.TaggedForSearchIcon_mc;
          this.LegendaryIcon_mc = this.RolloverName_mc.LegendaryIcon_mc;
@@ -49,6 +55,13 @@ package
          TextFieldEx.setTextAutoSize(this.RolloverName_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
          this.RolloverName_tf.text = " ";
          TextFieldEx.setVerticalAlign(this.RolloverName_tf,TextFieldEx.VALIGN_BOTTOM);
+         if(this.RolloverTitle_mc)
+         {
+            this.RolloverTitle_tf = this.RolloverTitle_mc.RolloverTitle_tf;
+            TextFieldEx.setTextAutoSize(this.RolloverTitle_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
+            this.RolloverTitle_tf.text = " ";
+            TextFieldEx.setVerticalAlign(this.RolloverTitle_tf,TextFieldEx.VALIGN_BOTTOM);
+         }
          this.AdjustRolloverPositions();
          this.ButtonHintBar_mc.useVaultTecColor = true;
       }
@@ -78,8 +91,36 @@ package
       
       public function UpdateText(param1:String, param2:Boolean) : void
       {
-         this.RolloverName_tf.text = param1.toUpperCase();
+         var _loc3_:Array = GlobalFunc.GeneratePlayerNameAndTitleArray(param1);
+         if(_loc3_.length > 1 && _loc3_[1] != " ")
+         {
+            gotoAndStop("Title");
+            if(this.RolloverTitle_tf)
+            {
+               this.RolloverTitle_tf.text = _loc3_[1];
+               GlobalFunc.TruncateSingleLineText(this.RolloverTitle_tf);
+            }
+         }
+         else
+         {
+            gotoAndStop("Basic");
+            if(this.RolloverTitle_tf)
+            {
+               this.RolloverTitle_tf.text = "";
+            }
+         }
+         this.RolloverName_tf.text = _loc3_[0].toUpperCase();
          this.visible = param2;
+      }
+      
+      internal function frame1() : *
+      {
+         stop();
+      }
+      
+      internal function frame2() : *
+      {
+         stop();
       }
    }
 }

@@ -4,8 +4,10 @@ package
    import Shared.AS3.Data.FromClientDataEvent;
    import Shared.AS3.Events.CustomEvent;
    import Shared.AS3.SWFLoaderClip;
+   import Shared.GlobalFunc;
    import flash.display.Bitmap;
    import flash.display.Loader;
+   import flash.display.LoaderInfo;
    import flash.display.MovieClip;
    import flash.events.Event;
    import flash.events.IOErrorEvent;
@@ -75,6 +77,8 @@ package
          {
             this.LoadingSpinner_mc.visible = false;
          }
+         this.m_ImgLoader.contentLoaderInfo.addEventListener(Event.COMPLETE,this.onBitmapLoaded);
+         this.m_ImgLoader.contentLoaderInfo.addEventListener(IOErrorEvent.IO_ERROR,this.onBitmapLoadFailed);
          addEventListener(Event.REMOVED_FROM_STAGE,this.onRemoveFromStageEvent);
       }
       
@@ -271,9 +275,8 @@ package
             "isExternal":this.isExternalFixtureType,
             "bufferName":this.m_BufferName
          }));
-         this.m_ImgLoader.contentLoaderInfo.addEventListener(Event.COMPLETE,this.onBitmapLoaded);
-         this.m_ImgLoader.contentLoaderInfo.addEventListener(IOErrorEvent.IO_ERROR,this.onBitmapLoadFailed);
-         this.m_ImgLoader.load(new URLRequest("img://" + this.m_Image));
+         var _loc1_:* = "img://" + this.m_Image;
+         this.m_ImgLoader.load(new URLRequest(_loc1_));
       }
       
       private function UnloadBitmap() : *
@@ -283,11 +286,14 @@ package
             this.removeChild(this.m_BitmapInstance);
             this.m_BitmapInstance = null;
          }
-         BSUIDataManager.dispatchEvent(new CustomEvent(UNREGISTER_IMAGE,{
-            "imageName":this.m_Image,
-            "isExternal":this.isExternalFixtureType,
-            "bufferName":this.m_BufferName
-         }));
+         if(Boolean(this.m_Image) && Boolean(this.m_BufferName))
+         {
+            BSUIDataManager.dispatchEvent(new CustomEvent(UNREGISTER_IMAGE,{
+               "imageName":this.m_Image,
+               "isExternal":this.isExternalFixtureType,
+               "bufferName":this.m_BufferName
+            }));
+         }
       }
       
       private function RefreshLoadingSpinner() : *
@@ -306,8 +312,6 @@ package
       private function onBitmapLoadFailed(param1:Event) : void
       {
          trace("WARNING: ImageFixture:onBitmapLoadFailed | " + this.m_Image);
-         this.m_ImgLoader.contentLoaderInfo.removeEventListener(Event.COMPLETE,this.onBitmapLoaded);
-         this.m_ImgLoader.contentLoaderInfo.removeEventListener(IOErrorEvent.IO_ERROR,this.onBitmapLoadFailed);
          if(this.m_OnLoadAttemptComplete != null)
          {
             this.m_OnLoadAttemptComplete();
@@ -316,7 +320,13 @@ package
       
       private function onBitmapLoaded(param1:Event) : void
       {
-         this.m_ImgLoader.contentLoaderInfo.removeEventListener(IOErrorEvent.IO_ERROR,this.onBitmapLoadFailed);
+         var _loc2_:* = param1.target as LoaderInfo;
+         var _loc3_:* = "img://" + this.m_Image;
+         if(_loc2_.url != _loc3_)
+         {
+            trace("INFO: ImageFixture::onBitmapLoaded | Discarding stale bitmap...");
+            return;
+         }
          if(this.m_BitmapInstance != null)
          {
             this.removeLoadedImage();
@@ -326,11 +336,9 @@ package
             "isExternal":this.isExternalFixtureType,
             "bufferName":this.m_BufferName
          }));
-         this.m_BitmapInstance = param1.target.content;
-         if(this.m_BitmapInstance != null)
-         {
-            this.m_BitmapInstance.smoothing = true;
-         }
+         GlobalFunc.BSASSERT(_loc2_.content as Bitmap,"ERROR: ImageFixture::onBitmapLoaded | Expected a valid bitmap object!");
+         this.m_BitmapInstance = _loc2_.content as Bitmap;
+         this.m_BitmapInstance.smoothing = true;
          this.addChild(this.m_BitmapInstance);
          this.m_BitmapInstance.scaleX = ClipScale;
          this.m_BitmapInstance.scaleY = ClipScale;

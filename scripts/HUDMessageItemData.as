@@ -20,6 +20,8 @@ package
       public static const TYPE_MUTATED_EVENT:String = "mutatedEvent";
       
       public static const TYPE_CASINO:String = "casino";
+      
+      public static const TYPE_RAID:String = "raid";
        
       
       private var m_MessageID:Number;

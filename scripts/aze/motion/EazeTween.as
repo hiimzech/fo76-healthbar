@@ -116,25 +116,25 @@ package aze.motion
       
       public static function killTweensOf(param1:Object) : void
       {
-         var _loc2_:EazeTween = null;
+         var _loc3_:EazeTween = null;
          if(!param1)
          {
             return;
          }
-         var _loc3_:EazeTween = running[param1];
-         while(_loc3_)
+         var _loc2_:EazeTween = running[param1];
+         while(_loc2_)
          {
-            _loc3_.isDead = true;
-            _loc3_.dispose();
-            if(_loc3_.rnext)
+            _loc2_.isDead = true;
+            _loc2_.dispose();
+            if(_loc2_.rnext)
             {
-               _loc2_ = _loc3_;
-               _loc3_ = _loc3_.rnext;
-               _loc2_.rnext = null;
+               _loc3_ = _loc2_;
+               _loc2_ = _loc2_.rnext;
+               _loc3_.rnext = null;
             }
             else
             {
-               _loc3_ = null;
+               _loc2_ = null;
             }
          }
          delete running[param1];
@@ -184,114 +184,113 @@ package aze.motion
       
       private static function updateTweens(param1:int) : void
       {
-         var _loc2_:* = false;
-         var _loc3_:Number = NaN;
-         var _loc4_:Number = NaN;
-         var _loc5_:Object = null;
-         var _loc6_:EazeProperty = null;
-         var _loc7_:EazeSpecial = null;
-         var _loc8_:EazeTween = null;
-         var _loc9_:EazeTween = null;
-         var _loc10_:CompleteData = null;
-         var _loc11_:int = 0;
-         var _loc12_:Array = [];
-         var _loc13_:int = 0;
-         var _loc14_:EazeTween = head;
+         var _loc6_:* = false;
+         var _loc7_:Number = NaN;
+         var _loc8_:Number = NaN;
+         var _loc9_:Object = null;
+         var _loc10_:EazeProperty = null;
+         var _loc11_:EazeSpecial = null;
+         var _loc12_:EazeTween = null;
+         var _loc13_:EazeTween = null;
+         var _loc14_:CompleteData = null;
          var _loc15_:int = 0;
-         while(_loc14_)
+         var _loc2_:Array = [];
+         var _loc3_:int = 0;
+         var _loc4_:EazeTween = head;
+         var _loc5_:int = 0;
+         while(_loc4_)
          {
-            _loc15_++;
-            if(_loc14_.isDead)
+            _loc5_++;
+            if(_loc4_.isDead)
             {
-               _loc2_ = true;
+               _loc6_ = true;
             }
             else
             {
-               _loc2_ = param1 >= _loc14_.endTime;
-               _loc3_ = !!_loc2_ ? 1 : (param1 - _loc14_.startTime) / _loc14_._duration;
-               _loc4_ = _loc14_._ease(_loc3_ || 0);
-               _loc5_ = _loc14_.target;
-               _loc6_ = _loc14_.properties;
-               while(_loc6_)
+               _loc7_ = (_loc6_ = param1 >= _loc4_.endTime) ? 1 : (param1 - _loc4_.startTime) / _loc4_._duration;
+               _loc8_ = _loc4_._ease(_loc7_ || 0);
+               _loc9_ = _loc4_.target;
+               _loc10_ = _loc4_.properties;
+               while(_loc10_)
                {
-                  _loc5_[_loc6_.name] = _loc6_.start + _loc6_.delta * _loc4_;
-                  _loc6_ = _loc6_.next;
+                  _loc9_[_loc10_.name] = _loc10_.start + _loc10_.delta * _loc8_;
+                  _loc10_ = _loc10_.next;
                }
-               if(_loc14_.slowTween)
+               if(_loc4_.slowTween)
                {
-                  if(_loc14_.autoVisible)
+                  if(_loc4_.autoVisible)
                   {
-                     _loc5_.visible = _loc5_.alpha > 0.001;
+                     _loc9_.visible = _loc9_.alpha > 0.001;
                   }
-                  if(_loc14_.specials)
+                  if(_loc4_.specials)
                   {
-                     _loc7_ = _loc14_.specials;
-                     while(_loc7_)
+                     _loc11_ = _loc4_.specials;
+                     while(_loc11_)
                      {
-                        _loc7_.update(_loc4_,_loc2_);
-                        _loc7_ = _loc7_.next;
+                        _loc11_.update(_loc8_,_loc6_);
+                        _loc11_ = _loc11_.next;
                      }
                   }
-                  if(_loc14_._onStart != null)
+                  if(_loc4_._onStart != null)
                   {
-                     _loc14_._onStart.apply(null,_loc14_._onStartArgs);
-                     _loc14_._onStart = null;
-                     _loc14_._onStartArgs = null;
+                     _loc4_._onStart.apply(null,_loc4_._onStartArgs);
+                     _loc4_._onStart = null;
+                     _loc4_._onStartArgs = null;
                   }
-                  if(_loc14_._onUpdate != null)
+                  if(_loc4_._onUpdate != null)
                   {
-                     _loc14_._onUpdate.apply(null,_loc14_._onUpdateArgs);
+                     _loc4_._onUpdate.apply(null,_loc4_._onUpdateArgs);
                   }
                }
             }
-            if(_loc2_)
+            if(_loc6_)
             {
-               if(_loc14_._started)
+               if(_loc4_._started)
                {
-                  _loc10_ = new CompleteData(_loc14_._onComplete,_loc14_._onCompleteArgs,_loc14_._chain,_loc14_.endTime - param1);
-                  _loc14_._chain = null;
-                  _loc12_.unshift(_loc10_);
-                  _loc13_++;
+                  _loc14_ = new CompleteData(_loc4_._onComplete,_loc4_._onCompleteArgs,_loc4_._chain,_loc4_.endTime - param1);
+                  _loc4_._chain = null;
+                  _loc2_.unshift(_loc14_);
+                  _loc3_++;
                }
-               _loc14_.isDead = true;
-               _loc14_.detach();
-               _loc14_.dispose();
-               _loc8_ = _loc14_;
-               _loc9_ = _loc14_.prev;
-               _loc14_ = _loc8_.next;
-               if(_loc9_)
+               _loc4_.isDead = true;
+               _loc4_.detach();
+               _loc4_.dispose();
+               _loc12_ = _loc4_;
+               _loc13_ = _loc4_.prev;
+               _loc4_ = _loc12_.next;
+               if(_loc13_)
                {
-                  _loc9_.next = _loc14_;
-                  if(_loc14_)
+                  _loc13_.next = _loc4_;
+                  if(_loc4_)
                   {
-                     _loc14_.prev = _loc9_;
+                     _loc4_.prev = _loc13_;
                   }
                }
                else
                {
-                  head = _loc14_;
-                  if(_loc14_)
+                  head = _loc4_;
+                  if(_loc4_)
                   {
-                     _loc14_.prev = null;
+                     _loc4_.prev = null;
                   }
                }
-               _loc8_.prev = _loc8_.next = null;
+               _loc12_.prev = _loc12_.next = null;
             }
             else
             {
-               _loc14_ = _loc14_.next;
+               _loc4_ = _loc4_.next;
             }
          }
-         if(_loc13_)
+         if(_loc3_)
          {
-            _loc11_ = 0;
-            while(_loc11_ < _loc13_)
+            _loc15_ = 0;
+            while(_loc15_ < _loc3_)
             {
-               _loc12_[_loc11_].execute();
-               _loc11_++;
+               _loc2_[_loc15_].execute();
+               _loc15_++;
             }
          }
-         tweenCount = _loc15_;
+         tweenCount = _loc5_;
       }
       
       private function configure(param1:*, param2:Object = null, param3:Boolean = false) : void

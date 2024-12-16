@@ -27,16 +27,16 @@ package Shared.AS3.Data
       
       internal function onLoadComplete(param1:Event) : void
       {
-         var _loc2_:String = null;
-         var _loc3_:TestProviderLoader = param1.target as TestProviderLoader;
-         var _loc4_:UIDataFromClient = _loc3_.fromClient;
-         var _loc5_:Object = new JSONDecoder(_loc3_.data,true).getValue();
-         var _loc6_:Object = _loc4_.data;
-         for(_loc2_ in _loc5_)
+         var _loc6_:String = null;
+         var _loc2_:TestProviderLoader = param1.target as TestProviderLoader;
+         var _loc3_:UIDataFromClient = _loc2_.fromClient;
+         var _loc4_:Object = new JSONDecoder(_loc2_.data,true).getValue();
+         var _loc5_:Object = _loc3_.data;
+         for(_loc6_ in _loc4_)
          {
-            _loc6_[_loc2_] = _loc5_[_loc2_];
+            _loc5_[_loc6_] = _loc4_[_loc6_];
          }
-         _loc3_.fromClient.SetReady(true);
+         _loc2_.fromClient.SetReady(true);
       }
       
       internal function onLoadFailedPrimaryLocation(param1:IOErrorEvent) : *

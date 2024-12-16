@@ -36,30 +36,30 @@ package Shared.AS3.Data
       
       public static function ConnectDataShuttleConnector(param1:UIDataShuttleConnector) : UIDataShuttleConnector
       {
-         var _loc2_:UIDataFromClient = null;
-         var _loc3_:String = null;
-         var _loc4_:Array = null;
-         var _loc5_:BSUIDataManager;
-         if((_loc5_ = GetInstance()).m_DataShuttleConnector == null)
+         var _loc3_:UIDataFromClient = null;
+         var _loc4_:String = null;
+         var _loc5_:Array = null;
+         var _loc2_:BSUIDataManager = GetInstance();
+         if(_loc2_.m_DataShuttleConnector == null)
          {
-            _loc5_.m_DataShuttleConnector = param1;
-            _loc2_ = null;
-            _loc4_ = new Array();
-            for(_loc3_ in _loc5_.m_Providers)
+            _loc2_.m_DataShuttleConnector = param1;
+            _loc3_ = null;
+            _loc5_ = new Array();
+            for(_loc4_ in _loc2_.m_Providers)
             {
-               _loc2_ = _loc5_.m_Providers[_loc3_];
-               param1.Watch(_loc3_,false,_loc2_);
+               _loc3_ = _loc2_.m_Providers[_loc4_];
+               param1.Watch(_loc4_,false,_loc3_);
             }
-            for(_loc3_ in _loc5_.m_Providers)
+            for(_loc4_ in _loc2_.m_Providers)
             {
-               _loc2_ = _loc5_.m_Providers[_loc3_];
-               if(!_loc2_.isTest)
+               _loc3_ = _loc2_.m_Providers[_loc4_];
+               if(!_loc3_.isTest)
                {
-                  _loc2_.DispatchChange();
+                  _loc3_.DispatchChange();
                }
             }
          }
-         return _loc5_.m_DataShuttleConnector;
+         return _loc2_.m_DataShuttleConnector;
       }
       
       public static function InitDataManager(param1:BSUIEventDispatcherBackend) : void
@@ -80,15 +80,14 @@ package Shared.AS3.Data
       
       public static function Flush(param1:Array) : *
       {
-         var _loc2_:UIDataFromClient = null;
-         var _loc3_:Number = param1.length;
-         var _loc4_:BSUIDataManager = GetInstance();
-         var _loc5_:uint = 0;
-         while(_loc5_ < _loc3_)
+         var _loc5_:UIDataFromClient = null;
+         var _loc2_:Number = param1.length;
+         var _loc3_:BSUIDataManager = GetInstance();
+         var _loc4_:uint = 0;
+         while(_loc4_ < _loc2_)
          {
-            _loc2_ = _loc4_.m_Providers[param1[_loc5_]];
-            _loc2_.DispatchChange();
-            _loc5_++;
+            (_loc5_ = _loc3_.m_Providers[param1[_loc4_]]).DispatchChange();
+            _loc4_++;
          }
       }
       
@@ -103,33 +102,33 @@ package Shared.AS3.Data
       
       public static function GetDataFromClient(param1:String, param2:Boolean = true, param3:Boolean = false) : UIDataFromClient
       {
-         var _loc4_:UIDataShuttleConnector = null;
-         var _loc5_:UIDataShuttleTestConnector = null;
-         var _loc6_:UIDataFromClient = null;
-         var _loc7_:BSUIDataManager;
-         if((_loc7_ = GetInstance()).m_Providers[param1] == null && param2)
+         var _loc5_:UIDataShuttleConnector = null;
+         var _loc6_:UIDataShuttleTestConnector = null;
+         var _loc7_:UIDataFromClient = null;
+         var _loc4_:BSUIDataManager;
+         if((_loc4_ = GetInstance()).m_Providers[param1] == null && param2)
          {
-            _loc4_ = _loc7_.m_DataShuttleConnector;
-            _loc5_ = _loc7_.m_TestConnector;
-            _loc6_ = null;
-            if(_loc4_)
+            _loc5_ = _loc4_.m_DataShuttleConnector;
+            _loc6_ = _loc4_.m_TestConnector;
+            _loc7_ = null;
+            if(_loc5_)
             {
-               _loc6_ = _loc4_.Watch(param1,true);
+               _loc7_ = _loc5_.Watch(param1,true);
             }
-            if(!_loc6_)
+            if(!_loc7_)
             {
                if(param3)
                {
-                  _loc6_ = _loc5_.Watch(param1,true);
+                  _loc7_ = _loc6_.Watch(param1,true);
                }
                else
                {
-                  (_loc6_ = new UIDataFromClient(new Object())).isTest = true;
+                  (_loc7_ = new UIDataFromClient(new Object())).isTest = true;
                }
             }
-            _loc7_.m_Providers[param1] = _loc6_;
+            _loc4_.m_Providers[param1] = _loc7_;
          }
-         return _loc7_.m_Providers[param1];
+         return _loc4_.m_Providers[param1];
       }
       
       public static function addEventListener(param1:String, param2:Function, param3:Boolean = false, param4:int = 0, param5:Boolean = false) : void

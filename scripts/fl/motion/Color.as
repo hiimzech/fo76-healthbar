@@ -114,28 +114,28 @@ package fl.motion
       
       private function parseXML(param1:XML = null) : Color
       {
-         var _loc2_:XML = null;
-         var _loc3_:String = null;
-         var _loc4_:uint = 0;
+         var _loc3_:XML = null;
+         var _loc4_:String = null;
+         var _loc5_:uint = 0;
          if(!param1)
          {
             return this;
          }
-         var _loc5_:XML;
-         if(!(_loc5_ = param1.elements()[0]))
+         var _loc2_:XML = param1.elements()[0];
+         if(!_loc2_)
          {
             return this;
          }
-         for each(_loc2_ in _loc5_.attributes())
+         for each(_loc3_ in _loc2_.attributes())
          {
-            if((_loc3_ = String(_loc2_.localName())) == "tintColor")
+            if((_loc4_ = String(_loc3_.localName())) == "tintColor")
             {
-               _loc4_ = Number(_loc2_.toString()) as uint;
-               this.tintColor = _loc4_;
+               _loc5_ = Number(_loc3_.toString()) as uint;
+               this.tintColor = _loc5_;
             }
             else
             {
-               this[_loc3_] = Number(_loc2_.toString());
+               this[_loc4_] = Number(_loc3_.toString());
             }
          }
          return this;

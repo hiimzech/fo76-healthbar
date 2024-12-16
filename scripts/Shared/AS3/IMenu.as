@@ -126,7 +126,6 @@ package Shared.AS3
       override public function onAddedToStage() : void
       {
          var menu:* = undefined;
-         menu = undefined;
          stage.stageFocusRect = false;
          stage.addEventListener(FocusEvent.FOCUS_OUT,this.onFocusLostEvent);
          stage.addEventListener(FocusEvent.MOUSE_FOCUS_CHANGE,this.onMouseFocusEvent);
@@ -222,21 +221,21 @@ package Shared.AS3
       
       public function ShrinkFontToFit(param1:TextField, param2:int) : *
       {
-         var _loc3_:int = 0;
-         var _loc4_:TextFormat = param1.getTextFormat();
+         var _loc5_:int = 0;
+         var _loc3_:TextFormat = param1.getTextFormat();
          if(this.textFieldSizeMap[param1] == null)
          {
-            this.textFieldSizeMap[param1] = _loc4_.size;
+            this.textFieldSizeMap[param1] = _loc3_.size;
          }
-         _loc4_.size = this.textFieldSizeMap[param1];
-         param1.setTextFormat(_loc4_);
-         var _loc5_:int = param1.maxScrollV;
-         while(_loc5_ > param2 && _loc4_.size > 4)
+         _loc3_.size = this.textFieldSizeMap[param1];
+         param1.setTextFormat(_loc3_);
+         var _loc4_:int = param1.maxScrollV;
+         while(_loc4_ > param2 && _loc3_.size > 4)
          {
-            _loc3_ = _loc4_.size as int;
-            _loc4_.size = _loc3_ - 1;
-            param1.setTextFormat(_loc4_);
-            _loc5_ = param1.maxScrollV;
+            _loc5_ = _loc3_.size as int;
+            _loc3_.size = _loc5_ - 1;
+            param1.setTextFormat(_loc3_);
+            _loc4_ = param1.maxScrollV;
          }
       }
    }

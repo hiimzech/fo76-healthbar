@@ -67,42 +67,41 @@ package
       
       public function set data(param1:Object) : void
       {
-         var _loc2_:Object = null;
          var _loc3_:Object = null;
-         var _loc4_:Number = NaN;
+         var _loc4_:Object = null;
          var _loc5_:Number = NaN;
+         var _loc6_:Number = NaN;
          this.m_Data = param1;
          this.Header_mc.Header_tf.text = GlobalFunc.LocalizeFormattedString(param1.factionName + "Reputation").toUpperCase();
-         var _loc6_:TextLineMetrics = this.Header_mc.Header_tf.getLineMetrics(0);
-         this.FactionIcon_mc.x = this.Header_mc.x + (this.Header_mc.Header_tf.width - _loc6_.width) / 2 - this.FactionIcon_mc.width / 2 - HEADER_ICON_SPACING;
+         var _loc2_:TextLineMetrics = this.Header_mc.Header_tf.getLineMetrics(0);
+         this.FactionIcon_mc.x = this.Header_mc.x + (this.Header_mc.Header_tf.width - _loc2_.width) / 2 - this.FactionIcon_mc.width / 2 - HEADER_ICON_SPACING;
          this.FactionIcon_mc.gotoAndStop(param1.factionCode);
          if(param1.tierStart != param1.tierEnd)
          {
-            _loc3_ = {
+            _loc3_ = _loc4_ = {
                "code":param1.factionCode.toLowerCase(),
                "tier":param1.tierEnd
             };
-            _loc2_ = _loc3_;
          }
          else
          {
-            _loc2_ = {
+            _loc3_ = {
                "code":param1.factionCode.toUpperCase(),
                "tier":param1.tierStart
             };
-            _loc3_ = {
+            _loc4_ = {
                "code":param1.factionCode.toUpperCase(),
                "tier":param1.tierStart + 1
             };
          }
-         Factions.updateFaceIcon(this.LeftStatusIcon_mc,_loc2_);
-         Factions.updateFaceIcon(this.RightStatusIcon_mc,_loc3_);
-         this.CurrentStanding_mc.CurrentStanding_tf.text = GlobalFunc.LocalizeFormattedString("$ReputationCurrentStanding","$ReputationStatus" + _loc2_.tier);
+         Factions.updateFaceIcon(this.LeftStatusIcon_mc,_loc3_);
+         Factions.updateFaceIcon(this.RightStatusIcon_mc,_loc4_);
+         this.CurrentStanding_mc.CurrentStanding_tf.text = GlobalFunc.LocalizeFormattedString("$ReputationCurrentStanding","$ReputationStatus" + _loc3_.tier);
          if(param1.tierStart == param1.tierEnd)
          {
-            _loc4_ = Math.abs(param1.percentEnd - param1.percentStart) * 100 * TIME_PER_VALUE;
-            _loc5_ = Math.min(MAX_TIME_CAP,_loc4_);
-            this.tweenMeter(param1.percentStart,param1.percentEnd,_loc5_);
+            _loc5_ = Math.abs(param1.percentEnd - param1.percentStart) * 100 * TIME_PER_VALUE;
+            _loc6_ = Math.min(MAX_TIME_CAP,_loc5_);
+            this.tweenMeter(param1.percentStart,param1.percentEnd,_loc6_);
          }
          else
          {

@@ -169,30 +169,30 @@ package
             this.questItemIcon_mc.gotoAndStop(!!this.data.isSharedQuestItem ? "shared" : "local");
             this.SetBonusIcon_mc.gotoAndStop(Boolean(this.data.isSetBonusActive) && this.data.equipState != 0 ? "active" : "inactive");
             this.ItemName_tf.width = this.BaseTextFieldWidth - _loc4_;
-            this.RarityBorder_mc.visible = this.data.rarity > -1 ? true : false;
-            if(this.data.rarity > -1)
+            this.RarityBorder_mc.visible = this.data.nwRarity > -1 ? true : false;
+            if(this.data.nwRarity > -1)
             {
                this.ConditionMeter_mc.visible = false;
             }
-            if(this.data.rarity == 0)
+            if(this.data.nwRarity == 0)
             {
                this.ItemName_tf.textColor = this.selected ? GlobalFunc.COLOR_TEXT_SELECTED : GlobalFunc.COLOR_RARITY_COMMON;
                _loc5_.color = GlobalFunc.COLOR_RARITY_COMMON;
                this.RarityIndicator_mc.gotoAndStop(GlobalFunc.FRAME_RARITY_COMMON);
             }
-            else if(this.data.rarity == 1)
+            else if(this.data.nwRarity == 1)
             {
                this.ItemName_tf.textColor = this.selected ? GlobalFunc.COLOR_TEXT_SELECTED : GlobalFunc.COLOR_RARITY_RARE;
                _loc5_.color = GlobalFunc.COLOR_RARITY_RARE;
                this.RarityIndicator_mc.gotoAndStop(GlobalFunc.FRAME_RARITY_RARE);
             }
-            else if(this.data.rarity == 2)
+            else if(this.data.nwRarity == 2)
             {
                this.ItemName_tf.textColor = this.selected ? GlobalFunc.COLOR_TEXT_SELECTED : GlobalFunc.COLOR_RARITY_EPIC;
                _loc5_.color = GlobalFunc.COLOR_RARITY_EPIC;
                this.RarityIndicator_mc.gotoAndStop(GlobalFunc.FRAME_RARITY_EPIC);
             }
-            else if(this.data.rarity == 3)
+            else if(this.data.nwRarity == 3)
             {
                this.ItemName_tf.textColor = this.selected ? GlobalFunc.COLOR_TEXT_SELECTED : GlobalFunc.COLOR_RARITY_LEGENDARY;
                _loc5_.color = GlobalFunc.COLOR_RARITY_LEGENDARY;
@@ -223,7 +223,7 @@ package
             {
                this.ItemName_tf.filters = [new DropShadowFilter(2,45,0,1,0,0,1,BitmapFilterQuality.HIGH)];
             }
-            if(this.data.rarity > -1 && this.selected)
+            if(this.data.nwRarity > -1 && this.selected)
             {
                this.RaritySelector_mc.visible = true;
                this.SelectionIndicator_mc.alpha = 0;
@@ -243,21 +243,20 @@ package
       
       public function AddIconsToEntry(param1:Array) : *
       {
-         var _loc2_:Object = null;
-         var _loc3_:* = this.ItemName_tf.getLineMetrics(0).width + this.ItemName_tf.getLineMetrics(0).x + this.ItemName_tf.x + 2;
-         var _loc4_:* = 0;
+         var _loc4_:Object = null;
+         var _loc2_:* = this.ItemName_tf.getLineMetrics(0).width + this.ItemName_tf.getLineMetrics(0).x + this.ItemName_tf.x + 2;
+         var _loc3_:* = 0;
          var _loc5_:* = 0;
          while(_loc5_ < param1.length)
          {
-            _loc2_ = param1[_loc5_];
-            if(_loc2_.clip != null)
+            if((_loc4_ = param1[_loc5_]).clip != null)
             {
-               _loc2_.clip.visible = _loc2_.visible;
-               if(_loc2_.clip.visible)
+               _loc4_.clip.visible = _loc4_.visible;
+               if(_loc4_.clip.visible)
                {
-                  this.selectedColorTransform(_loc2_.clip,this.selected);
-                  _loc2_.clip.x = _loc3_ + _loc4_;
-                  _loc4_ += _loc2_.clip.width + 2;
+                  this.selectedColorTransform(_loc4_.clip,this.selected);
+                  _loc4_.clip.x = _loc2_ + _loc3_;
+                  _loc3_ += _loc4_.clip.width + 2;
                }
             }
             _loc5_++;

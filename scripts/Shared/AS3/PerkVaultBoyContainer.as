@@ -58,13 +58,13 @@ package Shared.AS3
       
       public function DisplayPerkVaultBoy(param1:String, param2:Boolean, param3:Boolean, param4:Boolean) : *
       {
-         var newClip:MovieClip = null;
+         var newClip:MovieClip;
+         var clipType:Object = null;
+         var frameName:String = null;
          var aPerkName:String = param1;
          var abAnimate:Boolean = param2;
          var abLoop:Boolean = param3;
          var abRemoveOnComplete:Boolean = param4;
-         var clipType:Object = null;
-         var frameName:String = null;
          var begin:* = aPerkName.lastIndexOf("/") + 1;
          var end:* = aPerkName.lastIndexOf(".");
          if(begin > 0 && end > 0)
