@@ -150,6 +150,8 @@ package
       
       public var RightGroup_mc:MovieClip;
       
+      public var PingMarkers_mc:MovieClip;
+      
       public var FloatingTargetManager_mc:HUDFloatingTargetManager;
       
       public var AnnounceAvailableQuest_mc:MovieClip;
@@ -266,10 +268,9 @@ package
       
       public function HUDMenu()
       {
-         var reviveButtonBar:BSButtonHintBar = null;
-         var buttonHintDataV:Vector.<BSButtonHintData> = null;
-         var RankPlayerIcon:ImageFixture = null;
-         this.message = new TextField();
+         var reviveButtonBar:BSButtonHintBar;
+         var buttonHintDataV:Vector.<BSButtonHintData>;
+         var RankPlayerIcon:ImageFixture;
          this.ReviveButtonCallForHelp = new BSButtonHintData("$CALLFORHELP","$SPACEBAR","PSN_Y","Xenon_Y",1,null);
          this.ReviveButtonGiveUp = new BSButtonHintData("$GIVEUP","TAB","PSN_B","Xenon_B",1,null);
          super();
@@ -285,22 +286,22 @@ package
          this.NewQuestTracker_mc = this.TopRightGroup_mc.NewQuestTracker_mc;
          BSUIDataManager.Subscribe("DeathReviveData",function(param1:FromClientDataEvent):*
          {
-            var _loc2_:Number = NaN;
-            var _loc3_:* = param1.data;
-            var _loc4_:Boolean = false;
-            if(_loc3_.isInBleedout)
+            var _loc4_:Number = NaN;
+            var _loc2_:* = param1.data;
+            var _loc3_:Boolean = false;
+            if(_loc2_.isInBleedout)
             {
-               if(!_loc3_.bleedoutDisabled)
+               if(!_loc2_.bleedoutDisabled)
                {
-                  if(_loc3_.timeTillExpire > 0)
+                  if(_loc2_.timeTillExpire > 0)
                   {
-                     _loc4_ = true;
-                     _loc2_ = Math.ceil(_loc3_.timeTillExpire);
-                     RevivePrompt_mc.reviveTimer.reviveTime_tf.text = "[" + _loc2_ + "s]";
-                     if(m_PrevReviveTime != _loc2_)
+                     _loc3_ = true;
+                     _loc4_ = Math.ceil(_loc2_.timeTillExpire);
+                     RevivePrompt_mc.reviveTimer.reviveTime_tf.text = "[" + _loc4_ + "s]";
+                     if(m_PrevReviveTime != _loc4_)
                      {
                         GlobalFunc.PlayMenuSound("UIMenuCriticallyInjuredCounterDecrement");
-                        m_PrevReviveTime = _loc2_;
+                        m_PrevReviveTime = _loc4_;
                      }
                   }
                   else
@@ -310,13 +311,13 @@ package
                }
                else
                {
-                  _loc4_ = true;
+                  _loc3_ = true;
                   RevivePrompt_mc.reviveTimer.reviveTime_tf.text = "";
                }
             }
-            if(_loc4_ != m_RevivePromptVisible)
+            if(_loc3_ != m_RevivePromptVisible)
             {
-               if(_loc4_)
+               if(_loc3_)
                {
                   RevivePrompt_mc.gotoAndPlay("rollOn");
                }
@@ -325,7 +326,7 @@ package
                   RevivePrompt_mc.gotoAndPlay("rollOff");
                }
             }
-            m_RevivePromptVisible = _loc4_;
+            m_RevivePromptVisible = _loc3_;
          });
          reviveButtonBar = this.RevivePrompt_mc.ButtonHintBar_mc;
          buttonHintDataV = new Vector.<BSButtonHintData>();
@@ -622,8 +623,10 @@ package
          this.QuestTracker.y = this.m_QuestTrackerBaseY + _loc6_;
          this.NewQuestTracker_mc.x = this.m_QuestTrackerBaseX + _loc5_;
          this.NewQuestTracker_mc.y = this.m_QuestTrackerBaseY + _loc6_;
+         HUDTeamWidget.inPA = this.m_LastPowerArmor;
          this.HUDPartyListBase_mc.x = this.m_PartyListBaseX + _loc3_;
          this.HUDPartyListBase_mc.y = this.m_PartyListBaseY + _loc4_;
+         this.HUDPartyListBase_mc.PartyList.SetIsDirty();
          this.HUDNotificationsGroup_mc.XPMeter_mc.y = this.m_XPBarBaseY + _loc7_;
          this.m_ValidWantedHUDMode = this.m_ValidWantedHUDModes.indexOf(_loc2_) != -1;
          if(_loc2_ != this.m_LastHUDMode && (this.m_LastHUDMode == HUDModes.MAP_MENU || this.m_LastHUDMode == HUDModes.PAUSE))
