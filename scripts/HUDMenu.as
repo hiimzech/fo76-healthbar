@@ -14,13 +14,21 @@ package
    import fl.motion.AnimatorFactory3D;
    import fl.motion.MotionBase;
    import fl.motion.motion_internal;
+   import flash.display.Loader;
    import flash.display.MovieClip;
    import flash.events.Event;
    import flash.events.FocusEvent;
    import flash.events.KeyboardEvent;
+   import flash.events.UncaughtErrorEvent;
    import flash.filters.*;
    import flash.geom.Matrix3D;
    import flash.geom.Point;
+   import flash.net.URLRequest;
+   import flash.system.ApplicationDomain;
+   import flash.system.LoaderContext;
+   import flash.text.TextField;
+   import flash.text.TextFieldAutoSize;
+   import flash.text.TextFormat;
    import flash.ui.Keyboard;
    import flash.utils.setTimeout;
    import scaleform.gfx.Extensions;
@@ -245,6 +253,18 @@ package
       private var m_QuestAnnounceQueue:Vector.<QuestEvent>;
       
       private var m_QuestAnnounceBusy:Boolean = false;
+      
+      public var plmLoader:Loader;
+      
+      public var ihbLoader:Loader;
+      
+      public var enLoader:Loader;
+      
+      public var ccLoader:Loader;
+      
+      public var vlLoader:Loader;
+      
+      private var message:TextField;
       
       public function HUDMenu()
       {
@@ -474,6 +494,82 @@ package
             this.__animFactory_SafeRect_mcaf1.sceneName = "Scene 1";
             this.__animFactory_SafeRect_mcaf1.addTargetInfo(this,"SafeRect_mc",0,true,0,true,null,-1);
          }
+         this.plmLoader = new Loader();
+         addChild(this.plmLoader);
+         try
+         {
+            this.plmLoader.load(new URLRequest("PLMHudMenu.swf"),new LoaderContext(false,ApplicationDomain.currentDomain));
+            this.plmLoader.uncaughtErrorEvents.addEventListener(UncaughtErrorEvent.UNCAUGHT_ERROR,this.uncaughtErrorHandler);
+         }
+         catch(e:Error)
+         {
+            this.displayError("ERROR" + e.toString());
+         }
+         this.ihbLoader = new Loader();
+         addChild(this.ihbLoader);
+         try
+         {
+            this.ihbLoader.load(new URLRequest("ImprovedHealthBars.swf"),new LoaderContext(false,ApplicationDomain.currentDomain));
+            this.ihbLoader.uncaughtErrorEvents.addEventListener(UncaughtErrorEvent.UNCAUGHT_ERROR,this.uncaughtErrorHandler);
+         }
+         catch(e:Error)
+         {
+            this.displayError("ERROR" + e.toString());
+         }
+         this.enLoader = new Loader();
+         addChild(this.enLoader);
+         try
+         {
+            this.enLoader.load(new URLRequest("EventNotifications.swf"),new LoaderContext(false,ApplicationDomain.currentDomain));
+            this.enLoader.uncaughtErrorEvents.addEventListener(UncaughtErrorEvent.UNCAUGHT_ERROR,this.uncaughtErrorHandler);
+         }
+         catch(e:Error)
+         {
+            this.displayError("ERROR" + e.toString());
+         }
+         this.ccLoader = new Loader();
+         addChild(this.ccLoader);
+         try
+         {
+            this.ccLoader.load(new URLRequest("CustomCrosshair.swf"),new LoaderContext(false,ApplicationDomain.currentDomain));
+            this.ccLoader.uncaughtErrorEvents.addEventListener(UncaughtErrorEvent.UNCAUGHT_ERROR,this.uncaughtErrorHandler);
+         }
+         catch(e:Error)
+         {
+            this.displayError("ERROR" + e.toString());
+         }
+         this.vlLoader = new Loader();
+         addChild(this.vlLoader);
+         try
+         {
+            this.vlLoader.load(new URLRequest("VendorLog.swf"),new LoaderContext(false,ApplicationDomain.currentDomain));
+            this.vlLoader.uncaughtErrorEvents.addEventListener(UncaughtErrorEvent.UNCAUGHT_ERROR,this.uncaughtErrorHandler);
+         }
+         catch(e:Error)
+         {
+            this.displayError("ERROR" + e.toString());
+         }
+      }
+      
+      private function displayError(param1:String) : void
+      {
+         this.message.width = 1600;
+         GlobalFunc.SetText(this.message,this.message.text + "\n" + param1,false);
+         TextFieldEx.setTextAutoSize(this.message,TextFieldEx.TEXTAUTOSZ_SHRINK);
+         this.message.autoSize = TextFieldAutoSize.LEFT;
+         this.message.wordWrap = true;
+         this.message.multiline = true;
+         addChild(this.message);
+         this.message.visible = true;
+         var _loc2_:TextFormat = new TextFormat("Arial",18,16777215);
+         this.message.defaultTextFormat = _loc2_;
+         this.message.setTextFormat(_loc2_);
+         this.message.mouseEnabled = false;
+      }
+      
+      public function uncaughtErrorHandler(param1:UncaughtErrorEvent) : *
+      {
+         this.displayError(param1.toString());
       }
       
       public function __setPerspectiveProjection_(param1:Event) : void
