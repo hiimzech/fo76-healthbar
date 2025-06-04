@@ -3,7 +3,6 @@ package
    import Shared.GlobalFunc;
    import flash.display.MovieClip;
    import flash.events.*;
-   import flash.filters.DropShadowFilter;
    import flash.net.*;
    import flash.text.TextField;
    import flash.text.TextFieldAutoSize;
@@ -32,7 +31,7 @@ package
          super();
          this.visible = true;
          addEventListener(Event.ADDED_TO_STAGE,this.addedToStageHandler);
-         trace("IHB Loaded");
+         trace("ImprovedHP Loaded");
       }
       
       private function displayError(param1:String) : void
@@ -71,48 +70,9 @@ package
       
       private function displayHealthBarPips() : void
       {
-         var _loc1_:TextFormat = null;
-         var _loc2_:int = 0;
-         var _loc3_:TextFormat = null;
-         var _loc4_:* = undefined;
-         var _loc5_:TextField = null;
-         if(this.topLevel.LeftMeters_mc != null && this.topLevel.LeftMeters_mc.HPMeter_mc != null && this.topLevel.LeftMeters_mc.HPMeter_mc.MeterBar_mc != null)
-         {
-            _loc1_ = new TextFormat("$MAIN_Font_Bold",30,0);
-            _loc2_ = 0;
-            while(_loc2_ < 4)
-            {
-               _loc5_ = new TextField();
-               GlobalFunc.SetText(_loc5_,"|",false);
-               this.topLevel.LeftMeters_mc.HPMeter_mc.addChild(_loc5_);
-               this.topLevel.LeftMeters_mc.HPMeter_mc.addChild(_loc5_);
-               _loc5_.setTextFormat(_loc1_);
-               _loc5_.width = 18;
-               _loc5_.height = 25;
-               _loc5_.visible = true;
-               _loc5_.alpha = 0.9;
-               _loc5_.background = false;
-               _loc5_.sharpness = 400;
-               _loc5_.x = this.topLevel.LeftMeters_mc.HPMeter_mc.x + 315 * 0.2 * (_loc2_ + 1);
-               _loc5_.y = this.topLevel.LeftMeters_mc.HPMeter_mc.y + 10;
-               _loc2_++;
-            }
-            _loc3_ = new TextFormat("$MAIN_Font_Bold",32,16777163);
-            _loc4_ = new DropShadowFilter(2,45,0,1,4,4,1,3,false,false,false);
-            this.HPPercent_tf.filters = [_loc4_];
-            this.HPPercent_tf.setTextFormat(_loc3_);
-            this.HPPercent_tf.width = 40;
-            this.HPPercent_tf.height = 34;
-            this.HPPercent_tf.visible = true;
-            TextFieldEx.setTextAutoSize(this.HPPercent_tf,TextFieldEx.TEXTAUTOSZ_FIT);
-            this.topLevel.LeftMeters_mc.HPMeter_mc.addChild(this.HPPercent_tf);
-            this.HPPercent_tf.x = _loc5_.x + 76;
-            this.HPPercent_tf.y = this.topLevel.LeftMeters_mc.HPMeter_mc.DisplayText_mc.y;
-            this.topLevel.LeftMeters_mc.RadsMeter_mc.RadsIcon_mc.y -= 16;
-            this.UpdateHPTimer.addEventListener(TimerEvent.TIMER_COMPLETE,this.updateHPHandler);
-            this.UpdateHPTimer.reset();
-            this.UpdateHPTimer.start();
-         }
+         this.UpdateHPTimer.addEventListener(TimerEvent.TIMER_COMPLETE,this.updateHPHandler);
+         this.UpdateHPTimer.reset();
+         this.UpdateHPTimer.start();
       }
       
       private function updateHPHandler(param1:TimerEvent) : void
@@ -121,7 +81,7 @@ package
          var _loc3_:String = (this.correctFloatingPointError(_loc2_) * 100).toPrecision(3);
          if(_loc3_ != this.HPPercent_tf.text)
          {
-            GlobalFunc.SetText(this.HPPercent_tf,_loc3_,false);
+            this.HPPercent_tf.text = _loc3_;
             this.topLevel.HUDNotificationsGroup_mc.Messages_mc.Update;
          }
       }
