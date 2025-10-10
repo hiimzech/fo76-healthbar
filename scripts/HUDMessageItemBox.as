@@ -20,6 +20,7 @@ package
       {
          if(data)
          {
+            Internal_mc.gotoAndStop(m_ShowBottomRight ? "bottomRight" : "default");
             visible = true;
             GlobalFunc.SetText(Internal_mc.HeaderText_tf,m_Data.data.headerText,true);
             GlobalFunc.SetText(Internal_mc.TitleText_tf,m_Data.data.titleText,true);

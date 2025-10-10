@@ -720,6 +720,7 @@ package
                   name = name.substr(0,starsIndex);
                   GlobalFunc.PlayMenuSound("UIFanfareLegendaryCrafted0" + this.m_CurEvent.numLegendaryStars);
                }
+               eventClip.NewAnim_mc.visible = this.m_CurEvent.featuredItemShowNew;
                eventClip.FanfareInternal_mc.Name_mc.Name_tf.text = name;
                break;
             case FANFARE_TYPE_QUESTAVAILABLE:

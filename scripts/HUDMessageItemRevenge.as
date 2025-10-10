@@ -17,6 +17,7 @@ package
       {
          if(data != null)
          {
+            Internal_mc.gotoAndStop(m_ShowBottomRight ? "bottomRight" : "default");
             visible = true;
             GlobalFunc.SetText(Internal_mc.RewardHeader_tf,m_Data.data.rewardHeader,true);
             GlobalFunc.SetText(Internal_mc.RewardValue_tf,m_Data.data.rewardValue,true);

@@ -25,6 +25,7 @@ package
          var _loc3_:MovieClip = null;
          if(data != null)
          {
+            Internal_mc.gotoAndStop(m_ShowBottomRight ? "bottomRight" : "default");
             visible = true;
             GlobalFunc.SetText(Internal_mc.Header_tf,m_Data.data.headerText,true);
             _loc1_ = 0;

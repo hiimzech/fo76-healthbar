@@ -221,6 +221,7 @@ package
                case HUDModes.LEGENDARY_PERKS_MODE:
                case HUDModes.MAP_MENU:
                case HUDModes.FURNITURE_ENTER_EXIT:
+               case HUDModes.WORKSHOP_MODE:
                   _loc1_ = false;
             }
          }
