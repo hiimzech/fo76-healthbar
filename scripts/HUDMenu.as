@@ -398,7 +398,6 @@ package
             LevelUpAnimation_mc.LevelUpText.textField.text = param1.params.displayText;
             LevelUpAnimation_mc.gotoAndPlay("On");
          });
-         this.m_ValidWantedHUDModes = new Array(HUDModes.ALL,HUDModes.ACTIVATE_TYPE,HUDModes.VERTIBIRD_MODE,HUDModes.POWER_ARMOR,HUDModes.IRON_SIGHTS,HUDModes.SCOPE_MENU,HUDModes.INSIDE_MEMORY);
          this.m_ValidWantedHUDModes = new Array(HUDModes.ALL,HUDModes.ACTIVATE_TYPE,HUDModes.VERTIBIRD_MODE,HUDModes.POWER_ARMOR,HUDModes.IRON_SIGHTS,HUDModes.DEFAULT_SCOPE_MENU,HUDModes.INSIDE_MEMORY);
          BSUIDataManager.Subscribe("AccountInfoData",this.onAccountInfoUpdate);
          RankPlayerIcon = this.ScoreboardRank_mc.AccountIcon_mc;
@@ -610,6 +609,7 @@ package
          switch(_loc2_)
          {
             case HUDModes.WORKSHOP_MODE:
+            case HUDModes.WORKSHOP_NO_CROSSHAIR_MODE:
                _loc3_ = 100;
                _loc5_ = -285;
                _loc6_ = 80;
@@ -681,8 +681,7 @@ package
          var _loc3_:Number = 0;
          var _loc4_:Number = 0;
          var _loc5_:Boolean = false;
-         HUDMessageItemBase.showBottomRight = this.m_LastHUDMode == HUDModes.WORKSHOP_MODE;
-         this.HUDNotificationsGroup_mc.Messages_mc.showBottomRight = this.m_LastHUDMode == HUDModes.WORKSHOP_MODE;
+         var _loc6_:* = this.m_LastHUDMode == HUDModes.WORKSHOP_MODE || this.m_LastHUDMode == HUDModes.WORKSHOP_NO_CROSSHAIR_MODE;
          HUDMessageItemBase.showBottomRight = _loc6_;
          this.HUDNotificationsGroup_mc.Messages_mc.showBottomRight = _loc6_;
          switch(this.m_LastHUDMode)
